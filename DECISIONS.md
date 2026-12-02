@@ -33,3 +33,21 @@ One line each: decision — reason.
 - Light-mode contrast: tertiary text, steady/elevated and the stress colours were deepened, and each metric tint gets a darker "ink" variant for text on its wash (the brief's "~20% darker" failed 3:1 on several washes). Dark-mode units on tinted washes use a brighter `washText2`. `scripts/contrast_check.py` passes with 0 failures.
 - Vitals card numbers that are wider than the column (12,486 steps, 46.2 VO₂ max) step down from 56 pt to 46–50 pt instead of truncating.
 - Range-slider min/max labels splay outwards when the personal range is narrow, so they never overlap.
+
+## M1 — critique rounds 2–3
+- Kept brief copy over the round-2 critic where the brief wrote it verbatim: "Tap to continue", "with your iPhone nearby", "Let's make it beautiful", the coral→teal Trends horizon — the brief is the source of truth; only layout/contrast around them changed.
+- Kept the Sleep detail's 136 pt ring + stat grid (critic wanted 220 pt like Recovery/Effort) — Sleep's hero is duration and the hypnogram, the score is secondary.
+- History reveal uses "21 million steps" — 2019→2026 at ~8,400 a day; the earlier 4.1 million contradicted the baseline.
+- Trends area cards use a ring on the same 0–100 area scale as their bars, tinted by area (sleep lavender, heart rose, activity blue) — a ring in a band colour beside a different-coloured status word read as a contradiction.
+- Settings icon chips are monochrome except the Plan row — fifteen tinted chips read as a copy of iOS Settings.
+- Hypnogram Deep stage lifted to #3A5BD0 in mock-ups/art — #2E4BB8 sat near 2:1 on the card.
+- Temp/steps/weight washes on Vitals use 16% (not 22%) in Dark — warm hues went muddy at 22% over the slate base.
+- Bar charts fill Steady with the vivid amber (#F5C94A) in both themes; the deeper Light `steady` is for text only — the deep ochre at 45% looked khaki.
+- Lower-Vitality orb (`mid`) shifts the swirl toward peach/rose so a Low day looks different at a glance (07 vs 06).
+- Effort shows "/10" at 40% size wherever it appears (rings, Vitals, widgets, lock screen); effort rings step the number down to 40 pt to fit.
+- Glass: white 6% fill with a 1 px top rim fading out, denser blur on the tab bar, and a fade mask from 40% — flat grey slabs did not read as glass.
+- Added five supporting mock-ups (16 metric detail, 17 downsell, 18 milestone reveal, 19 no data, 20 calibrating) — the critic flagged them as missing states; they are the spec for M5's metric detail, downsell, milestone and empty states.
+- Calibrating rings show "2 of 4 nights" in the centre instead of a score, with a slow sweeping arc; the headline names the morning scores arrive (Thursday = night 4).
+- Downsell offers $39.99/year once, without a trial, and returns to plans — a plain one-time offer, not a countdown.
+- Milestone reveal shows only the date found, no social counts ("x% of people") — Vital has no backend, so such numbers would be invented.
+- History-reveal ghost digits are blurred and masked to a motion trace — in a still frame the cropped digits looked like a glitch.

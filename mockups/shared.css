@@ -201,7 +201,7 @@ body.deep::before { height: 600px; background: radial-gradient(110% 62% at 50% -
 .orb { --s: 120px; --band: var(--thriving); position: relative; width: var(--s); height: var(--s); flex: none; }
 .orb .halo { position: absolute; inset: -45%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--band) 42%, transparent) 20%, transparent 68%); }
 .orb { --o1: var(--orb-teal); --o2: var(--orb-lav); --o3: var(--orb-peach); }
-.orb.mid { --o1: #8FE9D2; --o2: #C9B9E6; --o3: #FFBE9C; }
+.orb.mid { --o1: #A8DCCB; --o2: #E3BBD3; --o3: #FFB08E; }
 .orb.lowv { --o1: #FFC7A8; --o2: #E9B4C8; --o3: #F6A98C; }
 .orb .core { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: var(--o2); }
 .orb .swirl { position: absolute; inset: -12%; filter: blur(calc(var(--s) * .045));
@@ -308,3 +308,6 @@ body.deep::before { height: 600px; background: radial-gradient(110% 62% at 50% -
 .orb.calibrating { animation: pulse 3.2s ease-in-out infinite; }
 @keyframes pulse { 50% { transform: scale(.94); opacity: .75; } }
 @media (prefers-reduced-motion: reduce) { .cal-ring, .orb.calibrating { animation: none; } }
+.ring:has(.of10) .metric-l { font-size: 40px; }
+/* chart fills: Light keeps the vivid amber for bars (text uses the deeper --steady ink) */
+:root { --steady-fill: #F5C94A; }

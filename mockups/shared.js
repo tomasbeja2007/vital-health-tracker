@@ -138,7 +138,7 @@
     const max = +el.dataset.max || Math.max(...vals);
     const bw = (w - gap * (vals.length - 1)) / vals.length;
     const sel = el.dataset.sel !== undefined ? +el.dataset.sel : vals.length - 1;
-    const map = { t: "var(--thriving)", s: "var(--steady)", l: "var(--low)", e: "var(--effort)", z: "var(--sleep)" };
+    const map = { t: "var(--thriving)", s: "var(--steady-fill)", l: "var(--low)", e: "var(--effort)", z: "var(--sleep)" };
     let bars = "";
     vals.forEach((v, i) => {
       const bh = Math.max(4, (v / max) * (h - 8)), x = i * (bw + gap), y = h - bh;
