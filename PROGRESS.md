@@ -38,6 +38,9 @@ Resume rule: find the first unticked item and continue from there.
 - [x] Supporting mock-ups 16–20 (metric detail, downsell, milestone reveal, no data, calibrating)
 - [x] STOP: send approval message (waiting for "approved")
 
+## Phase 2 plan
+Built by 8 parallel agents against `CONTRACT.md` (A core, B project/resources, C design system, D data/app/background/notifications, E onboarding/store/settings, F today/details, G vitals/trends, H widgets), then integration + compile review.
+
 ## M2. VitalCore
 - [ ] Models, baseline maths, scorers, sleep assignment, source selection, zones, bedtime, milestones, insights (60+), formatting, DemoDataGenerator
 - [ ] Tests (§7.2), `swift test` passes
