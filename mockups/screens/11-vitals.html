@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=393">
+<title>Vitals</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+  .hm { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: var(--r-tile); margin-bottom: 16px; }
+  .hm .checks { display: flex; gap: 4px; }
+  .hm .checks i { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--thriving) 18%, transparent); color: var(--thriving); }
+  .hm .checks i svg { width: 11px; height: 11px; }
+  .na { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: var(--r-tile); margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="statusbar" data-time="8:16"></div>
+<div class="topbar layer">
+  <div class="avatar">JL</div>
+  <div class="datepill glass"><span class="ico" data-i="chevL"></span>Today<span class="ico off" data-i="chevR"></span></div>
+  <div class="syncdot"><i></i></div>
+</div>
+<div class="layer" style="padding:8px var(--m) 0">
+  <div class="headline" style="margin:4px 0 16px">Every vital, in one calm place.</div>
+  <div class="glass hm">
+    <div class="chip-ico" style="background:color-mix(in srgb,var(--thriving) 14%,transparent);color:var(--thriving)"><span class="ico" data-i="pulse"></span></div>
+    <div style="flex:1"><div class="label">Health monitor</div><div class="caption" style="margin-top:4px">5/5 metrics within range</div></div>
+    <div class="checks"><i></i><i></i><i></i><i></i><i></i></div>
+    <span class="ico t2" data-i="chevR" style="width:16px;height:16px"></span>
+  </div>
+  <div class="vcard" style="--tint:var(--thriving)">
+    <div class="head"><div class="chip-ico"><span class="ico" data-i="leaf"></span></div><div><div class="name">Recovery</div><div class="status" style="color:var(--thriving)">Thriving</div></div></div>
+    <div class="big"><span class="vital-num" style="">78</span><span class="u">%</span></div>
+    <div class="rslider" data-min="0" data-max="100" data-lo="45" data-hi="72" data-v="78" data-tint="var(--thriving)" data-min-label="45" data-max-label="72"></div>
+  </div>
+  <div class="vcard" style="--tint:var(--sleep)">
+    <div class="head"><div class="chip-ico"><span class="ico" data-i="moon"></span></div><div><div class="name">Sleep</div><div class="status" style="color:var(--sleep)">Good</div></div></div>
+    <div class="big"><span class="vital-num" style="">84</span><span class="u">%</span></div>
+    <div class="rslider" data-min="40" data-max="100" data-lo="70" data-hi="88" data-v="84" data-tint="var(--sleep)" data-min-label="70" data-max-label="88"></div>
+  </div>
+  <div class="vcard" style="--tint:var(--effort)">
+    <div class="head"><div class="chip-ico"><span class="ico" data-i="flame"></span></div><div><div class="name">Effort</div><div class="status" style="color:var(--effort)">In range</div></div></div>
+    <div class="big"><span class="vital-num" style="">6.2</span></div>
+    <div class="rslider" data-min="0" data-max="10" data-lo="6.0" data-hi="8.5" data-v="6.2" data-tint="var(--effort)" data-min-label="6.0" data-max-label="8.5"></div>
+  </div>
+  <div class="vcard" style="--tint:var(--t-hrv)">
+    <div class="head"><div class="chip-ico"><span class="ico" data-i="wave"></span></div><div><div class="name">Heart rate variability</div><div class="status" style="color:var(--t-hrv-ink)">Optimal</div></div></div>
+    <div class="big"><span class="vital-num" style="">62</span><span class="u">ms</span></div>
+    <div class="rslider" data-min="30" data-max="80" data-lo="44" data-hi="66" data-v="62" data-tint="var(--t-hrv)" data-min-label="44" data-max-label="66"></div>
+  </div>
+  <div class="vcard" style="--tint:var(--t-rhr)">
+    <div class="head"><div class="chip-ico"><span class="ico" data-i="heart"></span></div><div><div class="name">Resting heart rate</div><div class="status" style="color:var(--t-rhr-ink)">In range</div></div></div>
+    <div class="big"><span class="vital-num" style="">52</span><span class="u">bpm</span></div>
+    <div class="rslider" data-min="44" data-max="66" data-lo="50" data-hi="58" data-v="52" data-tint="var(--t-rhr)" data-min-label="50" data-max-label="58"></div>
+  </div>
+  <div class="vcard" style="--tint:var(--t-resp)">
+    <div class="head"><div class="chip-ico"><span class="ico" data-i="lungs"></span></div><div><div class="name">Respiratory rate</div><div class="status" style="color:var(--t-resp-ink)">In range</div></div></div>
+    <div class="big"><span class="vital-num" style="">14.6</span><span class="u">br/min</span></div>
+    <div class="rslider" data-min="12" data-max="17" data-lo="13.9" data-hi="15.3" data-v="14.6" data-tint="var(--t-resp)" data-min-label="13.9" data-max-label="15.3"></div>
+  </div>
+  <div class="vcard" style="--tint:var(--t-spo2)">
+    <div class="head"><div class="chip-ico"><span class="ico" data-i="drop"></span></div><div><div class="name">Blood oxygen</div><div class="status" style="color:var(--t-spo2-ink)">In range</div></div></div>
+    <div class="big"><span class="vital-num" style="">97</span><span class="u">%</span></div>
+    <div class="rslider" data-min="90" data-max="100" data-lo="95" data-hi="99" data-v="97" data-tint="var(--t-spo2)" data-min-label="95" data-max-label="99"></div>
+  </div>
+  <div class="vcard" style="--tint:var(--t-temp)">
+    <div class="head"><div class="chip-ico"><span class="ico" data-i="thermo"></span></div><div><div class="name">Wrist temperature</div><div class="status" style="color:var(--t-temp-ink)">In range</div></div></div>
+    <div class="big"><span class="vital-num" style="">+0.1</span><span class="u">°C</span></div>
+    <div class="rslider" data-min="-1.5" data-max="1.5" data-lo="-0.5" data-hi="0.5" data-v="0.1" data-tint="var(--t-temp)" data-min-label="-0.5" data-max-label="+0.5"></div>
+  </div>
+  <div class="vcard" style="--tint:var(--t-steps)">
+    <div class="head"><div class="chip-ico"><span class="ico" data-i="walk"></span></div><div><div class="name">Steps</div><div class="status" style="color:var(--t-steps-ink)">Above</div></div></div>
+    <div class="big"><span class="vital-num" style="font-size:46px">12,486</span></div>
+    <div class="rslider" data-min="0" data-max="16000" data-lo="5100" data-hi="11800" data-v="12486" data-tint="var(--t-steps)" data-min-label="5,100" data-max-label="11,800"></div>
+  </div>
+  <div class="vcard" style="--tint:var(--t-vo2)">
+    <div class="head"><div class="chip-ico"><span class="ico" data-i="vo2"></span></div><div><div class="name">VO₂ max</div><div class="status" style="color:var(--t-vo2-ink)">Good</div></div></div>
+    <div class="big"><span class="vital-num" style="font-size:50px">46.2</span><span class="u">ml/kg·min</span></div>
+    <div class="rslider" data-min="30" data-max="60" data-lo="44" data-hi="48" data-v="46.2" data-tint="var(--t-vo2)" data-min-label="44.0" data-max-label="48.0"></div>
+  </div>
+  <div class="vcard" style="--tint:var(--t-weight)">
+    <div class="head"><div class="chip-ico"><span class="ico" data-i="scale"></span></div><div><div class="name">Weight</div><div class="status" style="color:var(--t-weight-ink)">In range</div></div></div>
+    <div class="big"><span class="vital-num" style="">71.4</span><span class="u">kg</span></div>
+    <div class="rslider" data-min="68" data-max="75" data-lo="70.8" data-hi="72.1" data-v="71.4" data-tint="var(--t-weight)" data-min-label="70.8" data-max-label="72.1"></div>
+  </div>
+  <div class="glass na">
+    <div class="chip-ico" style="background:var(--ring-track);color:var(--text-2)"><span class="ico" data-i="cycle"></span></div>
+    <div style="flex:1"><div class="label t2">Not available · 1</div><div class="caption" style="margin-top:4px">Cycle day appears when cycles are logged in Apple Health.</div></div>
+    <span class="ico t2" data-i="chevD" style="width:16px;height:16px"></span>
+  </div>
+  <div style="height:130px"></div>
+</div>
+<div class="tabfade"></div>
+<nav class="tabbar glass">
+  <div class="tab"><span class="ico" data-i="sun"></span>Today</div>
+  <div class="tab on"><span class="ico" data-i="wave"></span>Vitals</div>
+  <div class="tab"><span class="ico" data-i="trend"></span>Trends</div>
+</nav>
+<div class="home-ind"></div>
+<script src="../shared.js"></script>
+<script>document.querySelectorAll(".hm .checks i").forEach(i => i.innerHTML = VitalIcon("check"));</script>
+</body>
+</html>

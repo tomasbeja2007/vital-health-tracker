@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vital mock-ups</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  :root { --bg: #15181B; }
+  html, body { width: auto; min-height: 100vh; }
+  body { width: auto; max-width: none; margin: 0; background: var(--bg); color: #E8ECEE; font: 400 15px/1.45 var(--f-ui); padding: 0 32px 80px; }
+  body::before { display: none; }
+  header { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0 20px; background: linear-gradient(var(--bg) 75%, transparent); }
+  h1 { margin: 0; font: 400 34px/1.05 var(--f-serif); }
+  header p { margin: 6px 0 0; color: #9AA5AE; max-width: 640px; }
+  .switch { display: inline-grid; grid-auto-flow: column; padding: 3px; border-radius: 22px; background: rgba(255,255,255,.07); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+  .switch button { all: unset; cursor: pointer; padding: 10px 22px; border-radius: 19px; font: 600 14px/1 var(--f-ui); color: #9AA5AE; }
+  .switch button[aria-pressed="true"] { background: rgba(255,255,255,.14); color: #fff; }
+  .switch button:focus-visible { outline: 2px solid #5FD3C4; outline-offset: 2px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 48px 28px; margin-top: 12px; }
+  figure { margin: 0; display: flex; flex-direction: column; align-items: center; }
+  .device { --s: .8; width: calc(417px * var(--s)); height: calc(876px * var(--s)); border-radius: calc(66px * var(--s)); padding: calc(12px * var(--s));
+    background: linear-gradient(145deg, #3A3F44, #1C1F22 40%, #2A2E32); box-shadow: 0 30px 60px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.08); }
+  .screen { width: calc(393px * var(--s)); height: calc(852px * var(--s)); border-radius: calc(55px * var(--s)); overflow: hidden; position: relative; background: #000; }
+  .screen iframe { width: 393px; height: 852px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; position: absolute; left: 0; top: 0; }
+  figcaption { margin-top: 18px; text-align: center; max-width: 330px; }
+  figcaption b { display: block; font: 600 15px/1.3 var(--f-ui); }
+  figcaption span { display: block; margin-top: 4px; font: 400 13px/1.4 var(--f-ui); color: #9AA5AE; }
+  figcaption a { color: #5FD3C4; text-decoration: none; font: 500 12px/1 var(--f-ui); display: inline-block; margin-top: 8px; }
+  .note { color: #7A8791; font-size: 13px; margin-top: 56px; max-width: 760px; }
+  @media (max-width: 420px) { body { padding: 0 16px 60px; } .device { --s: .78; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Vital · Phase 1 visual target</h1>
+    <p>Fifteen screens at 393 × 852 pt, one demo person and one day (Tue, Mar 10). Screens 1–5 stay dark in either appearance; scroll inside a phone to see the full screen.</p>
+  </div>
+  <div class="switch" role="group" aria-label="Appearance">
+    <button id="dark" aria-pressed="true">Dark</button><button id="light" aria-pressed="false">Light</button>
+  </div>
+</header>
+<main class="grid" id="grid"></main>
+<p class="note">Reference images (Opal, Whoop, Oura) were not attached to the brief, so the "inspired by" lines point to the brief's written descriptions of them. Fonts: SF Pro on Apple devices; elsewhere the mock-ups fall back to bundled Inter and Roboto Condensed (a stand-in for SF Pro Condensed digits). Instrument Serif is bundled.</p>
+<script>
+const screens = [
+  ["01-onboarding-welcome", "Onboarding · Welcome", "The orb materialises from stone grey. Opal_02–06 (reveal), Opal_07 (one line at a time)."],
+  ["02-onboarding-conversation", "Onboarding · Conversation", "Earlier lines fade and blur upward; answers are glass pills. Opal_06–21."],
+  ["03-onboarding-permission", "Onboarding · Health permission", "Mock dialog in a glowing outline with a hand-drawn arrow. Opal_22, Opal_29."],
+  ["04-onboarding-reveal", "Onboarding · History reveal", "Slot-roll digits with a gradient on the main figure. Opal_26–28, Opal_30."],
+  ["05-paywall", "Paywall", "Trial timeline, plan cards, gradient-edge CTA. Opal_31, Opal_47."],
+  ["06-today-dawn", "Today · dawn, Thriving", "Scene, orb, three rings, headline, tiles, timeline. Oura_UIX_3 left, Whoop_UIX_1, Whoop_UIX_2 top 1–3."],
+  ["07-today-night", "Today · night, Low", "Same layout; night scene and the Low band tint the world. Oura_UIX_3 left, Whoop_UIX_1."],
+  ["08-recovery-detail", "Recovery detail", "220 pt ring, baseline rows, 30-day band bars with tooltip. Whoop_UIX_2 top 4th/6th, Oura_UIX_2 right."],
+  ["09-sleep-detail", "Sleep detail", "Hypnogram, baseline list, tonight's hatched window, 14 nights vs need. Whoop_UIX_2 bottom 2nd/4th."],
+  ["10-effort-detail", "Effort detail", "Suggested-range arc, HR zones, Effort vs Recovery. Whoop_UIX_2 top 5th, bottom 5th."],
+  ["11-vitals", "Vitals", "Stacked tinted cards with personal-range sliders. Oura_UIX_1 2nd, Oura_UIX_3 middle."],
+  ["12-health-monitor", "Health Monitor", "Five-vital grid with checks, 14-night sparklines. Whoop_UIX_2 bottom 1st, Whoop_UIX_1."],
+  ["13-trends", "Trends", "Horizon arc, Vitality orb, serif story, areas, milestone stones. Oura_UIX_1 3rd–4th, Oura_UIX_3 right, Whoop_UIX_2 top 7th, Opal_57."],
+  ["14-settings", "Profile & Settings", "Grouped glass sections, icon + title + grey subtitle. Opal_54–56."],
+  ["15-widgets", "Widgets & Lock Screen", "Small, medium, circular and rectangular widgets. Ring language from Whoop_UIX_2 bottom 6th."],
+];
+const grid = document.getElementById("grid");
+grid.innerHTML = screens.map(([f, t, r], i) => `
+  <figure>
+    <div class="device"><div class="screen"><iframe src="screens/${f}.html" title="${t}" loading="lazy"></iframe></div></div>
+    <figcaption><b>${String(i + 1).padStart(2, "0")} · ${t}</b><span>${r}</span><a href="screens/${f}.html" target="_blank">Open on its own</a></figcaption>
+  </figure>`).join("");
+let theme = new URLSearchParams(location.search).get("theme") === "light" ? "light" : "dark";
+function apply() {
+  document.getElementById("dark").setAttribute("aria-pressed", theme === "dark");
+  document.getElementById("light").setAttribute("aria-pressed", theme === "light");
+  grid.querySelectorAll("iframe").forEach((f) => { try { f.contentWindow.postMessage({ theme }, "*"); } catch (e) {} });
+  grid.querySelectorAll("figcaption a").forEach((a) => { a.href = a.href.split("?")[0] + (theme === "light" ? "?theme=light" : ""); });
+}
+document.getElementById("dark").onclick = () => { theme = "dark"; apply(); };
+document.getElementById("light").onclick = () => { theme = "light"; apply(); };
+grid.querySelectorAll("iframe").forEach((f) => f.addEventListener("load", () => f.contentWindow.postMessage({ theme }, "*")));
+apply();
+</script>
+</body>
+</html>

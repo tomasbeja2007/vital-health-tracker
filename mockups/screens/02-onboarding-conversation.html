@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-lock="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=393">
+<title>Onboarding · conversation</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+  body { height: 852px; overflow: hidden; }
+  .progress { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; padding: 4px 28px 0; }
+  .progress i { height: 3px; border-radius: 2px; background: rgba(255,255,255,.12); }
+  .progress i.on { background: #5FD3C4; }
+  .convo { position: absolute; top: 118px; left: 0; right: 0; }
+  .convo .line.past { font-size: 24px; }
+  .convo .past-ans { display: inline-block; margin-top: 10px; font: 500 15px/1 var(--f-ui); padding: 9px 14px; border-radius: 16px; background: rgba(255,255,255,.06); opacity: .35; filter: blur(1.5px); }
+  .answers { position: absolute; left: 28px; right: 28px; top: 430px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .cta { position: absolute; left: 20px; right: 20px; bottom: 44px; }
+  .hint { position: absolute; left: 28px; top: 402px; font: 500 13px/1 var(--f-ui); color: var(--text-2); }
+</style>
+</head>
+<body class="deep">
+<div class="statusbar" data-time="9:42"></div>
+<div class="progress"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="convo">
+  <div class="line past" style="opacity:.18">Let's make it beautiful.</div>
+  <div class="line past">First, what should I call you?</div>
+  <div class="past-ans">Jordan</div>
+  <div class="line" style="margin-top:26px">Nice to meet you, Jordan. What would you like to understand better?</div>
+</div>
+<div class="hint">Choose any. This shapes what you see first.</div>
+<div class="answers">
+  <span class="answer on"><span class="ico" data-i="moon"></span>Sleep</span>
+  <span class="answer on"><span class="ico" data-i="leaf"></span>Recovery</span>
+  <span class="answer"><span class="ico" data-i="heart"></span>Heart health</span>
+  <span class="answer"><span class="ico" data-i="walk"></span>Daily activity</span>
+  <span class="answer on"><span class="ico" data-i="gauge"></span>Stress</span>
+  <span class="answer"><span class="ico" data-i="sparkle"></span>All of it</span>
+</div>
+<div class="cta"><div class="glow-btn">Continue</div></div>
+<div class="home-ind"></div>
+<script src="../shared.js"></script>
+</body>
+</html>

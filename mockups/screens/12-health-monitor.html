@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=393">
+<title>Health Monitor</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+  .hmgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 20px; }
+  .hmt { display: flex; flex-direction: column; align-items: center; gap: 8px; font: 600 11px/1 var(--f-ui); letter-spacing: .6px; text-transform: uppercase; color: var(--text-2); }
+  .hmi { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; position: relative; }
+  .hmi .ico { width: 24px; height: 24px; }
+  .hmi b { position: absolute; right: -4px; top: -4px; width: 20px; height: 20px; border-radius: 50%; background: var(--thriving); color: var(--night); display: grid; place-items: center; box-shadow: 0 0 0 3px var(--night); }
+  .hmi b svg { width: 12px; height: 12px; stroke-width: 2.6; }
+  .hrow { display: grid; grid-template-columns: 36px 1fr 74px 78px; gap: 10px; align-items: center; padding: 13px 0; }
+  .hrow + .hrow { border-top: 1px solid var(--stroke); }
+  .hrow .v { text-align: right; }
+</style>
+</head>
+<body>
+<div class="statusbar" data-time="8:17"></div>
+<div class="navbar layer">
+  <div class="back glass"><span class="ico" data-i="chevL"></span></div>
+  <div class="mid"><b>Health monitor</b><span>Last night · Tue, Mar 10</span></div><div></div>
+</div>
+<div class="layer">
+  <div class="section" style="margin-top:12px">
+    <div class="glass card" style="padding:22px 18px 20px">
+      <div class="row" style="align-items:baseline;gap:10px"><span class="metric-xl">5/5</span><span class="body t2">metrics within range</span></div>
+      <div class="caption" style="margin-top:8px">Each vital is compared with your own 30-day range, not a population average.</div>
+      <div class="hmgrid"><div class="hmt"><div class="hmi" style="color:var(--t-hrv);background:color-mix(in srgb,var(--t-hrv) 16%,transparent)"><span class="ico" data-i="wave"></span><b></b></div><span>HRV</span></div><div class="hmt"><div class="hmi" style="color:var(--t-rhr);background:color-mix(in srgb,var(--t-rhr) 16%,transparent)"><span class="ico" data-i="heart"></span><b></b></div><span>RHR</span></div><div class="hmt"><div class="hmi" style="color:var(--t-resp);background:color-mix(in srgb,var(--t-resp) 16%,transparent)"><span class="ico" data-i="lungs"></span><b></b></div><span>Resp</span></div><div class="hmt"><div class="hmi" style="color:var(--t-spo2);background:color-mix(in srgb,var(--t-spo2) 16%,transparent)"><span class="ico" data-i="drop"></span><b></b></div><span>SpO₂</span></div><div class="hmt"><div class="hmi" style="color:var(--t-temp);background:color-mix(in srgb,var(--t-temp) 16%,transparent)"><span class="ico" data-i="thermo"></span><b></b></div><span>Temp</span></div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-h"><span class="label">Vitals · 14 nights</span></div>
+    <div class="glass card" style="padding:2px 16px">
+      <div class="hrow">
+        <div class="chip-ico" style="background:color-mix(in srgb,var(--t-hrv) 16%,transparent);color:var(--t-hrv)"><span class="ico" data-i="wave"></span></div>
+        <div class="meta"><div style="font:600 15px/1.2 var(--f-ui)">HRV</div><div class="caption" style="margin-top:3px">Range 44–66</div></div>
+        <div class="spark" data-points="51,49,55,53,57,58,62,48,46,52,55,57,60,62" data-tint="var(--t-hrv)" data-w="74" data-h="30"></div>
+        <div class="v"><span class="metric-m" style="font-size:22px">62</span><span class="caption"> ms</span><div class="status" style="color:var(--thriving);font-size:10px;margin-top:4px;justify-content:flex-end"><span class="ico" data-i="check" style="width:11px;height:11px"></span>In range</div></div>
+      </div>
+      <div class="hrow">
+        <div class="chip-ico" style="background:color-mix(in srgb,var(--t-rhr) 16%,transparent);color:var(--t-rhr)"><span class="ico" data-i="heart"></span></div>
+        <div class="meta"><div style="font:600 15px/1.2 var(--f-ui)">Resting heart rate</div><div class="caption" style="margin-top:3px">Range 50–58</div></div>
+        <div class="spark" data-points="55,56,54,55,57,61,58,56,55,54,54,53,53,52" data-tint="var(--t-rhr)" data-w="74" data-h="30"></div>
+        <div class="v"><span class="metric-m" style="font-size:22px">52</span><span class="caption"> bpm</span><div class="status" style="color:var(--thriving);font-size:10px;margin-top:4px;justify-content:flex-end"><span class="ico" data-i="check" style="width:11px;height:11px"></span>In range</div></div>
+      </div>
+      <div class="hrow">
+        <div class="chip-ico" style="background:color-mix(in srgb,var(--t-resp) 16%,transparent);color:var(--t-resp)"><span class="ico" data-i="lungs"></span></div>
+        <div class="meta"><div style="font:600 15px/1.2 var(--f-ui)">Respiratory rate</div><div class="caption" style="margin-top:3px">Range 13.9–15.3</div></div>
+        <div class="spark" data-points="14.4,14.6,14.3,14.5,14.8,15.4,15.0,14.7,14.5,14.4,14.6,14.5,14.5,14.6" data-tint="var(--t-resp)" data-w="74" data-h="30"></div>
+        <div class="v"><span class="metric-m" style="font-size:22px">14.6</span><span class="caption"> br/min</span><div class="status" style="color:var(--thriving);font-size:10px;margin-top:4px;justify-content:flex-end"><span class="ico" data-i="check" style="width:11px;height:11px"></span>In range</div></div>
+      </div>
+      <div class="hrow">
+        <div class="chip-ico" style="background:color-mix(in srgb,var(--t-spo2) 16%,transparent);color:var(--t-spo2)"><span class="ico" data-i="drop"></span></div>
+        <div class="meta"><div style="font:600 15px/1.2 var(--f-ui)">Blood oxygen</div><div class="caption" style="margin-top:3px">Range 95–99</div></div>
+        <div class="spark" data-points="97,96,97,98,97,96,96,97,97,98,97,97,96,97" data-tint="var(--t-spo2)" data-w="74" data-h="30"></div>
+        <div class="v"><span class="metric-m" style="font-size:22px">97</span><span class="caption"> %</span><div class="status" style="color:var(--thriving);font-size:10px;margin-top:4px;justify-content:flex-end"><span class="ico" data-i="check" style="width:11px;height:11px"></span>In range</div></div>
+      </div>
+      <div class="hrow">
+        <div class="chip-ico" style="background:color-mix(in srgb,var(--t-temp) 16%,transparent);color:var(--t-temp)"><span class="ico" data-i="thermo"></span></div>
+        <div class="meta"><div style="font:600 15px/1.2 var(--f-ui)">Wrist temperature</div><div class="caption" style="margin-top:3px">Usual ±0.5</div></div>
+        <div class="spark" data-points="0.0,0.1,-0.1,0.0,0.2,0.4,0.3,0.1,0.0,-0.1,0.0,0.1,0.0,0.1" data-tint="var(--t-temp)" data-w="74" data-h="30"></div>
+        <div class="v"><span class="metric-m" style="font-size:22px">+0.1</span><span class="caption"> °C</span><div class="status" style="color:var(--thriving);font-size:10px;margin-top:4px;justify-content:flex-end"><span class="ico" data-i="check" style="width:11px;height:11px"></span>In range</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="glass card row" style="align-items:flex-start;gap:12px">
+      <span class="ico t2" data-i="info" style="margin-top:2px"></span>
+      <div class="caption">A vital outside your range for a night is common. If one stays outside it for three days or more, consider checking in with a doctor. Vital is a wellness app, not a medical device.</div>
+    </div>
+  </div>
+  <div style="height:130px"></div>
+</div>
+<div class="tabfade"></div>
+<nav class="tabbar glass">
+  <div class="tab"><span class="ico" data-i="sun"></span>Today</div>
+  <div class="tab on"><span class="ico" data-i="wave"></span>Vitals</div>
+  <div class="tab"><span class="ico" data-i="trend"></span>Trends</div>
+</nav>
+<div class="home-ind"></div>
+<script src="../shared.js"></script>
+<script>document.querySelectorAll(".hmi b").forEach(b => b.innerHTML = VitalIcon("check"));</script>
+</body>
+</html>

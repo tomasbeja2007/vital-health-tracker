@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-lock="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=393">
+<title>Onboarding · welcome</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+  body { height: 852px; overflow: hidden; }
+  .stage { position: absolute; top: 196px; left: 0; right: 0; display: grid; place-items: center; }
+  .orb { animation: materialise 1.6s cubic-bezier(.2,.7,.2,1) both; }
+  .orb .swirl { animation: materialiseSwirl 1.6s ease both, swirl 8s linear infinite; }
+  @keyframes materialise { from { transform: scale(.92); } to { transform: scale(1); } }
+  @keyframes materialiseSwirl { from { filter: grayscale(1) brightness(.6) blur(18px); } to { filter: grayscale(0) brightness(1) blur(18px); } }
+  .copy { position: absolute; left: 28px; right: 28px; top: 520px; }
+  .copy .line { font: 400 34px/1.1 var(--f-serif); }
+  .next { position: absolute; left: 28px; bottom: 74px; display: flex; align-items: center; gap: 8px; color: var(--text-2); font: 500 15px/1 var(--f-ui); }
+  .next .ico { width: 16px; height: 16px; }
+  .brand { position: absolute; top: 64px; left: 0; right: 0; text-align: center; font: 400 22px/1 var(--f-serif); letter-spacing: .5px; color: var(--text-2); }
+  .ground { position: absolute; left: 0; right: 0; top: 380px; height: 120px; background: radial-gradient(50% 40% at 50% 40%, rgba(46,107,92,.28), transparent 70%); }
+</style>
+</head>
+<body class="deep">
+<div class="statusbar" data-time="9:41"></div>
+<div class="brand">Vital</div>
+<div class="ground"></div>
+<div class="stage"><div class="orb" style="--s:188px;--band:#3FE0B0"><div class="halo"></div><div class="core"><div class="swirl"></div><div class="shade"></div><div class="spec"></div></div></div></div>
+<div class="copy"><div class="line">Your body keeps a quiet record of everything.</div></div>
+<div class="next">Tap to continue<span class="ico" data-i="chevR"></span></div>
+<div class="home-ind"></div>
+<script src="../shared.js"></script>
+</body>
+</html>

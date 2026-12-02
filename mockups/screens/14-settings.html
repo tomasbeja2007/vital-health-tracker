@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=393">
+<title>Profile &amp; Settings</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+  body { background: var(--night); }
+  .dim { position: absolute; inset: 0; height: 64px; background: #000; opacity: .4; }
+  .sheet { position: relative; margin-top: 10px; border-radius: 32px 32px 0 0; background: var(--night); min-height: 800px; overflow: hidden; z-index: 1;
+    box-shadow: 0 -1px 0 var(--glass-edge); }
+  .sheet::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 360px; pointer-events: none;
+    background: radial-gradient(110% 70% at 50% -10%, color-mix(in srgb, var(--glow-teal) calc(var(--glow-op) * 120%), transparent), transparent 70%); }
+  .grabber { width: 38px; height: 5px; border-radius: 3px; background: var(--text-3); opacity: .6; margin: 8px auto 0; }
+  .closex { position: absolute; right: 16px; top: 16px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; }
+  .closex .ico { width: 14px; height: 14px; }
+  .prof { display: flex; align-items: center; gap: 16px; padding: 24px var(--m) 8px; position: relative; }
+  .prof .avatar { width: 64px; height: 64px; font-size: 22px; }
+  .grp { border-radius: var(--r-card); padding: 0 16px; }
+  .grp + .ghd { margin-top: 24px; }
+  .ghd { padding: 0 4px 10px; }
+  .sr { display: grid; grid-template-columns: 32px 1fr auto; gap: 12px; align-items: center; min-height: 60px; padding: 10px 0; }
+  .sr + .sr { border-top: 1px solid var(--stroke); }
+  .sr .ic { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; }
+  .sr .ic .ico { width: 17px; height: 17px; }
+  .sr b { display: block; font: 500 16px/1.25 var(--f-ui); }
+  .sr span.s { display: block; font: 400 13px/1.35 var(--f-ui); color: var(--text-2); margin-top: 2px; }
+  .sr .tr { display: flex; align-items: center; gap: 6px; font: 400 15px/1 var(--f-ui); color: var(--text-2); }
+  .sr .tr .ico { width: 14px; height: 14px; }
+  .sr.sub { grid-template-columns: 32px 1fr auto; min-height: 48px; }
+  .sr.sub b { font-size: 14px; color: var(--text-2); }
+  .tg { width: 51px; height: 31px; border-radius: 16px; background: var(--ring-track); position: relative; box-shadow: inset 0 0 0 1px var(--stroke); }
+  .tg::after { content: ""; position: absolute; left: 2px; top: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+  .tg.on { background: var(--calm); box-shadow: none; } .tg.on::after { left: 22px; }
+  .tg.dis { opacity: .45; }
+  .pro { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 11px; font: 700 10px/1 var(--f-ui); letter-spacing: 1px; text-transform: uppercase; color: #05080A;
+    background: linear-gradient(90deg, var(--orb-teal), var(--orb-lav) 60%, var(--orb-peach)); }
+  .foot { text-align: center; padding: 28px 0 60px; }
+</style>
+</head>
+<body>
+<div class="statusbar" data-time="8:20"></div>
+<div class="dim"></div>
+<div class="sheet">
+  <div class="grabber"></div>
+  <div class="closex glass"><span class="ico" data-i="close"></span></div>
+  <div class="prof layer">
+    <div class="avatar">JL</div>
+    <div style="flex:1"><div class="headline" style="font-size:28px">Jordan Lee</div><div class="caption" style="margin-top:2px">Tracking since Mar 2024</div></div>
+    <div class="orb" style="--s:52px"><div class="halo"></div><div class="core"><div class="swirl"></div><div class="shade"></div><div class="spec"></div></div></div>
+  </div>
+
+  <div class="layer" style="padding:16px var(--m) 0">
+    <div class="ghd label t2">Plan</div>
+    <div class="glass grp">
+      <div class="sr"><div class="ic" style="background:color-mix(in srgb,var(--calm) 16%,transparent);color:var(--calm)"><span class="ico" data-i="sparkle"></span></div>
+        <div><b>Vital Pro <span class="pro" style="margin-left:6px">Annual</span></b><span class="s">Renews Mar 17, 2027</span></div><div class="tr">Manage<span class="ico" data-i="chevR"></span></div></div>
+    </div>
+
+    <div class="ghd label t2" style="margin-top:24px">Profile</div>
+    <div class="glass grp">
+      <div class="sr"><div class="ic" style="background:color-mix(in srgb,var(--t-vo2) 16%,transparent);color:var(--t-vo2)"><span class="ico" data-i="person"></span></div><div><b>Name</b></div><div class="tr">Jordan<span class="ico" data-i="chevR"></span></div></div>
+      <div class="sr"><div class="ic" style="background:color-mix(in srgb,var(--t-rhr) 16%,transparent);color:var(--t-rhr)"><span class="ico" data-i="calendar"></span></div><div><b>Birth year</b><span class="s">Sharpens your heart-rate zones</span></div><div class="tr">1991<span class="ico" data-i="chevR"></span></div></div>
+      <div class="sr"><div class="ic" style="background:color-mix(in srgb,var(--sleep) 16%,transparent);color:var(--sleep)"><span class="ico" data-i="moon"></span></div><div><b>Sleep need</b><span class="s">Auto adjusts after hard days and short nights</span></div><div class="tr">Auto<span class="ico" data-i="chevR"></span></div></div>
+    </div>
+
+    <div class="ghd label t2" style="margin-top:24px">Data</div>
+    <div class="glass grp">
+      <div class="sr"><div class="ic" style="background:color-mix(in srgb,var(--t-hrv) 16%,transparent);color:var(--t-hrv)"><span class="ico" data-i="watch"></span></div><div><b>Data sources</b><span class="s">Apple Watch, iPhone · Sleep from Apple Watch</span></div><div class="tr"><span class="ico" data-i="chevR"></span></div></div>
+      <div class="sr"><div class="ic" style="background:color-mix(in srgb,var(--t-rhr) 16%,transparent);color:var(--t-rhr)"><span class="ico" data-i="heart"></span></div><div><b>Health access</b><span class="s">Apps can't see what you've shared. Review it in Settings.</span></div><div class="tr"><span class="ico" data-i="chevR"></span></div></div>
+    </div>
+
+    <div class="ghd label t2" style="margin-top:24px">Appearance</div>
+    <div class="glass grp">
+      <div class="sr"><div class="ic" style="background:color-mix(in srgb,var(--steady) 16%,transparent);color:var(--steady)"><span class="ico" data-i="sun"></span></div><div><b>Light mode</b><span class="s">Vital is designed dark first</span></div><div class="tg"></div></div>
+      <div class="sr sub"><div></div><div><b>Match system</b></div><div class="tg" style="transform:scale(.85);transform-origin:right"></div></div>
+      <div class="sr"><div class="ic" style="background:color-mix(in srgb,var(--t-resp) 16%,transparent);color:var(--t-resp)"><span class="ico" data-i="leaf"></span></div><div><b>Scenes</b><span class="s">Landscapes on Today. Off shows a quiet gradient.</span></div><div class="tg on"></div></div>
+      <div class="sr"><div class="ic" style="background:color-mix(in srgb,var(--orb-lav) 22%,transparent);color:var(--sleep)"><span class="ico" data-i="brush"></span></div><div><b>App icon</b></div><div class="tr">Default<span class="ico" data-i="chevR"></span></div></div>
+      <div class="sr"><div class="ic" style="background:color-mix(in srgb,var(--t-weight) 18%,transparent);color:var(--t-weight)"><span class="ico" data-i="ruler"></span></div><div><b>Units</b></div><div class="tr">Auto (metric)<span class="ico" data-i="chevR"></span></div></div>
+    </div>
+
+    <div class="ghd label t2" style="margin-top:24px">Check-ins</div>
+    <div class="glass grp">
+      <div class="sr"><div class="ic" style="background:color-mix(in srgb,var(--thriving) 16%,transparent);color:var(--thriving)"><span class="ico" data-i="sun"></span></div><div><b>Morning ready</b><span class="s">About 15 min after you wake</span></div><div class="tg on"></div></div>
+      <div class="sr"><div class="ic" style="background:color-mix(in srgb,var(--sleep) 16%,transparent);color:var(--sleep)"><span class="ico" data-i="bed"></span></div><div><b>Bedtime nudge</b><span class="s">30 min before 22:40</span></div><div class="tg on"></div></div>
+      <div class="sr"><div class="ic" style="background:color-mix(in srgb,var(--effort) 16%,transparent);color:var(--effort)"><span class="ico" data-i="calendar"></span></div><div><b>Weekly recap</b><span class="s">Sundays at 18:00</span></div><div class="tg"></div></div>
+    </div>
+
+    <div class="ghd label t2" style="margin-top:24px">About</div>
+    <div class="glass grp">
+      <div class="sr"><div class="ic" style="background:color-mix(in srgb,var(--calm) 16%,transparent);color:var(--calm)"><span class="ico" data-i="info"></span></div><div><b>About the numbers</b><span class="s">How each score works. Not a medical device.</span></div><div class="tr"><span class="ico" data-i="chevR"></span></div></div>
+      <div class="sr"><div class="ic" style="background:color-mix(in srgb,var(--calm) 16%,transparent);color:var(--calm)"><span class="ico" data-i="shield"></span></div><div><b>Privacy</b><span class="s">Your health data never leaves this iPhone</span></div><div class="tr"><span class="ico" data-i="chevR"></span></div></div>
+      <div class="sr"><div class="ic" style="background:var(--ring-track);color:var(--text-2)"><span class="ico" data-i="mail"></span></div><div><b>Contact support</b></div><div class="tr"><span class="ico" data-i="chevR"></span></div></div>
+      <div class="sr"><div class="ic" style="background:var(--ring-track);color:var(--text-2)"><span class="ico" data-i="star"></span></div><div><b>Rate Vital</b></div><div class="tr"><span class="ico" data-i="chevR"></span></div></div>
+      <div class="sr"><div class="ic" style="background:var(--ring-track);color:var(--text-2)"><span class="ico" data-i="doc"></span></div><div><b>Terms and privacy policy</b></div><div class="tr"><span class="ico" data-i="chevR"></span></div></div>
+    </div>
+    <div class="foot caption">Vital 1.0 (1)</div>
+  </div>
+</div>
+<div class="home-ind"></div>
+<script src="../shared.js"></script>
+</body>
+</html>

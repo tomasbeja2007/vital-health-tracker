@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=393">
+<title>Recovery detail</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+  .ring .num { flex-direction: column; align-items: center; }
+  .axisrow { display: flex; justify-content: space-between; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="statusbar" data-time="8:13"></div>
+<div class="navbar layer">
+  <div class="back glass"><span class="ico" data-i="chevL"></span></div>
+  <div class="mid"><b>Recovery</b><span>Tue, Mar 10</span></div><div></div>
+</div>
+<div class="layer">
+  <div class="hero-ring">
+    <div class="ring" data-v="78" data-color="var(--thriving)" data-size="220" data-w="16">
+      <div class="num"><span class="metric-xl" style="font-size:72px">78<span class="unit">%</span></span><span class="label" style="color:var(--thriving);margin-top:8px;font-size:13px">Thriving</span></div>
+    </div>
+    <div class="caption" style="margin-top:16px">Your 30-day average is 61%</div>
+  </div>
+
+  <div class="section">
+    <div class="section-h"><span class="label">What shaped it</span><span class="caption">vs your 30 days</span></div>
+    <div class="glass card" style="padding:2px 16px">
+      <div class="brow">
+        <div class="chip-ico" style="background:color-mix(in srgb,var(--t-hrv) 16%,transparent);color:var(--t-hrv)"><span class="ico" data-i="wave"></span></div>
+        <div class="meta"><div class="label">HRV</div><div class="caption">30-day: 54 ms</div></div>
+        <div class="val"><span class="metric-m">62</span> <span class="caption">ms</span><div class="delta" style="color:var(--thriving);justify-content:flex-end"><span class="ico" data-i="up"></span>8 above</div></div>
+      </div>
+      <div class="brow">
+        <div class="chip-ico" style="background:color-mix(in srgb,var(--t-rhr) 16%,transparent);color:var(--t-rhr)"><span class="ico" data-i="heart"></span></div>
+        <div class="meta"><div class="label">Resting heart rate</div><div class="caption">30-day: 55 bpm</div></div>
+        <div class="val"><span class="metric-m">52</span> <span class="caption">bpm</span><div class="delta" style="color:var(--thriving);justify-content:flex-end"><span class="ico" data-i="down"></span>3 below</div></div>
+      </div>
+      <div class="brow">
+        <div class="chip-ico" style="background:color-mix(in srgb,var(--sleep) 16%,transparent);color:var(--sleep)"><span class="ico" data-i="moon"></span></div>
+        <div class="meta"><div class="label">Sleep</div><div class="caption">30-day: 79%</div></div>
+        <div class="val"><span class="metric-m">84</span> <span class="caption">%</span><div class="delta" style="color:var(--thriving);justify-content:flex-end"><span class="ico" data-i="up"></span>5 above</div></div>
+      </div>
+      <div class="brow">
+        <div class="chip-ico" style="background:color-mix(in srgb,var(--t-resp) 16%,transparent);color:var(--t-resp)"><span class="ico" data-i="lungs"></span></div>
+        <div class="meta"><div class="label">Respiratory rate</div><div class="caption">30-day: 14.5 br/min</div></div>
+        <div class="val"><span class="metric-m">14.6</span> <span class="caption">br/min</span><div class="delta t2" style="justify-content:flex-end"><span class="ico" data-i="flat"></span>Steady</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-h"><span class="label">Last 30 days</span><span class="legend"><span><i class="dot" style="background:var(--thriving)"></i>Thriving</span><span><i class="dot" style="background:var(--steady)"></i>Steady</span><span><i class="dot" style="background:var(--low)"></i>Low</span></span></div>
+    <div class="glass card" style="padding:44px 16px 14px">
+      <div class="bars chart" data-w="321" data-h="130" data-gap="3" data-max="100"
+        data-values="62,58,71,66,45,38,52,60,64,70,74,61,55,68,72,66,59,48,63,69,73,58,62,67,29,41,55,63,70,78"
+        data-bands="s,s,t,s,s,s,s,s,s,t,t,s,s,t,t,s,s,s,s,t,t,s,s,t,l,s,s,s,t,t">
+        <div class="tip" style="top:-36px">Today · 78%</div>
+      </div>
+      <div class="axisrow axis"><span>Feb 9</span><span>Feb 23</span><span>Mar 10</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="insight">Your HRV is above your 30-day range for the third morning running. The rough patch on the 5th is fully behind you.</div>
+  </div>
+  <div style="height:130px"></div>
+</div>
+<div class="tabfade"></div>
+<nav class="tabbar glass">
+  <div class="tab on"><span class="ico" data-i="sun"></span>Today</div>
+  <div class="tab"><span class="ico" data-i="wave"></span>Vitals</div>
+  <div class="tab"><span class="ico" data-i="trend"></span>Trends</div>
+</nav>
+<div class="home-ind"></div>
+<script src="../shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+.DS_Store
+*.xcodeproj/
+xcuserdata/
+DerivedData/
+.build/
+Packages/VitalCore/.build/
+__pycache__/
+art/**/*-60.png

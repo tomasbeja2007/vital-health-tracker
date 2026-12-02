@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=393">
+<title>Today · night</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+  .hero { position: relative; height: 392px; }
+  .orb-float { position: absolute; top: 118px; left: 226px; }
+  .rings { position: absolute; left: 0; right: 0; top: 246px; display: flex; justify-content: space-between; padding: 0 22px; }
+  .ring .num { color: var(--ring-text); }
+  .ring-label { color: var(--ring-text); }
+  .greet { position: absolute; left: 24px; top: 126px; }
+  .headline-card { margin: 8px var(--m) 0; }
+  .headline-card p { margin: 8px 0 16px; color: var(--text-2); }
+  .tile .label { color: var(--text-2); }
+  .tl-row { display: grid; grid-template-columns: 52px 1fr auto; gap: 14px; align-items: center; padding: 12px 0; }
+  .tl-row + .tl-row { border-top: 1px solid var(--stroke); }
+  .tl-block { width: 52px; height: 52px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #0E1216; }
+  .tl-block .metric-m { font-size: 20px; } .tl-block .ico { width: 14px; height: 14px; }
+  .tl-times { display: grid; grid-template-columns: auto 2px; gap: 10px; align-items: stretch; text-align: right; font: 500 14px/1.45 var(--f-num); font-variant-numeric: tabular-nums; font-size: 16px; }
+  .tl-times b { display: block; width: 2px; border-radius: 1px; }
+  .stress-strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-top: 12px; }
+  .stress-strip i { height: 6px; border-radius: 3px; }
+  .trend-cell { padding: 14px 16px; }
+</style>
+</head>
+<body class="has-scene scene-night">
+<div class="scene">
+  <img class="only-dark" src="../assets/scene-night-dark.svg" alt="">
+  <img class="only-light" src="../assets/scene-night-light.svg" alt="">
+  <div class="mist"></div>
+  <div class="band" style="background: var(--low)"></div>
+  <div class="fade"></div>
+</div>
+
+<div class="hero layer">
+  <div class="statusbar on-scene" data-time="22:14"></div>
+  <div class="topbar">
+    <div class="avatar">JL</div>
+    <div class="datepill on-scene-glass"><span class="ico" data-i="chevL"></span>Today<span class="ico off" data-i="chevR"></span></div>
+    <div class="syncdot"><i></i></div>
+  </div>
+  <div class="greet on-scene scene-legible">
+    <div class="label t2">Thursday, March 5</div>
+    <div class="headline" style="margin-top:6px">Good evening,<br>Jordan</div>
+  </div>
+  <div class="orb-float"><div class="orb" style="--s:76px;--band:var(--low)"><div class="halo"></div><div class="core"><div class="swirl"></div><div class="shade"></div><div class="spec"></div></div></div></div>
+
+  <div class="rings">
+    <div class="ring-wrap">
+      <div class="ring" data-v="58" data-color="var(--sleep)" data-size="104"><div class="num scene-legible"><span class="metric-l">58<span class="unit">%</span></span></div></div>
+      <div class="ring-label label scene-legible">Sleep<span class="ico" data-i="chevR"></span></div>
+    </div>
+    <div class="ring-wrap">
+      <div class="ring" data-v="29" data-color="var(--low)" data-size="104" data-delay="120"><div class="num scene-legible"><span class="metric-l">29<span class="unit">%</span></span></div></div>
+      <div class="ring-label label scene-legible">Recovery<span class="ico" data-i="chevR"></span></div>
+    </div>
+    <div class="ring-wrap">
+      <div class="ring" data-v="2.1" data-max="10" data-range="1.5-4" data-color="var(--effort)" data-size="104" data-delay="240"><div class="num scene-legible"><span class="metric-l">2.1</span></div></div>
+      <div class="ring-label label scene-legible">Effort<span class="ico" data-i="chevR"></span></div>
+    </div>
+  </div>
+</div>
+
+<div class="layer">
+  <div class="glass card headline-card">
+    <div class="headline">Recovery is low today. Take it slow; nothing needs proving.</div>
+    <p class="body">Resting heart rate is 61 bpm, 6 above your usual, and HRV is 13 ms below it. Short nights tend to show up here first.</p>
+    <span class="pill glass" style="border-radius:999px">Why 29%?<span class="ico" data-i="chevR" style="width:14px;height:14px"></span></span>
+  </div>
+
+  <div class="section" style="margin-top:12px">
+    <div class="grid2">
+      <div class="glass tile">
+        <div class="label">Health monitor</div>
+        <div class="row" style="margin-top:14px;gap:8px;align-items:baseline"><span class="metric-m">4/5</span><span class="caption">within range</span></div>
+        <div class="status" style="margin-top:14px;color:var(--steady)"><span class="ico" data-i="info" style="width:13px;height:13px"></span>1 outside range</div>
+      </div>
+      <div class="glass tile">
+        <div class="label">Stress</div>
+        <div style="margin-top:14px"><span class="metric-m" style="color:var(--elevated)">ELEVATED</span><div class="caption" style="margin-top:4px">Last reading 21:48</div></div>
+        <div class="stress-strip" style="margin-top:10px">
+          <i style="background:var(--calm)"></i><i style="background:var(--calm)"></i><i style="background:var(--balanced)"></i><i style="background:var(--elevated)"></i><i style="background:var(--elevated)"></i><i style="background:var(--balanced)"></i><i style="background:var(--calm)"></i><i style="background:var(--calm)"></i><i style="background:var(--ring-track)"></i><i style="background:var(--ring-track)"></i><i style="background:var(--ring-track)"></i><i style="background:var(--ring-track)"></i>
+        </div>
+        <div class="between caption" style="margin-top:6px;font-size:11px"><span>00:00</span><span>Now</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-h"><span class="label">Today's timeline</span></div>
+    <div class="glass card" style="padding:4px 16px">
+      <div class="tl-row">
+        <div class="tl-block" style="background:var(--sleep)"><span class="ico" data-i="moon"></span><span class="metric-m">58</span></div>
+        <div><div class="title" style="font-size:17px">Sleep</div><div class="caption">6h 12m asleep · 86% efficient</div></div>
+        <div class="tl-times"><div>23:58<br>06:10</div><b style="background:var(--sleep)"></b></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-block" style="background:var(--effort)"><span class="ico" data-i="walk"></span><span class="metric-m">1.2</span></div>
+        <div><div class="title" style="font-size:17px">Outdoor walk</div><div class="caption">32 min · avg 104 bpm</div></div>
+        <div class="tl-times"><div>12:40<br>13:12</div><b style="background:var(--effort)"></b></div>
+      </div>
+      <div class="tl-row" style="grid-template-columns:52px 1fr">
+        <div style="display:grid;place-items:center"><span class="ico t2" data-i="walk"></span></div>
+        <div class="body"><span style="font-weight:600">5,120</span> <span class="t2">steps</span> · <span style="font-weight:600">268</span> <span class="t2">kcal active</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-h"><span class="label">Last 7 days</span></div>
+    <div class="grid2">
+      <div class="glass tile trend-cell">
+        <div class="label t2">HRV</div>
+        <div class="row" style="gap:4px;align-items:baseline;margin-top:6px"><span class="metric-m">41</span><span class="caption">ms</span></div>
+        <div class="spark" data-points="55,57,52,58,54,47,41" data-tint="var(--t-hrv)" data-w="136" data-h="34" style="margin-top:10px"></div>
+      </div>
+      <div class="glass tile trend-cell">
+        <div class="label t2">Resting HR</div>
+        <div class="row" style="gap:4px;align-items:baseline;margin-top:6px"><span class="metric-m">61</span><span class="caption">bpm</span></div>
+        <div class="spark" data-points="54,55,56,54,55,58,61" data-tint="var(--t-rhr)" data-w="136" data-h="34" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+  <div style="height:130px"></div>
+</div>
+
+<div class="tabfade"></div>
+<nav class="tabbar glass">
+  <div class="tab on"><span class="ico" data-i="sun"></span>Today</div>
+  <div class="tab"><span class="ico" data-i="wave"></span>Vitals</div>
+  <div class="tab"><span class="ico" data-i="trend"></span>Trends</div>
+</nav>
+<div class="home-ind"></div>
+<script src="../shared.js"></script>
+</body>
+</html>

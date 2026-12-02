@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<defs>
+<radialGradient id="hrvhighg"><stop offset="0" stop-color="#E25A7F" stop-opacity="0.45"/><stop offset="1" stop-color="#E25A7F" stop-opacity="0"/></radialGradient>
+</defs>
+<path d="M93.7 52.0 L166.7 72.0 L174.3 78.0 L94.3 72.1 Z" fill="#27292B" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>
+<path d="M94.3 72.1 L174.3 78.0 L124.8 188.0 Z" fill="#63686D" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>
+<path d="M120.2 66.5 L134.7 74.3 L166.7 72.0 L93.7 52.0 Z" fill="#27292B" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>
+<path d="M68.9 86.9 L93.7 52.0 L94.3 72.1 L45.6 107.5 Z" fill="#27292B" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>
+<path d="M45.6 107.5 L94.3 72.1 L124.8 188.0 Z" fill="#3E4145" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>
+<path d="M114.4 71.8 L120.2 66.5 L93.7 52.0 L68.9 86.9 Z" fill="#27292B" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>
+<path d="M166.7 72.0 L178.8 107.7 L194.4 127.1 L174.3 78.0 Z" fill="#27292B" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>
+<path d="M134.7 74.3 L133.4 71.5 L178.8 107.7 L166.7 72.0 Z" fill="#282A2C" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>
+<path d="M174.3 78.0 L194.4 127.1 L124.8 188.0 Z" fill="#5D6267" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>
+<path d="M122.5 74.6 L114.4 71.8 L68.9 86.9 L110.3 117.2 Z" fill="#27292B" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>
+<path d="M109.9 134.7 L45.6 107.5 L124.8 188.0 Z" fill="#27292B" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>
+<path d="M133.4 71.5 L122.5 74.6 L110.3 117.2 L178.8 107.7 Z" fill="#27292B" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>
+<path d="M194.4 127.1 L109.9 134.7 L124.8 188.0 Z" fill="#2A2D2F" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>
+<path d="M110.3 117.2 L68.9 86.9 L45.6 107.5 L109.9 134.7 Z" fill="#27292B" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>
+<path d="M178.8 107.7 L110.3 117.2 L109.9 134.7 L194.4 127.1 Z" fill="#27292B" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>
+</svg>

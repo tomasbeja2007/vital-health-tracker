@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-lock="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=393">
+<title>Onboarding · history reveal</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+  body { height: 852px; overflow: hidden; }
+  .progress { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; padding: 4px 28px 0; }
+  .progress i { height: 3px; border-radius: 2px; background: rgba(255,255,255,.12); } .progress i.on { background: #5FD3C4; }
+  .block { position: absolute; left: 28px; right: 28px; }
+  .serif { font: 400 30px/1.1 var(--f-serif); }
+  .roll { display: flex; align-items: flex-end; gap: 2px; height: 124px; overflow: hidden; margin: 10px 0 6px; position: relative;
+    -webkit-mask: linear-gradient(to bottom, transparent 0, #000 22%, #000 100%); mask: linear-gradient(to bottom, transparent 0, #000 22%, #000 100%); }
+  .roll .col { display: flex; flex-direction: column; font: 700 88px/.98 var(--f-num); font-variant-numeric: tabular-nums; letter-spacing: -1px; }
+  .roll .col span:not(:last-child) { opacity: .22; }
+  .roll .col span:last-child { background: linear-gradient(180deg, #E9FFF8 10%, #6EF3D6 60%, #B9BAE9 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .roll .sep { font: 700 88px/.98 var(--f-num); background: linear-gradient(180deg, #E9FFF8, #6EF3D6 60%, #B9BAE9); -webkit-background-clip: text; color: transparent; }
+  .roll .wd { align-self: flex-end; margin-left: 10px; margin-bottom: 12px; font: 400 30px/1 var(--f-serif); color: #F2F4F5; }
+  .second .big { font: 700 56px/1 var(--f-num); letter-spacing: -.5px; }
+  .foot { position: absolute; left: 28px; right: 28px; bottom: 124px; display: flex; gap: 8px; font: 400 13px/1.4 var(--f-ui); color: var(--text-2); }
+  .foot .ico { width: 15px; height: 15px; margin-top: 2px; }
+  .cta { position: absolute; left: 20px; right: 20px; bottom: 44px; }
+</style>
+</head>
+<body class="deep">
+<div class="statusbar" data-time="9:44"></div>
+<div class="progress"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+<div class="block" style="top:122px">
+  <div class="serif" style="color:var(--text-2)">You've slept</div>
+  <div class="roll" aria-label="2,184 nights">
+    <div class="col"><span>1</span><span>2</span></div><div class="sep">,</div>
+    <div class="col"><span>0</span><span>1</span></div>
+    <div class="col"><span>7</span><span>8</span></div>
+    <div class="col"><span>3</span><span>4</span></div>
+    <div class="wd">nights</div>
+  </div>
+  <div class="serif">with your iPhone nearby.</div>
+</div>
+<div class="block second" style="top:418px">
+  <div class="serif" style="color:var(--text-2)">and walked</div>
+  <div style="display:flex;align-items:baseline;gap:10px;margin-top:8px"><span class="big">4.1</span><span class="serif">million steps.</span></div>
+</div>
+<div class="foot"><span class="ico" data-i="info"></span><span>Based on data in Apple Health since Mar 2019. Counted on this iPhone; nothing was uploaded.</span></div>
+<div class="cta"><div class="glow-btn">Continue</div></div>
+<div class="home-ind"></div>
+<script src="../shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=393">
+<title>Sleep detail</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+  .top { display: grid; grid-template-columns: 136px 1fr; gap: 20px; align-items: center; padding: 8px var(--m) 0; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; margin-top: 14px; }
+  .facts .k { font: 600 11px/1 var(--f-ui); letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-2); }
+  .facts .v { font: 700 20px/1 var(--f-num); margin-top: 5px; font-variant-numeric: tabular-nums; }
+  .lanes { position: absolute; left: 0; top: 0; bottom: 22px; display: grid; grid-template-rows: repeat(4, 1fr); font: 500 11px/1 var(--f-ui); color: var(--text-2); }
+  .lanes span { display: flex; align-items: center; }
+  .hyp-wrap { position: relative; padding-left: 50px; }
+  .axisrow { display: flex; justify-content: space-between; margin-top: 8px; }
+  .sugg { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sugg .metric-l { font-size: 44px; }
+  .tib { position: relative; height: 46px; margin-top: 18px; }
+  .tib svg { display: block; }
+</style>
+</head>
+<body>
+<div class="statusbar" data-time="8:14"></div>
+<div class="navbar layer">
+  <div class="back glass"><span class="ico" data-i="chevL"></span></div>
+  <div class="mid"><b>Sleep</b><span>Night of Mon, Mar 9</span></div><div></div>
+</div>
+<div class="layer">
+  <div class="top">
+    <div class="ring" data-v="84" data-color="var(--sleep)" data-size="136" data-w="12"><div class="num"><span class="metric-l">84<span class="unit">%</span></span></div></div>
+    <div>
+      <div class="label t2">Asleep</div>
+      <div class="metric-l" style="margin-top:6px">7<span class="unit">h</span> 42<span class="unit">m</span></div>
+      <div class="facts">
+        <div><div class="k">In bed</div><div class="v">8h 14m</div></div>
+        <div><div class="k">Efficiency</div><div class="v">93%</div></div>
+        <div><div class="k">Sleep need</div><div class="v">8h 05m</div></div>
+        <div><div class="k">Bedtime</div><div class="v">23:12</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-h"><span class="label">Stages</span><span class="caption">23:12 – 07:26</span></div>
+    <div class="glass card" style="padding:18px 16px 14px">
+      <div class="hyp-wrap">
+        <div class="lanes"><span>Awake</span><span>REM</span><span>Core</span><span>Deep</span></div>
+        <div class="hypno" data-w="271" data-h="132" data-total="494"
+          data-segs="a:0:14,c:14:40,d:40:82,c:82:110,r:110:128,c:128:150,d:150:178,c:178:210,a:210:214,r:214:240,c:240:290,d:290:302,c:302:330,r:330:352,c:352:400,a:400:406,r:406:436,c:436:486,a:486:494"></div>
+        <div class="axisrow axis"><span>23:12</span><span>01:00</span><span>03:00</span><span>05:00</span><span>07:26</span></div>
+      </div>
+      <div class="hair" style="margin:14px 0 12px"></div>
+      <div class="legend" style="display:grid;grid-template-columns:1fr 1fr">
+        <span><i class="dot" style="background:var(--st-awake)"></i>Awake <b>32m</b></span>
+        <span><i class="dot" style="background:var(--st-rem)"></i>REM <b>1h 36m</b></span>
+        <span><i class="dot" style="background:var(--st-core)"></i>Core <b>4h 44m</b></span>
+        <span><i class="dot" style="background:var(--st-deep)"></i>Deep <b>1h 22m</b></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="glass card" style="padding:2px 16px">
+      <div class="brow"><div class="chip-ico" style="background:color-mix(in srgb,var(--sleep) 16%,transparent);color:var(--sleep)"><span class="ico" data-i="sparkle"></span></div>
+        <div class="meta"><div class="label">Restorative</div><div class="caption">30-day: 2h 41m · 36%</div></div>
+        <div class="val"><span class="metric-m">2h 58m</span><div class="caption" style="margin-top:4px">39% of sleep</div></div></div>
+      <div class="brow"><div class="chip-ico" style="background:color-mix(in srgb,var(--sleep) 16%,transparent);color:var(--sleep)"><span class="ico" data-i="calendar"></span></div>
+        <div class="meta"><div class="label">Consistency</div><div class="caption">30-day: 76%</div></div>
+        <div class="val"><span class="metric-m">82</span> <span class="caption">%</span><div class="delta" style="color:var(--thriving);justify-content:flex-end"><span class="ico" data-i="up"></span>6 above</div></div></div>
+      <div class="brow"><div class="chip-ico" style="background:color-mix(in srgb,var(--sleep) 16%,transparent);color:var(--sleep)"><span class="ico" data-i="bed"></span></div>
+        <div class="meta"><div class="label">Sleep debt</div><div class="caption">30-day: 41m</div></div>
+        <div class="val"><span class="metric-m">23</span> <span class="caption">min</span><div class="delta" style="color:var(--thriving);justify-content:flex-end"><span class="ico" data-i="down"></span>18 less</div></div></div>
+      <div class="brow"><div class="chip-ico" style="background:color-mix(in srgb,var(--st-awake) 16%,transparent);color:var(--st-awake)"><span class="ico" data-i="bell"></span></div>
+        <div class="meta"><div class="label">Interruptions</div><div class="caption">30-day: 3 per night</div></div>
+        <div class="val"><span class="metric-m">2</span> <span class="caption">wakes</span><div class="delta t2" style="justify-content:flex-end"><span class="ico" data-i="flat"></span>Usual</div></div></div>
+      <div class="brow"><div class="chip-ico" style="background:color-mix(in srgb,var(--t-resp) 16%,transparent);color:var(--t-resp)"><span class="ico" data-i="lungs"></span></div>
+        <div class="meta"><div class="label">Respiratory rate</div><div class="caption">30-day: 14.5 br/min</div></div>
+        <div class="val"><span class="metric-m">14.6</span> <span class="caption">br/min</span><div class="delta t2" style="justify-content:flex-end"><span class="ico" data-i="flat"></span>Steady</div></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-h"><span class="label">Tonight</span></div>
+    <div class="glass card">
+      <div class="sugg">
+        <div><div class="caption">Suggested bedtime</div><div class="metric-l" style="margin-top:6px;color:var(--sleep)">22:40</div></div>
+        <div><div class="caption">Your usual wake</div><div class="metric-l" style="margin-top:6px">07:00</div></div>
+      </div>
+      <div class="tib">
+        <svg width="313" height="46" viewBox="0 0 313 46">
+          <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--sleep)" fill-opacity=".14"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--sleep)" stroke-opacity=".55" stroke-width="2"/></pattern></defs>
+          <rect x="0" y="6" width="313" height="20" rx="10" fill="var(--ring-track)"/>
+          <!-- axis 21:00 -> 09:00 (12h = 313px): window 22:40 -> 07:00 = 43.5 .. 260.8 -->
+          <rect x="43.5" y="6" width="217.3" height="20" rx="10" fill="url(#hatch)"/>
+          <rect x="43.5" y="6" width="217.3" height="20" rx="10" fill="none" stroke="var(--sleep)" stroke-opacity=".6"/>
+          <text x="0" y="43" class="axis">21:00</text><text x="156" y="43" class="axis" text-anchor="middle">03:00</text><text x="313" y="43" class="axis" text-anchor="end">09:00</text>
+        </svg>
+      </div>
+      <p class="caption" style="margin:8px 0 0">8h 05m of sleep need plus 15 minutes to fall asleep, counted back from your usual wake.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-h"><span class="label">Last 14 nights</span><span class="legend"><span><svg width="16" height="2"><line x1="0" x2="16" y1="1" y2="1" stroke="var(--text-2)" stroke-dasharray="4 3" stroke-width="1.5"/></svg>Need 8h 05m</span></span></div>
+    <div class="glass card" style="padding:44px 16px 14px">
+      <div class="bars chart" data-w="321" data-h="120" data-gap="7" data-max="9.5" data-line="8.08" data-color="var(--sleep)"
+        data-values="7.1,6.8,7.6,7.9,6.9,7.4,8.1,7.0,6.2,7.2,7.6,7.4,7.9,7.7">
+        <div class="tip" style="top:-36px">Mon · 7h 42m</div>
+      </div>
+      <div class="axisrow axis"><span>Feb 25</span><span>Mar 3</span><span>Mar 9</span></div>
+    </div>
+  </div>
+  <div style="height:130px"></div>
+</div>
+<div class="tabfade"></div>
+<nav class="tabbar glass">
+  <div class="tab on"><span class="ico" data-i="sun"></span>Today</div>
+  <div class="tab"><span class="ico" data-i="wave"></span>Vitals</div>
+  <div class="tab"><span class="ico" data-i="trend"></span>Trends</div>
+</nav>
+<div class="home-ind"></div>
+<script src="../shared.js"></script>
+</body>
+</html>
