@@ -51,3 +51,8 @@ One line each: decision — reason.
 - Downsell offers $39.99/year once, without a trial, and returns to plans — a plain one-time offer, not a countdown.
 - Milestone reveal shows only the date found, no social counts ("x% of people") — Vital has no backend, so such numbers would be invented.
 - History-reveal ghost digits are blurred and masked to a motion trace — in a still frame the cropped digits looked like a glitch.
+
+## Phase 1 feedback (user)
+- Effort is shown as a percentage 0–100% (user: "2.1/10 should mean 21%"); suggested ranges, workout contributions and charts follow (60–85%, +57%). The TRIMP maths is unchanged; the 0–10 value is ×10.
+- Everything ~14% smaller and denser (type ≥18 pt ×0.86, 16–17 pt −1; cards pad 16, sections 24, Vitals cards 116 pt); Today orb 60 pt, rings 92 pt; ring glow 22% opacity, orb halo 22% and tighter, specular softer — user found glows too strong and elements too big.
+- User asked to stop polishing mock-ups and start the app; final mock-up re-shoot skipped, `mockups/shots/` predates the size change.

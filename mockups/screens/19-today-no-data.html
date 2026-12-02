@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../shared.css">
 <style>
   .hero { position: relative; height: 392px; }
-  .orb-float { position: absolute; top: 104px; left: 290px; }
+  .orb-float { position: absolute; top: 112px; left: 298px; }
   .rings { position: absolute; left: 0; right: 0; top: 246px; display: flex; justify-content: space-between; padding: 0 22px; }
   .ring .num { color: var(--ring-text); }
   .ring-label { color: var(--ring-text); }
@@ -17,8 +17,8 @@
   .tl-row { display: grid; grid-template-columns: 52px 1fr auto; gap: 14px; align-items: center; padding: 12px 0; }
   .tl-row + .tl-row { border-top: 1px solid var(--stroke); }
   .tl-block { width: 52px; height: 52px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--tl-ink); }
-  .tl-block .metric-m { font-size: 20px; } .tl-block .ico { width: 14px; height: 14px; }
-  .tl-times { display: grid; grid-template-columns: auto 2px; gap: 10px; align-items: stretch; text-align: right; font: 500 14px/1.45 var(--f-num); font-variant-numeric: tabular-nums; font-size: 16px; }
+  .tl-block .metric-m { font-size: 17px; } .tl-block .ico { width: 14px; height: 14px; }
+  .tl-times { display: grid; grid-template-columns: auto 2px; gap: 10px; align-items: stretch; text-align: right; font: 500 14px/1.45 var(--f-num); font-variant-numeric: tabular-nums; font-size: 15px; }
   .tl-times b { display: block; width: 2px; border-radius: 1px; }
   .stress-strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-top: 12px; }
   .stress-strip i { height: 6px; border-radius: 3px; }
@@ -50,19 +50,19 @@
     <div class="label t2">Tuesday, March 10</div>
     <div class="headline" style="margin-top:6px">Good morning, Jordan</div>
   </div>
-  <div class="orb-float"><div class="orb dim" style="--s:76px;--band:#8A9096"><div class="halo"></div><div class="core"><div class="swirl"></div><div class="shade"></div><div class="spec"></div></div></div></div>
+  <div class="orb-float"><div class="orb dim" style="--s:60px;--band:#8A9096"><div class="halo"></div><div class="core"><div class="swirl"></div><div class="shade"></div><div class="spec"></div></div></div></div>
 
   <div class="rings">
     <div class="ring-wrap">
-      <div class="ring with-disc ghost" data-v="0" data-state="ghost" data-color="var(--sleep)" data-size="104"><div class="num scene-legible"><span class="metric-l" style="opacity:.35">–</span></div></div>
+      <div class="ring with-disc ghost" data-v="0" data-state="ghost" data-color="var(--sleep)" data-size="92"><div class="num scene-legible"><span class="metric-l" style="opacity:.35">–</span></div></div>
       <div class="ring-label label scene-legible">Sleep<span class="ico" data-i="chevR"></span></div>
     </div>
     <div class="ring-wrap">
-      <div class="ring with-disc ghost" data-v="0" data-state="ghost" data-color="var(--thriving)" data-size="104" data-delay="120"><div class="num scene-legible"><span class="metric-l" style="opacity:.35">–</span></div></div>
+      <div class="ring with-disc ghost" data-v="0" data-state="ghost" data-color="var(--thriving)" data-size="92" data-delay="120"><div class="num scene-legible"><span class="metric-l" style="opacity:.35">–</span></div></div>
       <div class="ring-label label scene-legible">Recovery<span class="ico" data-i="chevR"></span></div>
     </div>
     <div class="ring-wrap">
-      <div class="ring with-disc ghost" data-v="0" data-state="ghost" data-color="var(--effort)" data-size="104" data-delay="240"><div class="num scene-legible"><span class="metric-l" style="opacity:.35">–</span></div></div>
+      <div class="ring with-disc ghost" data-v="0" data-state="ghost" data-color="var(--effort)" data-size="92" data-delay="240"><div class="num scene-legible"><span class="metric-l" style="opacity:.35">–</span></div></div>
       <div class="ring-label label scene-legible">Effort<span class="ico" data-i="chevR"></span></div>
     </div>
   </div>

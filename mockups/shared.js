@@ -79,10 +79,10 @@
     }
     const ghost = el.dataset.state === "calibrating" || el.dataset.state === "ghost";
     const svg = `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">
-      <defs><filter id="${gid}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${w * 0.6}"/></filter></defs>
+      <defs><filter id="${gid}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${w * 0.45}"/></filter></defs>
       <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--ring-track)" stroke-width="${w}"/>
       ${range}
-      ${ghost ? "" : `<circle class="arcglow" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}" stroke-opacity=".5" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${frac * C} ${C}" transform="rotate(-90 ${size / 2} ${size / 2})" filter="url(#${gid})"/>
+      ${ghost ? "" : `<circle class="arcglow" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}" stroke-opacity=".22" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${frac * C} ${C}" transform="rotate(-90 ${size / 2} ${size / 2})" filter="url(#${gid})"/>
       <circle class="arc" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${C} ${C}" stroke-dashoffset="${C}" transform="rotate(-90 ${size / 2} ${size / 2})"/>`}
     </svg>`;
     el.insertAdjacentHTML("afterbegin", svg);
@@ -201,7 +201,7 @@
   document.querySelectorAll(".combo[data-effort]").forEach((el) => {
     const e = el.dataset.effort.split(",").map(Number), r = el.dataset.recovery.split(",").map(Number);
     const w = +el.dataset.w || 320, h = +el.dataset.h || 160, n = e.length;
-    const X = (i) => 8 + (i * (w - 16)) / (n - 1), YE = (v) => h - (v / 10) * h, YR = (v) => h - (v / 100) * h;
+    const X = (i) => 8 + (i * (w - 16)) / (n - 1), YE = (v) => h - (v / 100) * h, YR = (v) => h - (v / 100) * h;
     const band = (v) => (v >= 67 ? "var(--thriving)" : v >= 34 ? "var(--steady)" : "var(--low)");
     let out = "";
     [0, 0.5, 1].forEach((f) => { out += `<line x1="0" x2="${w}" y1="${h * f}" y2="${h * f}" stroke="var(--stroke)"/>`; });
@@ -210,7 +210,7 @@
     e.forEach((v, i) => { out += `<circle cx="${X(i)}" cy="${YE(v)}" r="3" fill="var(--effort)"/>`; });
     r.forEach((v, i) => { out += `<circle cx="${X(i)}" cy="${YR(v)}" r="4.5" fill="${band(v)}" stroke="var(--night)" stroke-width="1.5"/>`; });
     const L = n - 1;
-    out += `<text x="${X(L) + 9}" y="${YE(e[L]) + 4}" text-anchor="start" class="axis" style="fill:var(--effort);font-weight:700;font-size:12px">${e[L].toFixed(1)}</text>`;
+    out += `<text x="${X(L) + 9}" y="${YE(e[L]) + 4}" text-anchor="start" class="axis" style="fill:var(--effort);font-weight:700;font-size:12px">${e[L]}%</text>`;
     out += `<text x="${X(L) + 9}" y="${YR(r[L]) + 4}" text-anchor="start" class="axis" style="fill:${band(r[L])};font-weight:700;font-size:12px">${r[L]}%</text>`;
     el.insertAdjacentHTML("afterbegin", `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="overflow:visible">${out}</svg>`);
   });
