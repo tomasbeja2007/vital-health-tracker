@@ -17,7 +17,7 @@
   /* scores */
   --sleep: #A9B4F0; --effort: #3FA3FF; --thriving: #22E3A0; --steady: #F5C94A; --low: #FF6B5E;
   /* stages */
-  --st-awake: #FF9F7A; --st-rem: #9F8CFF; --st-core: #5E8CFF; --st-deep: #2E4BB8;
+  --st-awake: #FF9F7A; --st-rem: #9F8CFF; --st-core: #5E8CFF; --st-deep: #3A5BD0;
   /* stress */
   --calm: #5FD3C4; --balanced: #9CC59A; --elevated: #F5C94A; --high: #FF8B5E;
   /* metric tints (wash colours) */
@@ -28,7 +28,8 @@
   /* orb */
   --orb-teal: #6EF3D6; --orb-lav: #B9BAE9; --orb-peach: #FFC7A8;
   /* glass */
-  --glass: rgba(255,255,255,.06); --glass-strong: rgba(255,255,255,.10); --glass-edge: rgba(255,255,255,.10);
+  --glass: rgba(255,255,255,.045); --glass-top: rgba(255,255,255,.075); --glass-rim: rgba(255,255,255,.14); --glass-strong: rgba(255,255,255,.10); --glass-edge: rgba(255,255,255,.10);
+  --tab-bg: rgba(24,30,36,.78); --ring-disc: rgba(14,18,22,.38); --toggle-off: rgba(255,255,255,.16); --tl-ink: #0E1216;
   --glass-shadow: none; --wash-hi: 22%; --wash-lo: 8%; --wash-base: #161B20;
   --ring-track: rgba(255,255,255,.08);
   --scene-text: #FFFFFF; --scene-text-2: rgba(255,255,255,.78);
@@ -51,7 +52,8 @@
   --sleep: #5B63C9; --effort: #1A7BE0; --thriving: #0E9E74; --steady: #A97800; --low: #D9453A;
   --st-awake: #E5804F; --st-rem: #7A66E8; --st-core: #3F6FE6; --st-deep: #1F3A9E;
   --calm: #23877B; --balanced: #5A8757; --elevated: #A97800; --high: #D9693A;
-  --glass: rgba(255,255,255,.72); --glass-strong: rgba(255,255,255,.86); --glass-edge: rgba(0,0,0,.06);
+  --glass: rgba(255,255,255,.72); --glass-top: rgba(255,255,255,.80); --glass-rim: rgba(255,255,255,.9); --glass-strong: rgba(255,255,255,.86); --glass-edge: rgba(0,0,0,.06);
+  --tab-bg: rgba(255,255,255,.80); --ring-disc: rgba(255,255,255,.62); --toggle-off: rgba(0,0,0,.12); --tl-ink: #FFFFFF;
   --glass-shadow: 0 6px 20px rgba(0,0,0,.06); --wash-hi: 16%; --wash-lo: 5%; --wash-base: #FFFFFF;
   --ring-track: rgba(20,24,27,.08);
   --tab-fade: #F2F1EC;
@@ -109,8 +111,11 @@ body.deep::before { height: 600px; background: radial-gradient(110% 62% at 50% -
 .syncdot i { width: 8px; height: 8px; border-radius: 50%; background: var(--calm); box-shadow: 0 0 0 4px color-mix(in srgb, var(--calm) 22%, transparent); }
 
 /* ---------- glass ---------- */
-.glass { background: var(--glass); backdrop-filter: blur(24px) saturate(1.3); -webkit-backdrop-filter: blur(24px) saturate(1.3);
-  border-radius: var(--r-card); box-shadow: inset 0 1px 0 var(--glass-edge), var(--glass-shadow); position: relative; }
+.glass { background: linear-gradient(180deg, var(--glass-top), var(--glass)); backdrop-filter: blur(24px) saturate(1.3); -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  border-radius: var(--r-card); box-shadow: var(--glass-shadow); position: relative; }
+.glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 1px;
+  background: linear-gradient(180deg, var(--glass-rim), transparent 38%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
 :root[data-theme="light"]:not([data-lock="dark"]) .glass { box-shadow: inset 0 0 0 1px var(--glass-edge), var(--glass-shadow); }
 .on-scene-glass { background: rgba(255,255,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.22); color: #fff; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
 .card { padding: 20px; border-radius: var(--r-card); }
@@ -140,6 +145,9 @@ body.deep::before { height: 600px; background: radial-gradient(110% 62% at 50% -
 .ring { position: relative; display: grid; place-items: center; }
 .ring svg { position: absolute; inset: 0; overflow: visible; }
 .ring .num { position: relative; display: flex; align-items: baseline; justify-content: center; }
+.ring .disc { position: absolute; border-radius: 50%; background: var(--ring-disc); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.of10 { font-size: 40%; color: var(--text-2); font-weight: 600; margin-left: 2px; letter-spacing: 0; }
+.nw { white-space: nowrap; }
 .ring .arc { transition: stroke-dashoffset .9s cubic-bezier(.3,1.25,.4,1); }
 .ring-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .ring-label { display: flex; align-items: center; gap: 2px; }
@@ -180,7 +188,8 @@ body.deep::before { height: 600px; background: radial-gradient(110% 62% at 50% -
 
 /* ---------- tab bar ---------- */
 .tabfade { position: fixed; left: 0; right: 0; bottom: 0; height: 150px; pointer-events: none; z-index: 19;
-  background: linear-gradient(to top, var(--tab-fade) 22%, color-mix(in srgb, var(--tab-fade) 0%, transparent)); width: 393px; margin: 0 auto; }
+  background: linear-gradient(to top, var(--tab-fade) 40%, color-mix(in srgb, var(--tab-fade) 0%, transparent)); width: 393px; margin: 0 auto; }
+.tabbar.glass { background: var(--tab-bg); backdrop-filter: blur(30px) saturate(1.6); -webkit-backdrop-filter: blur(30px) saturate(1.6); }
 .tabbar { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); width: 300px; height: 64px; border-radius: 32px; z-index: 20;
   display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px; gap: 2px; }
 .tabbar .tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: 26px; font: 600 11px/1 var(--f-ui); color: var(--text-2); }
@@ -191,14 +200,18 @@ body.deep::before { height: 600px; background: radial-gradient(110% 62% at 50% -
 /* ---------- orb (CSS build of art/orb) ---------- */
 .orb { --s: 120px; --band: var(--thriving); position: relative; width: var(--s); height: var(--s); flex: none; }
 .orb .halo { position: absolute; inset: -45%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--band) 42%, transparent) 20%, transparent 68%); }
-.orb .core { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: var(--orb-lav);
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
-.orb .swirl { position: absolute; inset: -30%; filter: blur(calc(var(--s) * .09));
-  background: conic-gradient(from 20deg, var(--orb-teal), var(--orb-lav) 30%, var(--orb-peach) 52%, var(--orb-lav) 72%, var(--orb-teal));
+.orb { --o1: var(--orb-teal); --o2: var(--orb-lav); --o3: var(--orb-peach); }
+.orb.mid { --o1: #8FE9D2; --o2: #C9B9E6; --o3: #FFBE9C; }
+.orb.lowv { --o1: #FFC7A8; --o2: #E9B4C8; --o3: #F6A98C; }
+.orb .core { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: var(--o2); }
+.orb .swirl { position: absolute; inset: -12%; filter: blur(calc(var(--s) * .045));
+  background: conic-gradient(from 200deg at 46% 54%, var(--o1) 0deg, var(--o1) 40deg, var(--o2) 120deg, var(--o3) 190deg, var(--o3) 220deg, var(--o2) 290deg, var(--o1) 360deg);
   animation: swirl 8s linear infinite; }
 .orb .shade { position: absolute; inset: 0; border-radius: 50%;
-  background: radial-gradient(circle at 36% 30%, rgba(255,255,255,0) 0, rgba(10,20,24,.08) 58%, rgba(6,14,18,.58) 100%); }
-.orb .spec { position: absolute; left: 18%; top: 14%; width: 34%; height: 20%; border-radius: 50%; background: rgba(255,255,255,.7); filter: blur(calc(var(--s) * .04)); transform: rotate(-28deg); }
+  background: radial-gradient(circle at 38% 32%, rgba(255,255,255,.10) 0, rgba(10,20,24,0) 45%, rgba(8,16,22,.30) 82%, rgba(6,14,18,.55) 100%); }
+.orb .core::after { content: ""; position: absolute; inset: 0; border-radius: 50%; /* fresnel rim */
+  background: radial-gradient(circle at 50% 50%, transparent 86%, rgba(255,255,255,.28) 97%, rgba(255,255,255,.12) 100%); }
+.orb .spec { position: absolute; left: 24%; top: 15%; width: 22%; height: 13%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.95), rgba(255,255,255,.55) 60%, rgba(255,255,255,0)); transform: rotate(-30deg); }
 .orb.dim .swirl { filter: grayscale(1) brightness(.75) blur(calc(var(--s) * .09)); animation: none; }
 .orb.dim .halo { opacity: .15; }
 .orb .val { position: absolute; inset: 0; display: grid; place-items: center; color: #0E1216; font: 700 calc(var(--s) * .3)/1 var(--f-num); letter-spacing: -.5px; mix-blend-mode: normal; }
@@ -282,3 +295,6 @@ body.deep::before { height: 600px; background: radial-gradient(110% 62% at 50% -
 .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font: 500 12px/1 var(--f-ui); color: var(--text-2); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend b { color: var(--text-1); font-weight: 600; }
+
+/* chart tooltip stem */
+.tip .stem { position: absolute; left: 50%; top: 100%; width: 1px; height: 8px; background: var(--text-2); opacity: .6; }

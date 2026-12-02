@@ -69,23 +69,24 @@
     const r = size / 2 - w / 2, C = 2 * Math.PI * r;
     const frac = Math.max(0, Math.min(1, v / max));
     el.style.width = el.style.height = size + "px";
+    const gid = "g" + Math.random().toString(36).slice(2, 9);
     let range = "";
     if (el.dataset.range) {
       const [lo, hi] = el.dataset.range.split("-").map(Number);
-      const rr = r + w / 2 + 5, CC = 2 * Math.PI * rr;
-      const a = lo / max, b = hi / max;
-      range = `<circle cx="${size / 2}" cy="${size / 2}" r="${rr}" fill="none" stroke="${color}" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"
-        stroke-dasharray="${(b - a) * CC} ${CC}" stroke-dashoffset="${-a * CC}" transform="rotate(-90 ${size / 2} ${size / 2})"/>`;
+      const a = lo / max, b = hi / max;  // suggested range drawn on the track itself, faint
+      range = `<circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}" stroke-opacity=".28" stroke-width="${w}"
+        stroke-dasharray="${(b - a) * C} ${C}" stroke-dashoffset="${-a * C}" transform="rotate(-90 ${size / 2} ${size / 2})"/>`;
     }
     const ghost = el.dataset.state === "calibrating" || el.dataset.state === "ghost";
     const svg = `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">
-      <defs><filter id="g${size}${v}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${w * 0.55}"/></filter></defs>
+      <defs><filter id="${gid}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${w * 0.6}"/></filter></defs>
       <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--ring-track)" stroke-width="${w}"/>
       ${range}
-      ${ghost ? "" : `<circle class="arcglow" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}" stroke-opacity=".35" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${frac * C} ${C}" transform="rotate(-90 ${size / 2} ${size / 2})" filter="url(#g${size}${v})"/>
+      ${ghost ? "" : `<circle class="arcglow" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}" stroke-opacity=".5" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${frac * C} ${C}" transform="rotate(-90 ${size / 2} ${size / 2})" filter="url(#${gid})"/>
       <circle class="arc" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${C} ${C}" stroke-dashoffset="${C}" transform="rotate(-90 ${size / 2} ${size / 2})"/>`}
     </svg>`;
     el.insertAdjacentHTML("afterbegin", svg);
+    if (el.classList.contains("with-disc")) { const d = document.createElement("div"); d.className = "disc"; d.style.inset = (w + 3) + "px"; el.insertBefore(d, el.querySelector(".num")); }
     const arc = el.querySelector(".arc");
     if (arc) {
       const delay = +el.dataset.delay || 0;
@@ -142,13 +143,18 @@
     vals.forEach((v, i) => {
       const bh = Math.max(4, (v / max) * (h - 8)), x = i * (bw + gap), y = h - bh;
       const col = map[bands[i]] || el.dataset.color || "var(--text-1)";
-      bars += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="${Math.min(bw / 2, 4)}" fill="${col}" opacity="${i === sel ? 1 : 0.55}"/>`;
+      bars += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="${Math.min(bw / 2, 4)}" fill="${col}" opacity="${i === sel ? 1 : 0.45}"/>`;
     });
     let guide = "";
     if (el.dataset.line) { const ly = h - (+el.dataset.line / max) * (h - 8); guide = `<line x1="0" x2="${w}" y1="${ly}" y2="${ly}" stroke="var(--text-2)" stroke-width="1.2" stroke-dasharray="4 4" opacity=".8"/>`; }
     el.insertAdjacentHTML("afterbegin", `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${bars}${guide}</svg>`);
     const tip = el.querySelector(".tip");
-    if (tip) { const half = tip.offsetWidth / 2, cx = sel * (bw + gap) + bw / 2; tip.style.left = Math.min(w - half, Math.max(half, cx)) + "px"; }
+    if (tip) {
+      const half = tip.offsetWidth / 2, cx = sel * (bw + gap) + bw / 2, left = Math.min(w - half, Math.max(half, cx));
+      const top = h - Math.max(4, (vals[sel] / max) * (h - 8));
+      tip.style.left = left + "px"; tip.style.top = (top - 38) + "px";
+      tip.insertAdjacentHTML("beforeend", `<i class="stem" style="left:${half + (cx - left)}px"></i>`);
+    }
   });
 
   /* ---------- line chart with baseline band: data-points, data-lo, data-hi, data-min, data-max ---------- */
@@ -170,7 +176,9 @@
       <line x1="${X(sel)}" x2="${X(sel)}" y1="0" y2="${h}" stroke="var(--text-2)" stroke-opacity=".4"/>
       <circle cx="${X(sel)}" cy="${Y(pts[sel])}" r="9" fill="${tint}" opacity=".2"/><circle cx="${X(sel)}" cy="${Y(pts[sel])}" r="4.5" fill="${tint}" stroke="var(--night)" stroke-width="2"/></svg>`);
     const tip = el.querySelector(".tip");
-    if (tip) { const half = tip.offsetWidth / 2; tip.style.left = Math.min(w - half, Math.max(half, X(sel))) + "px"; }
+    if (tip) { const half = tip.offsetWidth / 2, left = Math.min(w - half, Math.max(half, X(sel)));
+      tip.style.left = left + "px"; tip.style.top = (Y(pts[sel]) - 46) + "px";
+      tip.insertAdjacentHTML("beforeend", `<i class="stem" style="left:${half + (X(sel) - left)}px;height:14px"></i>`); }
   });
   /* ---------- hypnogram: data-segs="a:0:14,c:14:40,..." (minutes from start), data-start="23:12", data-total ---------- */
   document.querySelectorAll(".hypno[data-segs]").forEach((el) => {
@@ -202,8 +210,8 @@
     e.forEach((v, i) => { out += `<circle cx="${X(i)}" cy="${YE(v)}" r="3" fill="var(--effort)"/>`; });
     r.forEach((v, i) => { out += `<circle cx="${X(i)}" cy="${YR(v)}" r="4.5" fill="${band(v)}" stroke="var(--night)" stroke-width="1.5"/>`; });
     const L = n - 1;
-    out += `<text x="${X(L) - 10}" y="${YE(e[L]) - 9}" text-anchor="end" class="axis" style="fill:var(--effort);font-weight:700;font-size:12px">${e[L].toFixed(1)}</text>`;
-    out += `<text x="${X(L) - 10}" y="${YR(r[L]) - 9}" text-anchor="end" class="axis" style="fill:${band(r[L])};font-weight:700;font-size:12px">${r[L]}%</text>`;
+    out += `<text x="${X(L) + 9}" y="${YE(e[L]) + 4}" text-anchor="start" class="axis" style="fill:var(--effort);font-weight:700;font-size:12px">${e[L].toFixed(1)}</text>`;
+    out += `<text x="${X(L) + 9}" y="${YR(r[L]) + 4}" text-anchor="start" class="axis" style="fill:${band(r[L])};font-weight:700;font-size:12px">${r[L]}%</text>`;
     el.insertAdjacentHTML("afterbegin", `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="overflow:visible">${out}</svg>`);
   });
 })();
