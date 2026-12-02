@@ -34,7 +34,7 @@
 <header>
   <div>
     <h1>Vital · Phase 1 visual target</h1>
-    <p>Fifteen screens at 393 × 852 pt, one demo person and one day (Tue, Mar 10). Screens 1–5 stay dark in either appearance; scroll inside a phone to see the full screen.</p>
+    <p>Fifteen screens plus five supporting states at 393 × 852 pt, one demo person and one day (Tue, Mar 10). Screens 1–5, 17 and 18 stay dark in either appearance; scroll inside a phone to see the full screen.</p>
   </div>
   <div class="switch" role="group" aria-label="Appearance">
     <button id="dark" aria-pressed="true">Dark</button><button id="light" aria-pressed="false">Light</button>
@@ -59,6 +59,11 @@ const screens = [
   ["13-trends", "Trends", "Horizon arc, Vitality orb, serif story, areas, milestone stones. Oura_UIX_1 3rd–4th, Oura_UIX_3 right, Whoop_UIX_2 top 7th, Opal_57."],
   ["14-settings", "Profile & Settings", "Grouped glass sections, icon + title + grey subtitle. Opal_54–56."],
   ["15-widgets", "Widgets & Lock Screen", "Small, medium, circular and rectangular widgets. Ring language from Whoop_UIX_2 bottom 6th."],
+  ["16-metric-detail", "Supporting · Metric detail (HRV)", "The generic detail every vital opens: range slider, 7D–1Y, usual band, About, source. Oura_UIX_2 right."],
+  ["17-downsell", "Supporting · Downsell", "Shown once after the paywall is dismissed. Opal_47."],
+  ["18-milestone-reveal", "Supporting · Milestone reveal", "A stone lands on the shelf, with the date it was found. Opal_57."],
+  ["19-today-no-data", "Supporting · Today, no data", "Dim orb, ghost rings, two ways forward. Never a bare \"No data\"."],
+  ["20-today-calibrating", "Supporting · Today, calibrating", "First nights: the orb breathes and rings wait for 4 nights."],
 ];
 const grid = document.getElementById("grid");
 grid.innerHTML = screens.map(([f, t, r], i) => `

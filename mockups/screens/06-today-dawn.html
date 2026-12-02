@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../shared.css">
 <style>
   .hero { position: relative; height: 392px; }
-  .orb-float { position: absolute; top: 118px; left: 226px; }
+  .orb-float { position: absolute; top: 104px; left: 290px; }
   .rings { position: absolute; left: 0; right: 0; top: 246px; display: flex; justify-content: space-between; padding: 0 22px; }
   .ring .num { color: var(--ring-text); }
   .ring-label { color: var(--ring-text); }
@@ -16,13 +16,18 @@
   .tile .label { color: var(--text-2); }
   .tl-row { display: grid; grid-template-columns: 52px 1fr auto; gap: 14px; align-items: center; padding: 12px 0; }
   .tl-row + .tl-row { border-top: 1px solid var(--stroke); }
-  .tl-block { width: 52px; height: 52px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #0E1216; }
+  .tl-block { width: 52px; height: 52px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--tl-ink); }
   .tl-block .metric-m { font-size: 20px; } .tl-block .ico { width: 14px; height: 14px; }
   .tl-times { display: grid; grid-template-columns: auto 2px; gap: 10px; align-items: stretch; text-align: right; font: 500 14px/1.45 var(--f-num); font-variant-numeric: tabular-nums; font-size: 16px; }
   .tl-times b { display: block; width: 2px; border-radius: 1px; }
   .stress-strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-top: 12px; }
   .stress-strip i { height: 6px; border-radius: 3px; }
   .trend-cell { padding: 14px 16px; }
+  .hm-dots { display: flex; gap: 6px; }
+  .hm-dots i { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; }
+  .hm-dots i.ok { background: color-mix(in srgb, var(--thriving) 18%, transparent); color: var(--thriving); }
+  .hm-dots i.warn { background: color-mix(in srgb, var(--steady) 22%, transparent); color: var(--steady); }
+  .hm-dots i svg { width: 11px; height: 11px; stroke-width: 2.4; }
 </style>
 </head>
 <body class="has-scene scene-dawn">
@@ -43,21 +48,21 @@
   </div>
   <div class="greet on-scene scene-legible">
     <div class="label t2">Tuesday, March 10</div>
-    <div class="headline" style="margin-top:6px">Good morning,<br>Jordan</div>
+    <div class="headline" style="margin-top:6px">Good morning, Jordan</div>
   </div>
   <div class="orb-float"><div class="orb" style="--s:76px"><div class="halo"></div><div class="core"><div class="swirl"></div><div class="shade"></div><div class="spec"></div></div></div></div>
 
   <div class="rings">
     <div class="ring-wrap">
-      <div class="ring" data-v="84" data-color="var(--sleep)" data-size="104"><div class="num scene-legible"><span class="metric-l">84<span class="unit">%</span></span></div></div>
+      <div class="ring with-disc" data-v="84" data-color="var(--sleep)" data-size="104"><div class="num scene-legible"><span class="metric-l">84<span class="unit">%</span></span></div></div>
       <div class="ring-label label scene-legible">Sleep<span class="ico" data-i="chevR"></span></div>
     </div>
     <div class="ring-wrap">
-      <div class="ring" data-v="78" data-color="var(--thriving)" data-size="104" data-delay="120"><div class="num scene-legible"><span class="metric-l">78<span class="unit">%</span></span></div></div>
+      <div class="ring with-disc" data-v="78" data-color="var(--thriving)" data-size="104" data-delay="120"><div class="num scene-legible"><span class="metric-l">78<span class="unit">%</span></span></div></div>
       <div class="ring-label label scene-legible">Recovery<span class="ico" data-i="chevR"></span></div>
     </div>
     <div class="ring-wrap">
-      <div class="ring" data-v="6.2" data-max="10" data-range="6-8.5" data-color="var(--effort)" data-size="104" data-delay="240"><div class="num scene-legible"><span class="metric-l">6.2</span></div></div>
+      <div class="ring with-disc" data-v="6.2" data-max="10" data-range="6-8.5" data-color="var(--effort)" data-size="104" data-delay="240"><div class="num scene-legible"><span class="metric-l">6.2<span class="of10">/10</span></span></div></div>
       <div class="ring-label label scene-legible">Effort<span class="ico" data-i="chevR"></span></div>
     </div>
   </div>
@@ -66,7 +71,7 @@
 <div class="layer">
   <div class="glass card headline-card">
     <div class="headline">Plenty in the tank today.</div>
-    <p class="body">Your HRV is 8 ms above your 30-day median and your resting heart rate is 3 bpm lower. Your heart did less work overnight.</p>
+    <p class="body">Your HRV is 8&nbsp;ms above your 30-day median and your resting heart rate is 3&nbsp;bpm lower. Your heart did less work overnight.</p>
     <span class="pill glass" style="border-radius:999px">Why 78%?<span class="ico" data-i="chevR" style="width:14px;height:14px"></span></span>
   </div>
 
@@ -74,8 +79,8 @@
     <div class="grid2">
       <div class="glass tile">
         <div class="label">Health monitor</div>
-        <div class="row" style="margin-top:14px;gap:8px;align-items:baseline"><span class="metric-m">5/5</span><span class="caption">metrics</span></div>
-        <div class="status" style="margin-top:14px;color:var(--thriving)"><span class="ico" data-i="check" style="width:13px;height:13px"></span>Within range</div>
+        <div style="margin-top:14px"><span class="metric-m">5/5</span><div class="caption" style="margin-top:4px">Within range</div></div>
+        <div class="hm-dots" style="margin-top:10px"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></div>
       </div>
       <div class="glass tile">
         <div class="label">Stress</div>
@@ -98,7 +103,7 @@
       </div>
       <div class="tl-row">
         <div class="tl-block" style="background:var(--effort)"><span class="ico" data-i="run"></span><span class="metric-m">5.7</span></div>
-        <div><div class="title" style="font-size:17px">Outdoor run</div><div class="caption">70 min · avg 151 bpm</div></div>
+        <div><div class="title" style="font-size:17px">Outdoor run</div><div class="caption">70&nbsp;min · avg 151&nbsp;bpm</div></div>
         <div class="tl-times"><div>06:05<br>07:15</div><b style="background:var(--effort)"></b></div>
       </div>
       <div class="tl-row" style="grid-template-columns:52px 1fr">
@@ -112,12 +117,12 @@
     <div class="section-h"><span class="label">Last 7 days</span></div>
     <div class="grid2">
       <div class="glass tile trend-cell">
-        <div class="label t2">HRV</div>
+        <div class="between"><span class="label t2">HRV</span><span class="caption" style="font-size:11px">30-day 54</span></div>
         <div class="row" style="gap:4px;align-items:baseline;margin-top:6px"><span class="metric-m">62</span><span class="caption">ms</span></div>
         <div class="spark" data-points="51,49,55,53,57,58,62" data-tint="var(--t-hrv)" data-w="136" data-h="34" style="margin-top:10px"></div>
       </div>
       <div class="glass tile trend-cell">
-        <div class="label t2">Resting HR</div>
+        <div class="between"><span class="label t2">Resting HR</span><span class="caption" style="font-size:11px">30-day 55</span></div>
         <div class="row" style="gap:4px;align-items:baseline;margin-top:6px"><span class="metric-m">52</span><span class="caption">bpm</span></div>
         <div class="spark" data-points="56,57,55,55,54,53,52" data-tint="var(--t-rhr)" data-w="136" data-h="34" style="margin-top:10px"></div>
       </div>
@@ -134,5 +139,6 @@
 </nav>
 <div class="home-ind"></div>
 <script src="../shared.js"></script>
+<script>document.querySelectorAll(".hm-dots i").forEach(i => i.innerHTML = VitalIcon(i.classList.contains("ok") ? "check" : "info"));</script>
 </body>
 </html>

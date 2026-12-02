@@ -3,22 +3,43 @@
 <radialGradient id="thrivingweekg"><stop offset="0" stop-color="#5AE2A9" stop-opacity="0.45"/><stop offset="1" stop-color="#5AE2A9" stop-opacity="0"/></radialGradient>
 </defs>
 <ellipse cx="120.0" cy="120.0" rx="110.4" ry="110.4" fill="url(#thrivingweekg)"/>
-<path d="M113.4 87.7 L149.3 91.7 L156.3 116.6 L111.8 111.7 Z" fill="#5DC690" stroke="#FFFFFF" stroke-opacity="0.21" stroke-width="1" stroke-linejoin="round"/>
-<path d="M84.2 95.1 L113.4 87.7 L111.8 111.7 L75.6 120.9 Z" fill="#308388" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1" stroke-linejoin="round"/>
-<path d="M111.8 111.7 L156.3 116.6 L120.0 194.4 Z" fill="#B2E4BD" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="1" stroke-linejoin="round"/>
-<path d="M75.6 120.9 L111.8 111.7 L120.0 194.4 Z" fill="#66C9AE" stroke="#FFFFFF" stroke-opacity="0.23" stroke-width="1" stroke-linejoin="round"/>
-<path d="M120.0 45.6 L149.3 91.7 L113.4 87.7 Z" fill="#3DAD80" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="1" stroke-linejoin="round"/>
-<path d="M120.0 45.6 L113.4 87.7 L84.2 95.1 Z" fill="#307F88" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1" stroke-linejoin="round"/>
-<path d="M149.3 91.7 L155.8 102.9 L164.4 130.6 L156.3 116.6 Z" fill="#42BB50" stroke="#FFFFFF" stroke-opacity="0.17" stroke-width="1" stroke-linejoin="round"/>
-<path d="M156.3 116.6 L164.4 130.6 L120.0 194.4 Z" fill="#A0DB98" stroke="#FFFFFF" stroke-opacity="0.30" stroke-width="1" stroke-linejoin="round"/>
-<path d="M120.0 45.6 L155.8 102.9 L149.3 91.7 Z" fill="#34944D" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1" stroke-linejoin="round"/>
-<path d="M120.0 45.6 L84.2 95.1 L90.7 106.4 Z" fill="#307088" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1" stroke-linejoin="round"/>
-<path d="M83.7 134.8 L75.6 120.9 L120.0 194.4 Z" fill="#30887F" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1" stroke-linejoin="round"/>
-<path d="M90.7 106.4 L84.2 95.1 L75.6 120.9 L83.7 134.8 Z" fill="#307288" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1" stroke-linejoin="round"/>
-<path d="M120.0 45.6 L126.6 110.3 L155.8 102.9 Z" fill="#308857" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1" stroke-linejoin="round"/>
-<path d="M120.0 45.6 L90.7 106.4 L126.6 110.3 Z" fill="#308883" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1" stroke-linejoin="round"/>
-<path d="M164.4 130.6 L128.2 139.7 L120.0 194.4 Z" fill="#3CAC44" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="1" stroke-linejoin="round"/>
-<path d="M128.2 139.7 L83.7 134.8 L120.0 194.4 Z" fill="#308862" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1" stroke-linejoin="round"/>
-<path d="M155.8 102.9 L126.6 110.3 L128.2 139.7 L164.4 130.6 Z" fill="#30884B" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1" stroke-linejoin="round"/>
-<path d="M126.6 110.3 L90.7 106.4 L83.7 134.8 L128.2 139.7 Z" fill="#30887D" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1" stroke-linejoin="round"/>
+<defs><linearGradient id="thrivingweekir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EF3D6"/><stop offset=".5" stop-color="#B9BAE9"/><stop offset="1" stop-color="#FFC7A8"/></linearGradient></defs>
+<linearGradient id="thrivingweekf1" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#96D5C4"/><stop offset="1" stop-color="#3BA85C"/></linearGradient>
+<path d="M113.4 87.7 L149.3 91.7 L156.3 116.6 L111.8 111.7 Z" fill="url(#thrivingweekf1)" stroke="url(#thrivingweekir)" stroke-opacity="0.53" stroke-width="1.1" stroke-linejoin="round"/>
+<linearGradient id="thrivingweekf2" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#4896B7"/><stop offset="1" stop-color="#22625A"/></linearGradient>
+<path d="M84.2 95.1 L113.4 87.7 L111.8 111.7 L75.6 120.9 Z" fill="url(#thrivingweekf2)" stroke="url(#thrivingweekir)" stroke-opacity="0.35" stroke-width="1.1" stroke-linejoin="round"/>
+<linearGradient id="thrivingweekf3" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#E2F3EA"/><stop offset="1" stop-color="#77CF7A"/></linearGradient>
+<path d="M111.8 111.7 L156.3 116.6 L120.0 194.4 Z" fill="url(#thrivingweekf3)" stroke="url(#thrivingweekir)" stroke-opacity="0.73" stroke-width="1.1" stroke-linejoin="round"/>
+<linearGradient id="thrivingweekf4" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#9ED8D6"/><stop offset="1" stop-color="#3DAF7B"/></linearGradient>
+<path d="M75.6 120.9 L111.8 111.7 L120.0 194.4 Z" fill="url(#thrivingweekf4)" stroke="url(#thrivingweekir)" stroke-opacity="0.55" stroke-width="1.1" stroke-linejoin="round"/>
+<linearGradient id="thrivingweekf5" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#6DC5B6"/><stop offset="1" stop-color="#2E8351"/></linearGradient>
+<path d="M120.0 45.6 L149.3 91.7 L113.4 87.7 Z" fill="url(#thrivingweekf5)" stroke="url(#thrivingweekir)" stroke-opacity="0.44" stroke-width="1.1" stroke-linejoin="round"/>
+<linearGradient id="thrivingweekf6" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#4891B7"/><stop offset="1" stop-color="#22625D"/></linearGradient>
+<path d="M120.0 45.6 L113.4 87.7 L84.2 95.1 Z" fill="url(#thrivingweekf6)" stroke="url(#thrivingweekir)" stroke-opacity="0.35" stroke-width="1.1" stroke-linejoin="round"/>
+<linearGradient id="thrivingweekf7" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#7ACA96"/><stop offset="1" stop-color="#388E32"/></linearGradient>
+<path d="M149.3 91.7 L155.8 102.9 L164.4 130.6 L156.3 116.6 Z" fill="url(#thrivingweekf7)" stroke="url(#thrivingweekir)" stroke-opacity="0.47" stroke-width="1.1" stroke-linejoin="round"/>
+<linearGradient id="thrivingweekf8" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#CFECD2"/><stop offset="1" stop-color="#7EC760"/></linearGradient>
+<path d="M156.3 116.6 L164.4 130.6 L120.0 194.4 Z" fill="url(#thrivingweekf8)" stroke="url(#thrivingweekir)" stroke-opacity="0.67" stroke-width="1.1" stroke-linejoin="round"/>
+<linearGradient id="thrivingweekf9" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#54BB88"/><stop offset="1" stop-color="#266C2C"/></linearGradient>
+<path d="M120.0 45.6 L155.8 102.9 L149.3 91.7 Z" fill="url(#thrivingweekf9)" stroke="url(#thrivingweekir)" stroke-opacity="0.38" stroke-width="1.1" stroke-linejoin="round"/>
+<linearGradient id="thrivingweekf10" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#487EB7"/><stop offset="1" stop-color="#225C62"/></linearGradient>
+<path d="M120.0 45.6 L84.2 95.1 L90.7 106.4 Z" fill="url(#thrivingweekf10)" stroke="url(#thrivingweekir)" stroke-opacity="0.35" stroke-width="1.1" stroke-linejoin="round"/>
+<linearGradient id="thrivingweekf11" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#48A7B7"/><stop offset="1" stop-color="#226250"/></linearGradient>
+<path d="M83.7 134.8 L75.6 120.9 L120.0 194.4 Z" fill="url(#thrivingweekf11)" stroke="url(#thrivingweekir)" stroke-opacity="0.35" stroke-width="1.1" stroke-linejoin="round"/>
+<linearGradient id="thrivingweekf12" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#4881B7"/><stop offset="1" stop-color="#225E62"/></linearGradient>
+<path d="M90.7 106.4 L84.2 95.1 L75.6 120.9 L83.7 134.8 Z" fill="url(#thrivingweekf12)" stroke="url(#thrivingweekir)" stroke-opacity="0.35" stroke-width="1.1" stroke-linejoin="round"/>
+<linearGradient id="thrivingweekf13" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#48B794"/><stop offset="1" stop-color="#226233"/></linearGradient>
+<path d="M120.0 45.6 L126.6 110.3 L155.8 102.9 Z" fill="url(#thrivingweekf13)" stroke="url(#thrivingweekir)" stroke-opacity="0.35" stroke-width="1.1" stroke-linejoin="round"/>
+<linearGradient id="thrivingweekf14" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#48A2B7"/><stop offset="1" stop-color="#226253"/></linearGradient>
+<path d="M120.0 45.6 L90.7 106.4 L126.6 110.3 Z" fill="url(#thrivingweekf14)" stroke="url(#thrivingweekir)" stroke-opacity="0.35" stroke-width="1.1" stroke-linejoin="round"/>
+<linearGradient id="thrivingweekf15" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#6CC587"/><stop offset="1" stop-color="#37822E"/></linearGradient>
+<path d="M164.4 130.6 L128.2 139.7 L120.0 194.4 Z" fill="url(#thrivingweekf15)" stroke="url(#thrivingweekir)" stroke-opacity="0.43" stroke-width="1.1" stroke-linejoin="round"/>
+<linearGradient id="thrivingweekf16" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#48B7A2"/><stop offset="1" stop-color="#22623B"/></linearGradient>
+<path d="M128.2 139.7 L83.7 134.8 L120.0 194.4 Z" fill="url(#thrivingweekf16)" stroke="url(#thrivingweekir)" stroke-opacity="0.35" stroke-width="1.1" stroke-linejoin="round"/>
+<linearGradient id="thrivingweekf17" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#48B785"/><stop offset="1" stop-color="#22622B"/></linearGradient>
+<path d="M155.8 102.9 L126.6 110.3 L128.2 139.7 L164.4 130.6 Z" fill="url(#thrivingweekf17)" stroke="url(#thrivingweekir)" stroke-opacity="0.35" stroke-width="1.1" stroke-linejoin="round"/>
+<linearGradient id="thrivingweekf18" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#48A9B7"/><stop offset="1" stop-color="#22624F"/></linearGradient>
+<path d="M126.6 110.3 L90.7 106.4 L83.7 134.8 L128.2 139.7 Z" fill="url(#thrivingweekf18)" stroke="url(#thrivingweekir)" stroke-opacity="0.35" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M129.36621429773876 132.51772722941269 L131.28621429773875 138.9977272294127 L137.76621429773877 140.9177272294127 L131.28621429773875 142.83772722941268 L129.36621429773876 149.3177272294127 L127.44621429773876 142.83772722941268 L120.96621429773876 140.9177272294127 L127.44621429773876 138.9977272294127 Z" fill="#FFFFFF" opacity="0.85"/>
+<path d="M146.9043299684714 138.7999697781379 L148.82432996847137 145.2799697781379 L155.3043299684714 147.1999697781379 L148.82432996847137 149.1199697781379 L146.9043299684714 155.5999697781379 L144.9843299684714 149.1199697781379 L138.50432996847138 147.1999697781379 L144.9843299684714 145.2799697781379 Z" fill="#FFFFFF" opacity="0.85"/>
 </svg>

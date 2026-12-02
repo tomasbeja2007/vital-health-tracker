@@ -2,6 +2,7 @@
 <defs>
 <radialGradient id="thrivingweekg"><stop offset="0" stop-color="#5AE2A9" stop-opacity="0.45"/><stop offset="1" stop-color="#5AE2A9" stop-opacity="0"/></radialGradient>
 </defs>
+<defs><linearGradient id="thrivingweekLir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EF3D6"/><stop offset=".5" stop-color="#B9BAE9"/><stop offset="1" stop-color="#FFC7A8"/></linearGradient></defs>
 <path d="M90.1 93.8 L145.0 85.7 L151.4 111.7 L82.9 107.6 Z" fill="#3B3E41" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>
 <path d="M82.9 107.6 L151.4 111.7 L113.0 194.4 Z" fill="#5B6064" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>
 <path d="M113.0 45.6 L145.0 85.7 L90.1 93.8 Z" fill="#292B2D" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>

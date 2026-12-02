@@ -2,6 +2,7 @@
 <defs>
 <radialGradient id="hrvhighg"><stop offset="0" stop-color="#E25A7F" stop-opacity="0.45"/><stop offset="1" stop-color="#E25A7F" stop-opacity="0"/></radialGradient>
 </defs>
+<defs><linearGradient id="hrvhighLir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EF3D6"/><stop offset=".5" stop-color="#B9BAE9"/><stop offset="1" stop-color="#FFC7A8"/></linearGradient></defs>
 <path d="M93.7 52.0 L166.7 72.0 L174.3 78.0 L94.3 72.1 Z" fill="#27292B" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>
 <path d="M94.3 72.1 L174.3 78.0 L124.8 188.0 Z" fill="#63686D" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>
 <path d="M120.2 66.5 L134.7 74.3 L166.7 72.0 L93.7 52.0 Z" fill="#27292B" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>

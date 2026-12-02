@@ -2,6 +2,7 @@
 <defs>
 <radialGradient id="hundredkstepsg"><stop offset="0" stop-color="#AEE25A" stop-opacity="0.45"/><stop offset="1" stop-color="#AEE25A" stop-opacity="0"/></radialGradient>
 </defs>
+<defs><linearGradient id="hundredkstepsLir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EF3D6"/><stop offset=".5" stop-color="#B9BAE9"/><stop offset="1" stop-color="#FFC7A8"/></linearGradient></defs>
 <path d="M94.1 80.4 L120.5 71.9 L132.4 118.8 L93.2 116.2 Z" fill="#3E4145" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>
 <path d="M93.2 116.2 L132.4 118.8 L130.4 158.0 L101.9 150.3 Z" fill="#505459" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>
 <path d="M102.4 45.6 L120.5 71.9 L94.1 80.4 Z" fill="#2B2D30" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>

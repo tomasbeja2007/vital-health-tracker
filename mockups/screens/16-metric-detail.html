@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=393">
+<title>Metric detail · HRV</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+  .axisrow { display: flex; justify-content: space-between; margin-top: 8px; }
+  details { border-radius: var(--r-card); padding: 16px 18px; }
+  summary { list-style: none; display: flex; justify-content: space-between; align-items: center; font: 600 16px/1.2 var(--f-ui); }
+  summary::-webkit-details-marker { display: none; }
+  details p { margin: 12px 0 0; color: var(--text-2); font: 400 15px/1.5 var(--f-ui); }
+</style>
+</head>
+<body>
+<div class="statusbar" data-time="8:19"></div>
+<div class="navbar layer">
+  <div class="back glass"><span class="ico" data-i="chevL"></span></div>
+  <div class="mid"><b>Heart rate variability</b><span>Tue, Mar 10</span></div><div></div>
+</div>
+<div class="layer" style="padding:8px var(--m) 0">
+  <div class="row" style="align-items:baseline;gap:6px;margin-top:8px"><span class="vital-num" style="font-size:72px">62</span><span class="body t2">ms</span>
+    <span class="status status-chip" style="margin-left:auto;color:var(--t-hrv-ink);background:color-mix(in srgb,var(--t-hrv) 14%,transparent)">Optimal</span></div>
+  <div class="between" style="margin-top:14px"><span class="caption">Your range 44–66</span><span class="caption">30-day median 54</span></div>
+  <div class="rslider" data-min="30" data-max="80" data-lo="44" data-hi="66" data-v="62" data-tint="var(--t-hrv)" style="margin-top:8px"></div>
+
+  <div class="seg glass" style="margin-top:28px"><span>7D</span><span class="on">30D</span><span>90D</span><span>1Y</span></div>
+
+  <div class="glass card" style="margin-top:16px;padding:52px 16px 14px">
+    <div class="linechart chart" data-w="321" data-h="160" data-min="36" data-max="68" data-lo="49" data-hi="59" data-tint="var(--t-hrv)"
+      data-points="52,49,55,51,46,44,50,53,56,55,58,52,50,54,57,55,53,48,52,56,58,54,55,57,41,46,51,57,58,62"><div class="tip">Tue, Mar 10 · 62&nbsp;ms</div></div>
+    <div class="axisrow axis"><span>Feb 9</span><span>Feb 23</span><span>Mar 10</span></div>
+    <div class="hair" style="margin:12px 0"></div>
+    <div class="legend"><span><svg width="16" height="10"><rect width="16" height="10" rx="3" fill="var(--t-hrv)" opacity=".18"/></svg>Your usual band (median ± 1 MAD)</span></div>
+  </div>
+
+  <details class="glass" open style="margin-top:16px">
+    <summary>About this metric<span class="ico t2" data-i="chevD" style="width:16px;height:16px"></span></summary>
+    <p>HRV is the small variation in time between heartbeats, measured while you sleep. Higher than your own usual tends to mean your body has recovered well. It swings from night to night, so Vital compares you only with your own 30-day range, and only with readings from the same device.</p>
+  </details>
+  <div class="row caption" style="margin-top:14px;gap:6px"><span class="ico" data-i="watch" style="width:15px;height:15px"></span>From Apple Watch</div>
+  <div style="height:130px"></div>
+</div>
+<div class="tabfade"></div>
+<nav class="tabbar glass">
+  <div class="tab"><span class="ico" data-i="sun"></span>Today</div>
+  <div class="tab on"><span class="ico" data-i="wave"></span>Vitals</div>
+  <div class="tab"><span class="ico" data-i="trend"></span>Trends</div>
+</nav>
+<div class="home-ind"></div>
+<script src="../shared.js"></script>
+</body>
+</html>

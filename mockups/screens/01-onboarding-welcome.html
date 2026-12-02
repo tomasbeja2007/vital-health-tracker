@@ -11,9 +11,11 @@
   .orb .swirl { animation: materialiseSwirl 1.6s ease both, swirl 8s linear infinite; }
   @keyframes materialise { from { transform: scale(.92); } to { transform: scale(1); } }
   @keyframes materialiseSwirl { from { filter: grayscale(1) brightness(.6) blur(18px); } to { filter: grayscale(0) brightness(1) blur(18px); } }
-  .copy { position: absolute; left: 28px; right: 28px; top: 520px; }
+  .copy { position: absolute; left: 28px; right: 28px; top: 470px; }
   .copy .line { font: 400 34px/1.1 var(--f-serif); }
-  .next { position: absolute; left: 28px; bottom: 74px; display: flex; align-items: center; gap: 8px; color: var(--text-2); font: 500 15px/1 var(--f-ui); }
+  .next { position: absolute; left: 28px; top: 580px; display: flex; align-items: center; gap: 8px; color: #CFE9E2; font: 500 16px/1 var(--f-ui); animation: breathe 2.4s ease-in-out infinite; }
+  @keyframes breathe { 50% { opacity: .55; } }
+  @media (prefers-reduced-motion: reduce) { .next { animation: none; } }
   .next .ico { width: 16px; height: 16px; }
   .brand { position: absolute; top: 64px; left: 0; right: 0; text-align: center; font: 400 22px/1 var(--f-serif); letter-spacing: .5px; color: var(--text-2); }
   .ground { position: absolute; left: 0; right: 0; top: 380px; height: 120px; background: radial-gradient(50% 40% at 50% 40%, rgba(46,107,92,.28), transparent 70%); }

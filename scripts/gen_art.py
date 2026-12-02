@@ -48,7 +48,7 @@ SCENES = {
     # sky stops (offset, colour), glow (cx, cy, r, colour, opacity), ridges far->near, mist colour, base
     "dawn": dict(
         sky=[(0, "#101829"), (0.42, "#2A3354"), (0.66, "#6E6585"), (0.84, "#D9967E")],
-        glow=(0.70, 0.62, 0.55, "#FFC2A0", 0.55), sun=(0.70, 0.60, 16, "#FFE2CC"),
+        glow=(0.70, 0.62, 0.55, "#FFC2A0", 0.6), sun=None,
         ridges=["#7C7395", "#56547A", "#383B5A", "#22283D", "#121824"], mist="#C9B7C9", stars=0),
     "day": dict(
         sky=[(0, "#142B42"), (0.45, "#2F5F7C"), (0.85, "#8DB7C4")],
@@ -56,7 +56,7 @@ SCENES = {
         ridges=["#5D8697", "#4A7282", "#365869", "#213B46", "#122128"], mist="#B9D3D6", stars=0),
     "dusk": dict(
         sky=[(0, "#12121F"), (0.38, "#30264A"), (0.64, "#7A4766"), (0.84, "#E2825F")],
-        glow=(0.28, 0.64, 0.55, "#FFAA80", 0.5), sun=(0.28, 0.63, 13, "#FFD6B8"),
+        glow=(0.28, 0.64, 0.55, "#FFAA80", 0.55), sun=None,
         ridges=["#835C7E", "#5B3C5F", "#3B2945", "#251B31", "#14111D"], mist="#B98FA6", stars=6),
     "night": dict(
         sky=[(0, "#05070B"), (0.5, "#0A141D"), (0.86, "#123039")],
@@ -67,13 +67,13 @@ BASE = {"dark": "#0E1216", "light": "#F2F1EC"}
 
 LIGHT_SCENES = {
     "dawn": dict(sky=[(0, "#AEB6D2"), (0.45, "#D3CFE0"), (0.7, "#F1D9CE"), (0.86, "#F7CDB6")],
-                 glow=(0.70, 0.62, 0.55, "#FFD9C2", 0.6), sun=(0.70, 0.60, 16, "#FFF1E6"),
+                 glow=(0.70, 0.62, 0.55, "#FFD9C2", 0.65), sun=None,
                  ridges=["#C9C1D6", "#ABA6C3", "#8D8DAE", "#6F7493", "#585E7A"], mist="#F4EAF0", stars=0),
     "day": dict(sky=[(0, "#86AFC6"), (0.5, "#B7D3DE"), (0.86, "#E5EFEE")],
                 glow=(0.36, 0.30, 0.6, "#FFFFFF", 0.35), sun=None,
                 ridges=["#B6CDD3", "#93B2BC", "#7096A2", "#557D8A", "#426774"], mist="#F2F6F4", stars=0),
     "dusk": dict(sky=[(0, "#6E6A93"), (0.42, "#A98FB0"), (0.68, "#E0A7A2"), (0.86, "#F4B892")],
-                 glow=(0.28, 0.64, 0.55, "#FFC7A4", 0.55), sun=(0.28, 0.63, 13, "#FFE6D2"),
+                 glow=(0.28, 0.64, 0.55, "#FFC7A4", 0.6), sun=None,
                  ridges=["#BB98B0", "#9A7898", "#7A5D7E", "#5F4766", "#4B3853"], mist="#F2DDE2", stars=3),
     "night": dict(sky=[(0, "#2C3A52"), (0.5, "#45597A"), (0.86, "#7E9BA8")],
                   glow=(0.5, 0.74, 0.6, "#7FC8B4", 0.45), sun=None, moon=(0.88, 0.37, 8),
@@ -107,6 +107,8 @@ def scene_svg(name, theme, seed=7, fade=True):
         x, y = rng.next() * W, rng.next() * H * 0.52
         r = 0.35 + rng.next() ** 3 * 1.0
         op = 0.25 + rng.next() * 0.6
+        if y < H * 0.15 or (x < W * 0.68 and H * 0.28 < y < H * 0.42):
+            continue  # keep the status bar and the greeting clean
         o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.2f}" fill="#FFFFFF" opacity="{op:.2f}"/>')
     if s.get("moon"):
         mx, my, mr = s["moon"]
@@ -130,8 +132,9 @@ def scene_svg(name, theme, seed=7, fade=True):
         steps = 96
         for k in range(steps + 1):
             x = W * k / steps
-            r = ridge_y(x, W, ctrl)
-            pts.append((x, base_y - abs(r) * 1.25 + amp * 0.25))  # ridged: sharp peaks, soft valleys
+            r0 = ridge_y(x, W, ctrl)
+            r = ridge_y(min(W, max(0.0, x + 0.18 * abs(r0))), W, ctrl)  # skew -> asymmetric slopes
+            pts.append((x, base_y - amp * 0.62 + abs(r) * 1.35))  # cusp peaks, rounded valleys
         d = f"M0 {H} " + " ".join(f"L{x:.1f} {y:.1f}" for x, y in pts) + f" L{W} {H} Z"
         o.append(f'<path d="{d}" fill="{col}"/>')
         if i == 2:  # mist band settles into the valley in front of the middle ridge
@@ -152,7 +155,7 @@ def orb_svg(size=512, glow="#22E3A0", state="alive", bg=None, uid="o"):
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" width="{size}" height="{size}">', "<defs>"]
     o.append(f'<clipPath id="{uid}c"><circle cx="{c}" cy="{c}" r="{r}"/></clipPath>')
     o.append(f'<filter id="{uid}b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="{r*0.30:.1f}"/></filter>')
-    o.append(f'<filter id="{uid}h" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="{r*0.08:.1f}"/></filter>')
+    o.append(f'<filter id="{uid}h" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="{r*0.035:.1f}"/></filter>')
     o.append(f'<radialGradient id="{uid}g"><stop offset="0.35" stop-color="{glow}" stop-opacity="{0.42*t+0.05:.2f}"/>'
              f'<stop offset="1" stop-color="{glow}" stop-opacity="0"/></radialGradient>')
     o.append(f'<radialGradient id="{uid}s" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>'
@@ -170,9 +173,10 @@ def orb_svg(size=512, glow="#22E3A0", state="alive", bg=None, uid="o"):
         o.append(f'<circle cx="{c+dx*r:.1f}" cy="{c+dy*r:.1f}" r="{rr*r:.1f}" fill="{col}" opacity="0.95"/>')
     o.append("</g>")
     o.append(f'<circle cx="{c}" cy="{c}" r="{r}" fill="url(#{uid}s)"/>')
-    o.append(f'<ellipse cx="{c-r*0.34:.1f}" cy="{c-r*0.42:.1f}" rx="{r*0.30:.1f}" ry="{r*0.18:.1f}" fill="#FFFFFF" opacity="{0.55*t+0.2:.2f}" filter="url(#{uid}h)" transform="rotate(-28 {c-r*0.34:.1f} {c-r*0.42:.1f})"/>')
+    o.append(f'<ellipse cx="{c-r*0.30:.1f}" cy="{c-r*0.46:.1f}" rx="{r*0.22:.1f}" ry="{r*0.12:.1f}" fill="#FFFFFF" opacity="{0.75*t+0.2:.2f}" filter="url(#{uid}h)" transform="rotate(-28 {c-r*0.34:.1f} {c-r*0.42:.1f})"/>')
     o.append("</g>")
-    o.append(f'<circle cx="{c}" cy="{c}" r="{r-0.75}" fill="none" stroke="url(#{uid}rim)" stroke-width="1.5"/>')
+    o.append(f'<radialGradient id="{uid}fr"><stop offset="0.86" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="0.97" stop-color="#FFFFFF" stop-opacity="0.30"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.12"/></radialGradient>')
+    o.append(f'<circle cx="{c}" cy="{c}" r="{r}" fill="url(#{uid}fr)"/>')  # fresnel rim instead of an outline
     o.append("</svg>")
     return "\n".join(o)
 
@@ -221,7 +225,8 @@ def lathe(profile, sides, rot=0.0, tilt=0.32, jitter=0.0, seed=1, ox=0, oy=0, sx
 def hsl(h, s, l): r, g, b = colorsys.hls_to_rgb(h % 1.0, max(0, min(1, l)), max(0, min(1, s))); return rgb2hex((r, g, b))
 
 def shade_faces(faces, hue, sat=0.48, locked=False, uid="s"):
-    out = []
+    out = [f'<defs><linearGradient id="{uid}ir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EF3D6"/><stop offset=".5" stop-color="#B9BAE9"/><stop offset="1" stop-color="#FFC7A8"/></linearGradient></defs>']
+    gi = 0
     for poly, nrm, cz, facing in faces:
         lam = max(0.0, sum(nrm[i] * LIGHT[i] for i in range(3)))
         if locked:
@@ -232,7 +237,14 @@ def shade_faces(faces, hue, sat=0.48, locked=False, uid="s"):
             col = hsl(hue + irid, sat, 0.36 + 0.46 * lam)
             stroke = "#FFFFFF"; sop = 0.10 + 0.25 * lam
         d = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in poly) + " Z"
-        out.append(f'<path d="{d}" fill="{col}" stroke="{stroke}" stroke-opacity="{sop:.2f}" stroke-width="1" stroke-linejoin="round"/>')
+        if locked:
+            out.append(f'<path d="{d}" fill="{col}" stroke="{stroke}" stroke-opacity="{sop:.2f}" stroke-width="1" stroke-linejoin="round"/>')
+            continue
+        gi += 1
+        hi = hsl(hue + irid + 0.04, sat * 0.9, min(0.92, 0.50 + 0.46 * lam))
+        lo = hsl(hue + irid - 0.03, sat, 0.26 + 0.40 * lam)
+        out.append(f'<linearGradient id="{uid}f{gi}" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="{hi}"/><stop offset="1" stop-color="{lo}"/></linearGradient>')
+        out.append(f'<path d="{d}" fill="url(#{uid}f{gi})" stroke="url(#{uid}ir)" stroke-opacity="{0.35 + 0.4 * lam:.2f}" stroke-width="1.1" stroke-linejoin="round"/>')
     return out
 
 STONES = {
@@ -273,7 +285,13 @@ def stone_svg(name, locked=False, size=240):
          "</defs>"]
     if not locked:
         o.append(f'<ellipse cx="{size/2}" cy="{size/2}" rx="{size*0.46}" ry="{size*0.46}" fill="url(#{uid}g)"/>')
-    o += shade_faces(tf, hue, locked=locked)
+    o += shade_faces(tf, hue, locked=locked, uid=uid + ("L" if locked else ""))
+    if not locked:  # two small glints on the brightest facets
+        best = sorted(tf, key=lambda f: -sum(f[1][i] * LIGHT[i] for i in range(3)))[:2]
+        for poly, *_ in best:
+            gx = sum(p[0] for p in poly) / len(poly); gy = sum(p[1] for p in poly) / len(poly)
+            r1, r2 = size * 0.035, size * 0.008
+            o.append(f'<path d="M{gx} {gy-r1} L{gx+r2} {gy-r2} L{gx+r1} {gy} L{gx+r2} {gy+r2} L{gx} {gy+r1} L{gx-r2} {gy+r2} L{gx-r1} {gy} L{gx-r2} {gy-r2} Z" fill="#FFFFFF" opacity="0.85"/>')
     o.append("</svg>")
     return "\n".join(o)
 
@@ -301,15 +319,15 @@ def icon_svg(variant="default", size=1024):
     orb_inner = orb.split(">", 1)[1].rsplit("</svg>", 1)[0]
     if variant in ("mono", "tinted"):
         orb_inner = (orb_inner.replace(ORB_TEAL, "#E4E8EB").replace(ORB_LAV, "#9EA6AD").replace(ORB_PEACH, "#C8CDD1"))
-    k = 0.62  # orb scale; centre at (0.5, 0.44)
-    o.append(f'<g transform="translate({size*(0.5-0.5*k):.0f} {size*(0.44-0.5*k):.0f}) scale({k})">{orb_inner}</g>')
+    k = 0.70  # orb scale (orb = 42% of width); centre at (0.5, 0.43)
+    o.append(f'<g transform="translate({size*(0.5-0.5*k):.0f} {size*(0.43-0.5*k):.0f}) scale({k})">{orb_inner}</g>')
     # single ridgeline
     ctrl = [(value_noise(Rng(5), 4), size * 0.16), (value_noise(Rng(9), 12), size * 0.05)]
-    pts = [(size * k / 64, size * 0.71 + ridge_y(size * k / 64, size, ctrl) + 0.10 * size * abs(k - 32) / 32) for k in range(65)]
+    pts = [(size * k / 64, size * 0.775 + 0.55 * ridge_y(size * k / 64, size, ctrl) + 0.07 * size * abs(k - 32) / 32) for k in range(65)]
     ridge = {"mono": "#0B0D0F", "tinted": "#0A0A0A"}.get(variant, "#070C10")
     o.append(f'<path d="M0 {size} ' + " ".join(f"L{x:.0f} {y:.0f}" for x, y in pts) + f' L{size} {size} Z" fill="{ridge}"/>')
     # rim light on the ridge
-    o.append('<path d="M' + " L".join(f"{x:.0f} {y:.0f}" for x, y in pts) + f'" fill="none" stroke="{glow}" stroke-opacity="0.35" stroke-width="3"/>')
+    o.append('<path d="M' + " L".join(f"{x:.0f} {y:.0f}" for x, y in pts) + f'" fill="none" stroke="{glow}" stroke-opacity="0.55" stroke-width="5" stroke-linejoin="round"/>')
     o.append("</svg>")
     svg = "\n".join(o)
     if variant == "tinted":

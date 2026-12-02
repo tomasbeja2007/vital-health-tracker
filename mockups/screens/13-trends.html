@@ -46,7 +46,7 @@
       <defs><linearGradient id="hz" x1="0" x2="1"><stop offset="0" stop-color="var(--low)"/><stop offset=".5" stop-color="var(--steady)"/><stop offset="1" stop-color="var(--thriving)"/></linearGradient>
         <filter id="hb" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs>
       <!-- horizon: circle centre (196.5, 810) r 560; x = 20 + 353 * score/100 -->
-      <path d="M -20 293.5 A 560 560 0 0 1 413 293.5" fill="none" stroke="url(#hz)" stroke-width="10" opacity=".35" filter="url(#hb)"/>
+      <path d="M -20 293.5 A 560 560 0 0 1 413 293.5" fill="none" stroke="url(#hz)" stroke-width="8" opacity=".22" filter="url(#hb)"/>
       <path d="M -20 293.5 A 560 560 0 0 1 413 293.5" fill="none" stroke="url(#hz)" stroke-width="2.5" stroke-linecap="round"/>
     </svg>
     <div class="orbc">
@@ -56,9 +56,9 @@
     </div>
     <!-- positions along the arc (x from 30-day position) -->
     <div class="bubble" style="--c:var(--sleep);left:299px;top:259.5px"><span class="ico" data-i="moon"></span></div>
-    <div class="bubble" style="--c:var(--steady);left:235px;top:251.3px"><span class="ico" data-i="heart"></span></div>
+    <div class="bubble" style="--c:var(--t-rhr-ink);left:235px;top:251.3px"><span class="ico" data-i="heart"></span></div>
     <div class="bubble" style="--c:var(--effort);left:182px;top:250.2px"><span class="ico" data-i="flame"></span></div>
-    <div class="scale"><span class="label" style="color:var(--low)">Needs care</span><span class="mid"><i></i><span class="ico" data-i="chevL" style="width:12px;height:12px"></span><span class="ico" data-i="chevR" style="width:12px;height:12px"></span><i></i></span><span class="label" style="color:var(--thriving)">Thriving</span></div>
+    <div class="scale"><span class="label" style="color:var(--low)">Needs care</span><span class="mid"><i></i>←&nbsp;&nbsp;→<i></i></span><span class="label" style="color:var(--thriving)">Thriving</span></div>
   </div>
 
   <div class="section" style="margin-top:8px">
@@ -79,7 +79,7 @@
       </div>
       <div class="glass card area-bars">
         <div class="between"><div><div class="title" style="font-size:17px">Heart health</div><div class="status" style="color:var(--thriving);margin-top:6px">Looking good</div></div>
-          <div class="ring" data-v="61" data-color="var(--steady)" data-size="48" data-w="5"><div class="num"><span style="font:700 15px/1 var(--f-num)">61</span></div></div></div>
+          <div class="ring" data-v="61" data-color="var(--t-rhr)" data-size="48" data-w="5"><div class="num"><span style="font:700 15px/1 var(--f-num)">61</span></div></div></div>
         <div class="b"><span class="k">30-day average</span><span class="t"><i style="width:61%;background:var(--t-rhr)"></i></span><span class="v">61</span></div>
         <div class="b"><span class="k">60-day average</span><span class="t"><i style="width:58%;background:color-mix(in srgb,var(--t-rhr) 60%,transparent)"></i></span><span class="v">58</span></div>
         <div class="b"><span class="k">Baseline</span><span class="t"><i style="width:57%;background:var(--text-3)"></i></span><span class="v">57</span></div>
@@ -88,23 +88,23 @@
       <div class="glass card area-bars">
         <div class="between"><div><div class="title" style="font-size:17px">Activity</div><div class="status" style="color:var(--low);margin-top:6px">Needs care</div></div>
           <div class="ring" data-v="46" data-color="var(--effort)" data-size="48" data-w="5"><div class="num"><span style="font:700 15px/1 var(--f-num)">46</span></div></div></div>
-        <div class="b"><span class="k">30-day average</span><span class="t"><i style="width:54%;background:var(--effort)"></i></span><span class="v">5.4</span></div>
-        <div class="b"><span class="k">60-day average</span><span class="t"><i style="width:61%;background:color-mix(in srgb,var(--effort) 60%,transparent)"></i></span><span class="v">6.1</span></div>
-        <div class="b"><span class="k">Baseline</span><span class="t"><i style="width:63%;background:var(--text-3)"></i></span><span class="v">6.3</span></div>
+        <div class="b"><span class="k">30-day average</span><span class="t"><i style="width:46%;background:var(--effort)"></i></span><span class="v">46</span></div>
+        <div class="b"><span class="k">60-day average</span><span class="t"><i style="width:52%;background:color-mix(in srgb,var(--effort) 60%,transparent)"></i></span><span class="v">52</span></div>
+        <div class="b"><span class="k">Baseline</span><span class="t"><i style="width:55%;background:var(--text-3)"></i></span><span class="v">55</span></div>
         <div class="caption" style="margin-top:12px">Exercise average 34 min a day, down from 41</div>
       </div>
     </div>
   </div>
 
   <div class="section">
-    <div class="section-h"><span class="label">Milestones</span><span class="caption">5 of 6</span></div>
+    <div class="section-h"><span class="label">Milestones</span><span class="caption">5 of 6 found</span></div>
     <div class="shelf">
-      <div class="glass stone"><img src="../assets/thirty-days.svg" alt=""><b>30 days of data</b><span>Apr 2024</span></div>
-      <div class="glass stone"><img src="../assets/seven-bedtimes.svg" alt=""><b>7 steady bedtimes</b><span>Feb 28, 2026</span></div>
       <div class="glass stone"><img src="../assets/hrv-high.svg" alt=""><b>A new HRV high</b><span>Mar 8, 2026</span></div>
+      <div class="glass stone"><img src="../assets/seven-bedtimes.svg" alt=""><b>7 steady bedtimes</b><span>Feb 28, 2026</span></div>
+      <div class="glass stone locked"><img src="../assets/hundred-k-steps-locked.svg" alt=""><b>100,000 steps in a week</b><span>Best so far 86,240</span></div>
+      <div class="glass stone"><img src="../assets/thirty-days.svg" alt=""><b>30 days of data</b><span>Apr 2024</span></div>
       <div class="glass stone"><img src="../assets/thriving-week.svg" alt=""><b>First Thriving week</b><span>Jun 2024</span></div>
       <div class="glass stone"><img src="../assets/first-night.svg" alt=""><b>First night tracked</b><span>Mar 2024</span></div>
-      <div class="glass stone locked"><img src="../assets/hundred-k-steps-locked.svg" alt=""><b>100,000 steps in a week</b><span>Best: 86,240</span></div>
     </div>
   </div>
   <div style="height:130px"></div>

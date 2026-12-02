@@ -2,6 +2,7 @@
 <defs>
 <radialGradient id="sevenbedtimesg"><stop offset="0" stop-color="#5AE2CA" stop-opacity="0.45"/><stop offset="1" stop-color="#5AE2CA" stop-opacity="0"/></radialGradient>
 </defs>
+<defs><linearGradient id="sevenbedtimesLir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EF3D6"/><stop offset=".5" stop-color="#B9BAE9"/><stop offset="1" stop-color="#FFC7A8"/></linearGradient></defs>
 <path d="M76.8 69.7 L123.8 61.8 L123.5 77.2 L53.6 82.2 Z" fill="#27292B" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>
 <path d="M123.8 61.8 L173.2 76.1 L182.8 86.0 L123.5 77.2 Z" fill="#2B2D2F" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>
 <path d="M53.6 82.2 L123.5 77.2 L125.5 178.8 Z" fill="#555A5E" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=393">
+<title>Today · no data</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+  .hero { position: relative; height: 392px; }
+  .orb-float { position: absolute; top: 104px; left: 290px; }
+  .rings { position: absolute; left: 0; right: 0; top: 246px; display: flex; justify-content: space-between; padding: 0 22px; }
+  .ring .num { color: var(--ring-text); }
+  .ring-label { color: var(--ring-text); }
+  .greet { position: absolute; left: 24px; top: 126px; }
+  .headline-card { margin: 8px var(--m) 0; }
+  .headline-card p { margin: 8px 0 16px; color: var(--text-2); }
+  .tile .label { color: var(--text-2); }
+  .tl-row { display: grid; grid-template-columns: 52px 1fr auto; gap: 14px; align-items: center; padding: 12px 0; }
+  .tl-row + .tl-row { border-top: 1px solid var(--stroke); }
+  .tl-block { width: 52px; height: 52px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--tl-ink); }
+  .tl-block .metric-m { font-size: 20px; } .tl-block .ico { width: 14px; height: 14px; }
+  .tl-times { display: grid; grid-template-columns: auto 2px; gap: 10px; align-items: stretch; text-align: right; font: 500 14px/1.45 var(--f-num); font-variant-numeric: tabular-nums; font-size: 16px; }
+  .tl-times b { display: block; width: 2px; border-radius: 1px; }
+  .stress-strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin-top: 12px; }
+  .stress-strip i { height: 6px; border-radius: 3px; }
+  .trend-cell { padding: 14px 16px; }
+  .hm-dots { display: flex; gap: 6px; }
+  .hm-dots i { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; }
+  .hm-dots i.ok { background: color-mix(in srgb, var(--thriving) 18%, transparent); color: var(--thriving); }
+  .hm-dots i.warn { background: color-mix(in srgb, var(--steady) 22%, transparent); color: var(--steady); }
+  .hm-dots i svg { width: 11px; height: 11px; stroke-width: 2.4; }
+</style>
+</head>
+<body class="has-scene scene-dawn">
+<div class="scene">
+  <img class="only-dark" src="../assets/scene-dawn-dark.svg" alt="">
+  <img class="only-light" src="../assets/scene-dawn-light.svg" alt="">
+  <div class="mist"></div>
+  <div class="band" style="background: #9AA0A3"></div>
+  <div class="fade"></div>
+</div>
+
+<div class="hero layer">
+  <div class="statusbar on-scene" data-time="8:12"></div>
+  <div class="topbar">
+    <div class="avatar">JL</div>
+    <div class="datepill on-scene-glass"><span class="ico" data-i="chevL"></span>Today<span class="ico off" data-i="chevR"></span></div>
+    <div class="syncdot"></div>
+  </div>
+  <div class="greet on-scene scene-legible">
+    <div class="label t2">Tuesday, March 10</div>
+    <div class="headline" style="margin-top:6px">Good morning, Jordan</div>
+  </div>
+  <div class="orb-float"><div class="orb dim" style="--s:76px;--band:#8A9096"><div class="halo"></div><div class="core"><div class="swirl"></div><div class="shade"></div><div class="spec"></div></div></div></div>
+
+  <div class="rings">
+    <div class="ring-wrap">
+      <div class="ring with-disc ghost" data-v="0" data-state="ghost" data-color="var(--sleep)" data-size="104"><div class="num scene-legible"><span class="metric-l" style="opacity:.35">–</span></div></div>
+      <div class="ring-label label scene-legible">Sleep<span class="ico" data-i="chevR"></span></div>
+    </div>
+    <div class="ring-wrap">
+      <div class="ring with-disc ghost" data-v="0" data-state="ghost" data-color="var(--thriving)" data-size="104" data-delay="120"><div class="num scene-legible"><span class="metric-l" style="opacity:.35">–</span></div></div>
+      <div class="ring-label label scene-legible">Recovery<span class="ico" data-i="chevR"></span></div>
+    </div>
+    <div class="ring-wrap">
+      <div class="ring with-disc ghost" data-v="0" data-state="ghost" data-color="var(--effort)" data-size="104" data-delay="240"><div class="num scene-legible"><span class="metric-l" style="opacity:.35">–</span></div></div>
+      <div class="ring-label label scene-legible">Effort<span class="ico" data-i="chevR"></span></div>
+    </div>
+  </div>
+</div>
+
+<div class="layer">
+  <div class="glass card headline-card">
+    <div class="headline">Vital needs Apple Health to read your data.</div>
+    <p class="body">No data found yet. If you wear an Apple Watch or another wearable, check that Health access is on in Settings.</p>
+    <div class="glow-btn" style="margin-top:4px">Open Settings</div>
+    <div class="pill glass" style="width:100%;height:48px;margin-top:10px;border-radius:999px">Explore with sample data</div>
+  </div>
+  <div class="section" style="margin-top:20px">
+    <div class="glass card row" style="align-items:flex-start;gap:12px">
+      <span class="ico t2" data-i="shield" style="margin-top:2px"></span>
+      <div class="caption">Vital only reads. Your health data stays on this iPhone, and nothing is uploaded.</div>
+    </div>
+  </div>
+  <div style="height:130px"></div>
+</div>
+<div class="tabfade"></div>
+<nav class="tabbar glass">
+  <div class="tab on"><span class="ico" data-i="sun"></span>Today</div>
+  <div class="tab"><span class="ico" data-i="wave"></span>Vitals</div>
+  <div class="tab"><span class="ico" data-i="trend"></span>Trends</div>
+</nav>
+<div class="home-ind"></div>
+<script src="../shared.js"></script>
+<script>document.querySelectorAll(".hm-dots i").forEach(i => i.innerHTML = VitalIcon(i.classList.contains("ok") ? "check" : "info"));</script>
+</body>
+</html>

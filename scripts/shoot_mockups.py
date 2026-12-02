@@ -20,7 +20,7 @@ def main():
             name = os.path.basename(f)[:-5]
             if flt and flt not in name: continue
             n = int(name[:2])
-            themes = ["dark", "light"] if n >= 6 else ["dark"]
+            themes = ["dark", "light"] if n >= 6 and n not in (17, 18) else ["dark"]
             for t in themes:
                 page.goto(f"file://{f}?theme={t}")
                 page.wait_for_timeout(1300)

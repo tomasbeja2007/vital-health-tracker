@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-lock="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=393">
+<title>Milestone reveal</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+  body { height: 852px; overflow: hidden; }
+  .x { position: absolute; top: 58px; right: 16px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; }
+  .x .ico { width: 16px; height: 16px; }
+  .beam { position: absolute; left: 50%; top: 120px; width: 420px; height: 420px; transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(95,211,196,.28), rgba(95,211,196,.08) 40%, transparent 68%); }
+  .rays { position: absolute; left: 50%; top: 330px; width: 520px; height: 520px; transform: translate(-50%, -50%);
+    background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.05) 0 4deg, transparent 4deg 18deg);
+    -webkit-mask: radial-gradient(circle, #000 10%, transparent 60%); mask: radial-gradient(circle, #000 10%, transparent 60%); animation: swirl 60s linear infinite; }
+  .stone { position: absolute; left: 50%; top: 190px; width: 260px; height: 260px; transform: translateX(-50%); filter: drop-shadow(0 20px 40px rgba(46,160,130,.35)); animation: float 6s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateX(-50%) translateY(-8px); } }
+  .copy { position: absolute; top: 500px; left: 28px; right: 28px; text-align: center; }
+  .meta { position: absolute; top: 676px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; }
+  .cta { position: absolute; left: 20px; right: 20px; bottom: 44px; }
+  @media (prefers-reduced-motion: reduce) { .rays, .stone { animation: none; } }
+</style>
+</head>
+<body class="deep">
+<div class="statusbar" data-time="23:04"></div>
+<div class="x glass"><span class="ico" data-i="close"></span></div>
+<div class="beam"></div><div class="rays"></div>
+<img class="stone" src="../assets/seven-bedtimes.svg" alt="Seven steady bedtimes stone">
+<div class="copy">
+  <div class="label" style="color:#5FD3C4">Milestone found</div>
+  <div class="display" style="margin-top:12px">Seven steady bedtimes!</div>
+  <p class="body t2" style="margin:12px 0 0">Seven bedtimes within 30 minutes of each other. Your body notices.</p>
+</div>
+<div class="meta"><span class="pill glass" style="font-size:13px"><span class="ico" data-i="calendar" style="width:15px;height:15px"></span>Found Feb 28, 2026</span></div>
+<div class="cta"><div class="glow-btn">Add to my shelf</div></div>
+<div class="home-ind"></div>
+<script src="../shared.js"></script>
+</body>
+</html>

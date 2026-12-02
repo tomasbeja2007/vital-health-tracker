@@ -5,11 +5,11 @@
 </defs>
 <rect width="1024" height="1024" fill="url(#bg)"/>
 <rect width="1024" height="1024" fill="url(#hz)"/>
-<g transform="translate(195 133) scale(0.62)">
+<g transform="translate(154 82) scale(0.7)">
 <defs>
 <clipPath id="icc"><circle cx="512.0" cy="512.0" r="307.2"/></clipPath>
 <filter id="icb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="92.2"/></filter>
-<filter id="ich" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="24.6"/></filter>
+<filter id="ich" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10.8"/></filter>
 <radialGradient id="icg"><stop offset="0.35" stop-color="#3FE0B0" stop-opacity="0.47"/><stop offset="1" stop-color="#3FE0B0" stop-opacity="0"/></radialGradient>
 <radialGradient id="ics" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="0.62" stop-color="#0A1418" stop-opacity="0.10"/><stop offset="1" stop-color="#061015" stop-opacity="0.62"/></radialGradient>
 <linearGradient id="icrim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.04"/><stop offset="1" stop-color="#6EF3D6" stop-opacity="0.5"/></linearGradient>
@@ -25,10 +25,11 @@
 <circle cx="297.0" cy="634.9" r="138.2" fill="#FFC7A8" opacity="0.95"/>
 </g>
 <circle cx="512.0" cy="512.0" r="307.2" fill="url(#ics)"/>
-<ellipse cx="407.6" cy="383.0" rx="92.2" ry="55.3" fill="#FFFFFF" opacity="0.75" filter="url(#ich)" transform="rotate(-28 407.6 383.0)"/>
+<ellipse cx="419.8" cy="370.7" rx="67.6" ry="36.9" fill="#FFFFFF" opacity="0.95" filter="url(#ich)" transform="rotate(-28 407.6 383.0)"/>
 </g>
-<circle cx="512.0" cy="512.0" r="306.45" fill="none" stroke="url(#icrim)" stroke-width="1.5"/>
+<radialGradient id="icfr"><stop offset="0.86" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="0.97" stop-color="#FFFFFF" stop-opacity="0.30"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.12"/></radialGradient>
+<circle cx="512.0" cy="512.0" r="307.2" fill="url(#icfr)"/>
 </g>
-<path d="M0 1024 L0 845 L16 845 L32 850 L48 857 L64 863 L80 865 L96 862 L112 854 L128 842 L144 830 L160 821 L176 818 L192 820 L208 827 L224 835 L240 840 L256 839 L272 835 L288 828 L304 819 L320 809 L336 798 L352 787 L368 775 L384 763 L400 750 L416 738 L432 727 L448 714 L464 699 L480 686 L496 675 L512 669 L528 676 L544 688 L560 704 L576 720 L592 733 L608 741 L624 743 L640 741 L656 739 L672 741 L688 749 L704 761 L720 775 L736 788 L752 799 L768 805 L784 808 L800 809 L816 809 L832 808 L848 805 L864 800 L880 794 L896 787 L912 780 L928 774 L944 769 L960 764 L976 758 L992 752 L1008 749 L1024 750 L1024 1024 Z" fill="#070C10"/>
-<path d="M0 845 L16 845 L32 850 L48 857 L64 863 L80 865 L96 862 L112 854 L128 842 L144 830 L160 821 L176 818 L192 820 L208 827 L224 835 L240 840 L256 839 L272 835 L288 828 L304 819 L320 809 L336 798 L352 787 L368 775 L384 763 L400 750 L416 738 L432 727 L448 714 L464 699 L480 686 L496 675 L512 669 L528 676 L544 688 L560 704 L576 720 L592 733 L608 741 L624 743 L640 741 L656 739 L672 741 L688 749 L704 761 L720 775 L736 788 L752 799 L768 805 L784 808 L800 809 L816 809 L832 808 L848 805 L864 800 L880 794 L896 787 L912 780 L928 774 L944 769 L960 764 L976 758 L992 752 L1008 749 L1024 750" fill="none" stroke="#3FE0B0" stroke-opacity="0.35" stroke-width="3"/>
+<path d="M0 1024 L0 874 L16 873 L32 875 L48 879 L64 882 L80 883 L96 880 L112 875 L128 868 L144 861 L160 856 L176 854 L192 855 L208 858 L224 861 L240 864 L256 863 L272 860 L288 856 L304 851 L320 844 L336 838 L352 831 L368 824 L384 817 L400 810 L416 803 L432 796 L448 788 L464 780 L480 772 L496 765 L512 762 L528 766 L544 773 L560 782 L576 792 L592 799 L608 804 L624 806 L640 805 L656 805 L672 806 L688 811 L704 818 L720 826 L736 834 L752 840 L768 844 L784 846 L800 847 L816 848 L832 848 L848 847 L864 844 L880 842 L896 838 L912 835 L928 832 L944 830 L960 827 L976 824 L992 822 L1008 821 L1024 822 L1024 1024 Z" fill="#070C10"/>
+<path d="M0 874 L16 873 L32 875 L48 879 L64 882 L80 883 L96 880 L112 875 L128 868 L144 861 L160 856 L176 854 L192 855 L208 858 L224 861 L240 864 L256 863 L272 860 L288 856 L304 851 L320 844 L336 838 L352 831 L368 824 L384 817 L400 810 L416 803 L432 796 L448 788 L464 780 L480 772 L496 765 L512 762 L528 766 L544 773 L560 782 L576 792 L592 799 L608 804 L624 806 L640 805 L656 805 L672 806 L688 811 L704 818 L720 826 L736 834 L752 840 L768 844 L784 846 L800 847 L816 848 L832 848 L848 847 L864 844 L880 842 L896 838 L912 835 L928 832 L944 830 L960 827 L976 824 L992 822 L1008 821 L1024 822" fill="none" stroke="#3FE0B0" stroke-opacity="0.55" stroke-width="5" stroke-linejoin="round"/>
 </svg>

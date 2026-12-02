@@ -2,6 +2,7 @@
 <defs>
 <radialGradient id="thirtydaysg"><stop offset="0" stop-color="#5AB1E2" stop-opacity="0.45"/><stop offset="1" stop-color="#5AB1E2" stop-opacity="0"/></radialGradient>
 </defs>
+<defs><linearGradient id="thirtydaysLir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EF3D6"/><stop offset=".5" stop-color="#B9BAE9"/><stop offset="1" stop-color="#FFC7A8"/></linearGradient></defs>
 <path d="M111.9 74.1 L139.9 77.5 L140.9 165.4 L111.7 161.4 Z" fill="#515559" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>
 <path d="M103.2 96.1 L123.4 90.2 L95.1 166.8 L67.9 171.2 Z" fill="#494D51" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>
 <path d="M123.4 104.8 L140.2 99.7 L168.3 173.1 L147.7 174.6 Z" fill="#464A4D" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" stroke-linejoin="round"/>
