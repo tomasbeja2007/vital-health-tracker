@@ -18,7 +18,7 @@ struct VitalsUnavailableGroup: View {
             } label: {
                 header
             }
-            .buttonStyle(VitalsPressStyle())
+            .pressable()
             .accessibilityLabel(Text("Not available, \(items.count) metrics"))
             .accessibilityValue(isExpanded ? Text("Expanded") : Text("Collapsed"))
 
@@ -54,6 +54,7 @@ struct VitalsUnavailableGroup: View {
                 .rotationEffect(.degrees(isExpanded ? 180 : 0))
         }
         .frame(minHeight: 44)
+        .contentShape(.rect)
     }
 }
 

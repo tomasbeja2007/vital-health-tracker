@@ -48,24 +48,24 @@ struct MetricDetailChart: View {
                     .foregroundStyle(tint.opacity(0.10))
             }
             ForEach(points) { point in
-                AreaMark(x: .value("Day", point.day, unit: .day),
+                AreaMark(x: .value("Day", point.day),
                          yStart: .value("Floor", yDomain.lowerBound),
                          yEnd: .value("Value", point.value))
                     .foregroundStyle(LinearGradient(colors: [tint.opacity(0.28), tint.opacity(0)],
                                                     startPoint: .top, endPoint: .bottom))
                     .interpolationMethod(.monotone)
-                LineMark(x: .value("Day", point.day, unit: .day), y: .value("Value", point.value))
+                LineMark(x: .value("Day", point.day), y: .value("Value", point.value))
                     .foregroundStyle(tint)
                     .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
                     .interpolationMethod(.monotone)
             }
             if let focus {
-                PointMark(x: .value("Day", focus.day, unit: .day), y: .value("Value", focus.value))
+                PointMark(x: .value("Day", focus.day), y: .value("Value", focus.value))
                     .foregroundStyle(tint)
                     .symbolSize(56)
             }
             if let selected {
-                RuleMark(x: .value("Selected", selected.day, unit: .day))
+                RuleMark(x: .value("Selected", selected.day))
                     .foregroundStyle(Theme.textSecondary.opacity(0.5))
                     .lineStyle(StrokeStyle(lineWidth: 1))
                     .annotation(position: .top, spacing: 4,
@@ -88,7 +88,7 @@ struct MetricDetailChart: View {
         .sensoryFeedback(.selection, trigger: selected?.day)
         .frame(height: 160)
         .accessibilityLabel(Text("Chart of the last \(span.rawValue) days"))
-        .accessibilityValue(Text(focus.map(tooltip) ?? ""))
+        .accessibilityValue(Text(focus.map { tooltip($0) } ?? ""))
     }
 
     private func tooltip(_ point: MetricDetailPoint) -> String {

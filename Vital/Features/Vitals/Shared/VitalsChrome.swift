@@ -1,16 +1,6 @@
 import SwiftUI
 import VitalCore
 
-/// Press feedback for card links (snappy 0.25, scale 0.97) that keeps NavigationLink taps intact.
-struct VitalsPressStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .contentShape(.rect)
-            .scaleEffect(configuration.isPressed ? 0.97 : 1)
-            .animation(.vPress, value: configuration.isPressed)
-    }
-}
-
 /// Small text helpers shared by the Vitals and Trends tabs.
 enum VitalsText {
     /// "JL" from "Jordan Lee"; the first letter of the brand when no name is set.

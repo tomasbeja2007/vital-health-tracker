@@ -23,7 +23,7 @@ struct VitalsCardLink: View {
                                   maxLabel: reading.maxLabel)
             }
         }
-        .buttonStyle(VitalsPressStyle())
+        .pressable()
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(reading.accessibilityText))
         .accessibilityHint(Text("Opens the details"))

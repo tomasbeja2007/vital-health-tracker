@@ -57,24 +57,11 @@ final class DetailModel {
 }
 
 enum DetailInsights {
-    /// Picks a deterministic library insight for a detail slot from the day's numbers.
+    /// Picks a deterministic library insight for a detail slot from the engine's filled context.
     static func pick(_ slot: InsightSlot, report: DailyReport, name: String, recoveryAverage: Int?) -> Insight {
-        let contributors = report.recovery?.contributors ?? []
-        func baseline(_ kind: MetricKind) -> Double? {
-            contributors.first { $0.metric == kind }?.baseline?.median
-        }
-        let context = InsightContext(
-            name: name.isEmpty ? nil : name,
-            recovery: report.recovery?.score, recoveryBand: report.recovery?.band,
-            sleep: report.sleep?.score, sleepBand: report.sleep?.band,
-            effort: report.effort.score, suggestedEffort: report.suggestedEffort,
-            hrv: report.summary?.hrv?.value, hrvBaseline: baseline(.hrv),
-            rhr: report.summary?.restingHeartRate, rhrBaseline: baseline(.restingHeartRate),
-            resp: report.summary?.respiratoryRate, respBaseline: baseline(.respiratoryRate),
-            asleepMinutes: report.night?.asleepMinutes, needMinutes: report.sleep?.needMinutes,
-            bedtimeMinutes: report.bedtime?.bedtimeMinutes,
-            steps: report.summary?.steps,
-            recoveryAverage: recoveryAverage)
+        var context = report.insightContext
+        if context.name == nil, !name.isEmpty { context.name = name }
+        if let recoveryAverage { context.recoveryAverage = recoveryAverage }
         return InsightSelector.pick(slot, context: context, date: report.day, calendar: .current)
     }
 }

@@ -83,3 +83,22 @@ One line each: decision — reason.
 - `Vital.storekit` levels: annual 1, annual offer 2, monthly 3. The downsell offer is a separate product in the same group with no trial.
 - The scheme includes all DEBUG launch arguments from brief §4 (disabled), not just the two the contract listed, so the Developer flags are one checkbox away.
 - `check_consistency.sh` also checks banned words, "/10", hard-coded "Vital", system blue and white/black in widgets as well as Features. A deliberate exception can be silenced per line with a `// check:allow` comment.
+
+## E Onboarding/Store/Settings
+- Legal/support links use B's `Brand.termsURL`, `Brand.privacyPolicyURL`, `Brand.supportMailURL` (found in Brand.swift); "Rate" uses StoreKit's `requestReview` environment action instead of a store URL — no network, native sheet.
+- Paywall ✕ is shown only until the downsell has been seen (`settings.hasSeenDownsell`); after that there is nothing to dismiss to — "no way into the app without an entitlement".
+- When StoreKit returns no products the paywall shows skeleton cards while loading and a "Plans couldn't load · Try again" card on failure; no hard-coded fallback prices are ever shown (honest > pretty).
+- Annual card shows the monthly equivalent rounded DOWN to the cent ($59.99/12 → $4.99, matching the mock-up); the badge reads "7 days free" when the user is eligible for the intro offer, otherwise "Save 50%" computed from live prices.
+- Trial copy (timeline Day 5/Day 7 nodes, "Start my free week", "No payment due now") appears only when `isEligibleForIntroOffer` and the selected product has a free-trial intro offer; otherwise the timeline ends with "Every morning" and the CTA reads "Continue".
+- Downsell copy states the saving as a computed percentage ("for 33% less") instead of "a third less", so it stays true if placeholder prices change.
+- Onboarding answer pills use an equal-width two-column grid (one column at AX sizes) instead of a free-flowing wrap — avoids a custom `Layout` (isolation risk under default-MainActor) and never truncates at large type.
+- "Tap to continue" on the welcome screen is static (no breathing pulse): CLAUDE.md allows only the orb swirl and scene mist to animate continuously. Same for the milestone reveal: no floating stone or rotating rays.
+- "A fresh start" is shown when lifetime nights < 4 (the same threshold at which scores begin); steps line hidden when there are no steps. Steps ≥10 M roll as whole millions, 1–10 M show one decimal, below 1 M show the full count.
+- The history reveal splits "You've slept / N nights / with your iPhone nearby." into three Text views around the RollingNumber (visual spec); VoiceOver reads it as one full interpolated sentence.
+- Wearable pick only tunes copy: Oura/Whoop/other add "… data appears here if its Apple Health sync is on." under the Health primer and on Data sources.
+- Goal "All of it" is exclusive (selecting it clears the others and vice versa); goals are stored in offer order.
+- Check-ins: turning any toggle on asks for notification permission; if denied, all three switch back off with a one-line note pointing to iOS Settings. Every change reschedules with today's report.
+- Sleep need: "Auto" switch plus a 7h–10h slider in 15-minute steps (instead of a long list); birth year uses a wheel picker inside a glass card (1930 … current year − 13, or "Not set").
+- App icon page uses SF Symbol chips (sun.horizon / moon.stars / circle.lefthalf.filled) — appiconset images cannot be loaded as `Image` at runtime.
+- Developer "Unlock all milestones" shows every stone unlocked in a debug shelf + reveal (repository owns persistence and has no unlock API in CONTRACT §4). "Trigger morning reveal" removes UserDefaults key `lastRevealDay` (type-agnostic) and closes the sheet.
+- Appearance/demo/sleep-need toggles bind through small computed properties added in extensions inside my files (`AppSettings.settingsLightMode`, `.settingsMatchesSystem`, `.settingsAutoSleepNeed`, `.settingsSleepNeed`, `AppServices.settingsDemoMode` [DEBUG]) via `@Bindable`, avoiding `Binding(get:set:)` closures and their Sendable ambiguity.

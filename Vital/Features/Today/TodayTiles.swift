@@ -107,7 +107,7 @@ struct TodayStressTile: View {
                 HStack {
                     Text(verbatim: TodayFormat.time(DayMath.startOfDay(stress.lastReading, calendar: .current)))
                     Spacer()
-                    Text(isToday ? "Now" : "Last")
+                    if isToday { Text("Now") } else { Text("Last reading") }
                 }
                 .font(.vCaption)
                 .foregroundStyle(Theme.textTertiary)

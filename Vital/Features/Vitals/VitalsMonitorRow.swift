@@ -38,8 +38,9 @@ struct VitalsMonitorRow: View {
             .padding(.vertical, 14)
             .frame(minHeight: 44)
             .glassCard(radius: Theme.Radius.tile)
+            .contentShape(.rect(cornerRadius: Theme.Radius.tile))
         }
-        .buttonStyle(VitalsPressStyle())
+        .pressable()
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Health monitor. \(caption)"))
         .accessibilityHint(Text("Opens the Health monitor"))

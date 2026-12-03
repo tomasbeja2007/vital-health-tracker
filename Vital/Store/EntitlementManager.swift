@@ -130,8 +130,8 @@ final class EntitlementManager {
 
     private func loadRenewalInfo(for transaction: Transaction) async {
         if products.isEmpty { await loadProducts() }
-        guard let product = product(transaction.productID),
-              let statuses = try? await product.subscription?.status else { return }
+        guard let item = self.product(transaction.productID),
+              let statuses = try? await item.subscription?.status else { return }
         for status in statuses {
             guard case .verified(let info) = status.renewalInfo,
                   case .verified(let current) = status.transaction,

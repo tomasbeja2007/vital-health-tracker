@@ -10,7 +10,7 @@ struct RecoveryDetailView: View {
     var body: some View {
         DetailScreen(title: "Recovery", subtitle: TodayFormat.shortDay(day)) {
             if let report = model.report {
-                content(report)
+                loaded(report)
             } else {
                 SkeletonCard(height: 220)
                 SkeletonCard(height: 280)
@@ -19,7 +19,7 @@ struct RecoveryDetailView: View {
         .task(id: day) { await model.load(services, day: day, kind: .recovery) }
     }
 
-    @ViewBuilder private func content(_ report: DailyReport) -> some View {
+    @ViewBuilder private func loaded(_ report: DailyReport) -> some View {
         if let recovery = report.recovery {
             RecoveryHero(recovery: recovery, average: model.recoveryAverage)
             DetailSection("What shaped it", trailing: "vs your 30 days") {
@@ -105,16 +105,16 @@ struct RecoveryContributorsCard: View {
 }
 
 #Preview("Thriving · Dark") {
-    NavigationStack { RecoveryDetailView(day: AppServices.preview().selectedDay) }
+    NavigationStack { RecoveryDetailView(day: Calendar.current.startOfDay(for: .now)) }
         .previewServices(band: .thriving, scheme: .dark)
 }
 
 #Preview("Low · Light") {
-    NavigationStack { RecoveryDetailView(day: AppServices.preview(band: .low).selectedDay) }
+    NavigationStack { RecoveryDetailView(day: Calendar.current.startOfDay(for: .now)) }
         .previewServices(band: .low, timeOfDay: .night, scheme: .light)
 }
 
 #Preview("Steady · Dark") {
-    NavigationStack { RecoveryDetailView(day: AppServices.preview(band: .steady).selectedDay) }
+    NavigationStack { RecoveryDetailView(day: Calendar.current.startOfDay(for: .now)) }
         .previewServices(band: .steady, scheme: .dark)
 }
