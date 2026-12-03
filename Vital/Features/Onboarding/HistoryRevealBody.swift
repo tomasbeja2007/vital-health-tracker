@@ -1,8 +1,11 @@
 import SwiftUI
+import VitalCore
 
 /// The rolling-number reveal of real lifetime totals, or a calm fresh start when there is little data.
 struct HistoryRevealBody: View {
     let totals: LifetimeTotals
+    /// Numbers start at zero and roll up to the real totals once the step appears.
+    @State private var rolled = false
 
     var body: some View {
         if totals.nights >= 4 {
@@ -11,9 +14,15 @@ struct HistoryRevealBody: View {
                 if totals.steps >= 1 { steps }
             }
             .padding(.top, 8)
+            .onAppear(perform: roll)
         } else {
             freshStart
         }
+    }
+
+    private func roll() {
+        guard !rolled else { return }
+        rolled = true
     }
 
     private var nights: some View {
@@ -22,7 +31,7 @@ struct HistoryRevealBody: View {
                 .font(.vSerif(22))
                 .foregroundStyle(Theme.textSecondary)
             HStack(alignment: .lastTextBaseline, spacing: 10) {
-                RollingNumber(value: totals.nights, font: .vMetric(65))
+                RollingNumber(value: rolled ? totals.nights : 0, font: .vMetric(65))
                 Text("nights")
                     .font(.vSerif(22))
                     .foregroundStyle(Theme.textPrimary)
@@ -51,7 +60,7 @@ struct HistoryRevealBody: View {
     private var stepsFigure: some View {
         let millions = totals.steps / 1_000_000
         if millions >= 10 {
-            RollingNumber(value: Int(millions.rounded(.down)), font: .vMetric(41), gradient: false)
+            RollingNumber(value: rolled ? Int(millions.rounded(.down)) : 0, font: .vMetric(41), gradient: false)
             Text("million steps.").font(.vSerif(22)).foregroundStyle(Theme.textPrimary)
         } else if millions >= 1 {
             Text(VitalFormat.number(millions, digits: 1))
