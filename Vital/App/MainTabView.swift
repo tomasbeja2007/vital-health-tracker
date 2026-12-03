@@ -12,27 +12,34 @@ struct MainTabView: View {
 
     var body: some View {
         @Bindable var services = services
-        ZStack {
-            ForEach(Self.tabs, id: \.self) { item in
-                stack(for: item)
-                    .opacity(item == tab ? 1 : 0)
-                    .allowsHitTesting(item == tab)
-                    .accessibilityHidden(item != tab)
+        GeometryReader { proxy in
+            ZStack {
+                ForEach(Self.tabs, id: \.self) { item in
+                    stack(for: item, bottomInset: proxy.safeAreaInsets.bottom)
+                        .opacity(item == tab ? 1 : 0)
+                        .allowsHitTesting(item == tab)
+                        .accessibilityHidden(item != tab)
+                }
+            }
+            .tabBarFade()
+            .overlay(alignment: .bottom) {
+                GlassTabBar(selection: tabSelection)
+                    .padding(.bottom, Theme.Space.xl)
+                    .ignoresSafeArea(.container, edges: .bottom)
             }
         }
-        .tabBarFade()
-        .overlay(alignment: .bottom) {
-            GlassTabBar(selection: tabSelection)
-                .padding(.bottom, Theme.Space.xl)
-                .ignoresSafeArea(.keyboard)
-        }
-        .ignoresSafeArea(.container, edges: .bottom)
+        .ignoresSafeArea(.keyboard)
         .sheet(isPresented: $services.showSettings) {
             SettingsView()
         }
     }
 
-    private func stack(for item: AppTab) -> some View {
+    /// Scroll content clears the bar: 64 pt bar + 24 pt gap + 8 pt air, measured from the screen edge.
+    private static func contentPadding(bottomInset: CGFloat) -> CGFloat {
+        max(64 + Theme.Space.xl + Theme.Space.s - bottomInset, Theme.Space.s)
+    }
+
+    private func stack(for item: AppTab, bottomInset: CGFloat) -> some View {
         NavigationStack(path: path(for: item)) {
             root(for: item)
                 .toolbar(.hidden, for: .navigationBar)
@@ -41,7 +48,7 @@ struct MainTabView: View {
                         .toolbar(.hidden, for: .navigationBar)
                 }
         }
-        .safeAreaPadding(.bottom, 64 + Theme.Space.xl)
+        .safeAreaPadding(.bottom, Self.contentPadding(bottomInset: bottomInset))
     }
 
     @ViewBuilder private func root(for item: AppTab) -> some View {

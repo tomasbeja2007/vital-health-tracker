@@ -41,6 +41,7 @@ struct MetricDetailChart: View {
     private var focus: MetricDetailPoint? { selected ?? points.last }
 
     var body: some View {
+        let domain = yDomain
         Chart {
             if let band {
                 RectangleMark(xStart: .value("Start", firstDay), xEnd: .value("End", lastDay),
@@ -49,7 +50,7 @@ struct MetricDetailChart: View {
             }
             ForEach(points) { point in
                 AreaMark(x: .value("Day", point.day),
-                         yStart: .value("Floor", yDomain.lowerBound),
+                         yStart: .value("Floor", domain.lowerBound),
                          yEnd: .value("Value", point.value))
                     .foregroundStyle(LinearGradient(colors: [tint.opacity(0.28), tint.opacity(0)],
                                                     startPoint: .top, endPoint: .bottom))
@@ -74,7 +75,7 @@ struct MetricDetailChart: View {
                     }
             }
         }
-        .chartYScale(domain: yDomain)
+        .chartYScale(domain: domain)
         .chartXScale(domain: firstDay...lastDay)
         .chartYAxis(.hidden)
         .chartXAxis {
