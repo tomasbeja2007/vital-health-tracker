@@ -25,7 +25,6 @@ struct VitalsTopBar: View {
         }
         .padding(.horizontal, Theme.margin)
         .padding(.top, Theme.Space.xs)
-        .sensoryFeedback(.selection, trigger: services.selectedDay)
     }
 
     private func step(_ delta: Int) {

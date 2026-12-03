@@ -104,7 +104,6 @@ struct TrendsTopBar: View {
             Spacer(minLength: 0)
             SegmentedPills(options: options, selection: $span)
                 .frame(width: 112)
-                .sensoryFeedback(.selection, trigger: span)
         }
         .padding(.horizontal, Theme.margin)
         .padding(.top, Theme.Space.xs)

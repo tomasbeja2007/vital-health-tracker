@@ -1,7 +1,7 @@
 import SwiftUI
 import VitalCore
 
-enum TrendsSpan: Hashable, CaseIterable {
+nonisolated enum TrendsSpan: Hashable, CaseIterable, Sendable {
     case quarter, year
 
     var label: LocalizedStringKey {
@@ -13,7 +13,7 @@ enum TrendsSpan: Hashable, CaseIterable {
 }
 
 /// A score bubble on the horizon (moon = sleep, heart = recovery, flame = effort).
-struct TrendsBubble: Identifiable, Hashable {
+nonisolated struct TrendsBubble: Identifiable, Hashable, Sendable {
     let kind: MetricKind
     let score: Int
     var id: MetricKind { kind }
@@ -36,7 +36,7 @@ struct TrendsBubble: Identifiable, Hashable {
 }
 
 /// Everything the Trends tab reloads on.
-struct TrendsLoadKey: Hashable {
+nonisolated struct TrendsLoadKey: Hashable, Sendable {
     var span: TrendsSpan
     var updated: Date?
 }

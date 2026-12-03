@@ -17,7 +17,7 @@ struct VitalsMissingItem: Identifiable, Hashable {
 }
 
 /// Everything the Vitals tab reloads on.
-struct VitalsLoadKey: Hashable {
+nonisolated struct VitalsLoadKey: Hashable, Sendable {
     var day: Date
     var imperial: Bool
     var goals: [String]

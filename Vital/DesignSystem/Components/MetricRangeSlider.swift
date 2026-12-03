@@ -1,4 +1,5 @@
 import SwiftUI
+import VitalCore
 
 /// Read-only range indicator: 4 pt track, personal ("usual") range in the tint at 55 %, a 14 pt knob
 /// (near-white ring, tint fill) at today's value, min/max labels under the range ends.

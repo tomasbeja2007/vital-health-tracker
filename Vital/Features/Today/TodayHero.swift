@@ -8,11 +8,17 @@ struct TodayHero: View {
     let height: CGFloat
     @Environment(AppServices.self) private var services
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.colorScheme) private var scheme
 
     private var calendar: Calendar { .current }
     private var band: Band? { model.ringReport?.recovery?.band }
     private var timeOfDay: TimeOfDay {
         services.settings.forcedTimeOfDay ?? model.report?.timeOfDay ?? TimeOfDay(date: .now, calendar: calendar)
+    }
+    /// Text over a dusk/night sky stays light even in Light mode (tokens resolved in their Dark variant).
+    private var overSceneScheme: ColorScheme {
+        let darkSky = timeOfDay == .night || timeOfDay == .dusk
+        return services.settings.scenesEnabled && darkSky ? .dark : scheme
     }
     private var orbState: VitalityOrb.State {
         if model.phase != .ready { return .dim }
@@ -28,12 +34,14 @@ struct TodayHero: View {
         VStack(spacing: 0) {
             TodayTopBar()
                 .padding(.top, topInset + Theme.Space.xs)
+                .environment(\.colorScheme, overSceneScheme)
             if services.isDemoMode {
                 StatusChip("Sample data", color: Theme.calm)
                     .padding(.top, Theme.Space.s)
             }
             greetingRow
                 .padding(.top, Theme.Space.l)
+                .environment(\.colorScheme, overSceneScheme)
             Spacer(minLength: Theme.Space.xl)
             TodayRingsRow(items: TodayRings.items(for: model), caption: ringCaption)
                 .padding(.bottom, Theme.Space.l)

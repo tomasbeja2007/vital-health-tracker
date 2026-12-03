@@ -1,4 +1,5 @@
 import SwiftUI
+import VitalCore
 
 /// A metric against its baseline: icon chip, uppercase label, "30-day: 54 ms" caption;
 /// condensed value + unit on the right with an optional delta arrow in a band colour.

@@ -1,4 +1,5 @@
 import SwiftUI
+import VitalCore
 
 /// Primary call to action: 56 pt capsule, deep fill, 1.5 pt teal/olive gradient edge, soft inner glow.
 /// Always rendered with the dark token values (it lives on onboarding, paywall and empty states).

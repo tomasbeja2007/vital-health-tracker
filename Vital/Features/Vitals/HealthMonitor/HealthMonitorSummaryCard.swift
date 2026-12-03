@@ -57,6 +57,7 @@ struct HealthMonitorTile: View {
     let row: HealthMonitorRowItem
 
     private var kind: MetricKind { row.reading.kind }
+    private var verdict: String { row.isWithin ? String(localized: "within range") : String(localized: "outside range") }
 
     var body: some View {
         VStack(spacing: Theme.Space.s) {
@@ -75,7 +76,7 @@ struct HealthMonitorTile: View {
                 .fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("\(VitalsCatalog.name(kind)), \(row.isWithin ? String(localized: "within range") : String(localized: "outside range"))"))
+        .accessibilityLabel(Text(verbatim: "\(VitalsCatalog.name(kind)), \(verdict)"))
     }
 
     private var mark: some View {

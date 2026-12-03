@@ -24,6 +24,7 @@ struct TodayTrendTile: View {
     let kind: MetricKind
     let points: [MetricPoint]
     let baseline: Baseline?
+    @Environment(AppServices.self) private var services
 
     private var title: String { kind == .hrv ? String(localized: "HRV") : String(localized: "Resting HR") }
     private var latest: Double? { points.last?.value }
@@ -32,7 +33,7 @@ struct TodayTrendTile: View {
     }
 
     var body: some View {
-        NavigationLink(value: Route.metric(kind, points.last?.day ?? DayMath.startOfDay(.now, calendar: .current))) {
+        NavigationLink(value: Route.metric(kind, services.selectedDay)) {
             GlassCard(radius: Theme.Radius.tile) {
                 VStack(alignment: .leading, spacing: 6) {
                     ViewThatFits(in: .horizontal) {

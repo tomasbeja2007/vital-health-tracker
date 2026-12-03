@@ -1,4 +1,5 @@
 import SwiftUI
+import VitalCore
 
 /// Rounded-square icon chip: tint at 16 % behind an SF Symbol (medium weight) in the tint.
 struct IconChip: View {

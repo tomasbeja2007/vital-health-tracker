@@ -12,7 +12,8 @@ struct MetricDetailHero: View {
                 rangeRow
                     .padding(.top, 14)
                 MetricRangeSlider(range: reading.domain, usual: reading.sliderUsual, value: reading.value,
-                                  tint: reading.tint, minLabel: reading.minLabel, maxLabel: reading.maxLabel)
+                                  tint: reading.tint, minLabel: reading.minLabel, maxLabel: reading.maxLabel,
+                                  labelColor: Theme.textSecondary)
                     .padding(.top, Theme.Space.s)
                     .accessibilityHidden(true)
             } else {

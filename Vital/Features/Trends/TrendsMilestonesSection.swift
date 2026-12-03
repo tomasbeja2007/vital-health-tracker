@@ -2,7 +2,7 @@ import SwiftUI
 import VitalCore
 
 /// A milestone being revealed full screen.
-struct TrendsRevealItem: Identifiable, Hashable {
+nonisolated struct TrendsRevealItem: Identifiable, Hashable, Sendable {
     let kind: MilestoneKind
     let unlockedOn: Date
     var id: String { kind.rawValue }

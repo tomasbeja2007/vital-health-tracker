@@ -31,6 +31,11 @@ struct TrendsAreaCard: View {
 
     private var statusKey: LocalizedStringKey { looksGood ? "Looking good" : "Needs care" }
     private var statusText: String { looksGood ? String(localized: "Looking good") : String(localized: "Needs care") }
+    private var accessibilitySummary: String {
+        let avg30 = "\(area.avg30)%", avg60 = "\(area.avg60)%", base = "\(area.baseline)%"
+        return String(localized: "\(title), \(statusText). 30-day average \(avg30), 60-day average \(avg60), baseline \(base). \(area.supportingText)")
+    }
+
     private var statusColour: Color { looksGood ? Theme.thriving : Theme.low }
 
     private var bars: [(label: LocalizedStringKey, value: Int, fill: Color)] {
@@ -53,7 +58,7 @@ struct TrendsAreaCard: View {
         .padding(Theme.Space.l)
         .glassCard(radius: Theme.Radius.card)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("\(title), \(statusText). 30-day average \(area.avg30)%, 60-day average \(area.avg60)%, baseline \(area.baseline)%. \(area.supportingText)"))
+        .accessibilityLabel(Text(accessibilitySummary))
     }
 
     private var header: some View {

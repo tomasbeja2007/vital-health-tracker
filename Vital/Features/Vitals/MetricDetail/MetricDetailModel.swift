@@ -1,7 +1,7 @@
 import SwiftUI
 import VitalCore
 
-enum MetricDetailSpan: Int, CaseIterable, Hashable {
+nonisolated enum MetricDetailSpan: Int, CaseIterable, Hashable, Sendable {
     case week = 7, month = 30, quarter = 90, year = 365
 
     var label: LocalizedStringKey {
@@ -14,7 +14,7 @@ enum MetricDetailSpan: Int, CaseIterable, Hashable {
     }
 }
 
-struct MetricDetailPoint: Identifiable, Hashable {
+nonisolated struct MetricDetailPoint: Identifiable, Hashable, Sendable {
     let day: Date
     let value: Double
     var id: Date { day }
@@ -46,7 +46,10 @@ final class MetricDetailModel {
 
     var rangeText: String {
         guard let reading, let range = reading.rangeText else { return String(localized: "Your range is still building") }
-        if kind == .effort { return String(localized: "Suggested \(range)%") }
+        if kind == .effort {
+            let percentRange = range + "%"
+            return String(localized: "Suggested \(percentRange)")
+        }
         if kind == .wristTemperature { return String(localized: "Your range \(range) \(reading.unitText)") }
         return String(localized: "Your range \(range)")
     }

@@ -102,3 +102,39 @@ One line each: decision — reason.
 - App icon page uses SF Symbol chips (sun.horizon / moon.stars / circle.lefthalf.filled) — appiconset images cannot be loaded as `Image` at runtime.
 - Developer "Unlock all milestones" shows every stone unlocked in a debug shelf + reveal (repository owns persistence and has no unlock API in CONTRACT §4). "Trigger morning reveal" removes UserDefaults key `lastRevealDay` (type-agnostic) and closes the sheet.
 - Appearance/demo/sleep-need toggles bind through small computed properties added in extensions inside my files (`AppSettings.settingsLightMode`, `.settingsMatchesSystem`, `.settingsAutoSleepNeed`, `.settingsSleepNeed`, `AppServices.settingsDemoMode` [DEBUG]) via `@Bindable`, avoiding `Binding(get:set:)` closures and their Sendable ambiguity.
+
+## F Today/Details
+- Calibrating rings show "2 · of 4 nights" in the centre (mock-up 20) with the thin sweeping arc — a nights count, never a score.
+- Empty state hides the hero orb: `EmptyStateView` carries its own dim orb, and two orbs on one screen competed.
+- Timeline blocks draw ink in `Theme.night` (#0E1216 on Dark; Mist on Light's deeper lavender/blue) — matches mock-up `--tl-ink` with tokens only.
+- Over-scene top bar + greeting resolve tokens in their Dark variant over dusk/night skies in Light mode (`.environment(\.colorScheme, .dark)`) — DECISIONS M1 rule "white elsewhere" without raw `.white`.
+- Flat deltas read "Usual", never "Steady" — Steady is a Recovery band word in amber.
+- Delta colours: favourable side = thriving, unfavourable = steady amber, respiratory deviation either way = amber; always with a word.
+- All clock times use the locale's short time style (`date.formatted(time: .shortened)`), including bedtime suggestions — "Units follow locale"; VitalFormat.clock is only a fallback.
+- Energy is always kcal (metric/imperial does not change it; no unit setting for kJ).
+- Charts: bars at 45 % opacity, the focused bar (selection, else today) full opacity with the tooltip pill — the default tooltip "Today · 78% Thriving" matches mock-up 08.
+- Night pending: rings show yesterday dimmed with a "Yesterday" caption, plus a one-line "Your night is still being written" note above the headline card.
+- "Why 78%?" sheet sorts contributors by |z| (strongest first) and reuses the Recovery detail contributor rows.
+- Sleep detail consistency / sleep debt rows show "Bedtime and wake, last 7 days" / "Need 8h 05m" as their baseline line — no 30-day history API exists for those two values.
+- Stress tile shows the last 12 hourly readings, padded with track capsules; tile hidden when `report.stress == nil`.
+- Detail insights reuse `report.insightContext` (filled by the engine) plus the 30-day Recovery average.
+- Morning reveal: once per day keyed "yyyy-MM-dd" in `@AppStorage("lastRevealDay")`, only for today with scores and Recovery; ≈3 s then auto-dismiss (tap to skip); Reduce Motion = final state with a 250 ms crossfade in/out.
+- Zone section is hidden when Effort is estimated from movement (no heart-rate zones exist then); the ring caption says "Estimated from movement".
+
+## G Vitals/Trends
+- One `VitalsReading` (value, baseline and range in display units + status) feeds the Vitals cards, Health Monitor rows and Metric detail, so the three screens can never disagree; monitored vitals take the Health Monitor's `isWithin` verdict.
+- Status words: Recovery uses its band (Thriving/Steady/Low, as mock-up 11); Sleep score ≥85 Optimal, 70–84 Good, 50–69 Fair, else Low; HRV and VO₂ max ("higher is better") by robust z: ≥1 Optimal, ≥−1 Good, ≥−2 Fair, else Low; everything else In range / Above / Below its personal range (Effort: the suggested range); Cycle day "Logged". Status words use the metric's ink colour.
+- Score cards (Recovery, Sleep, Effort) use a 0–100 track; their personal range is median ± 2 spread of the previous 30 days' scores. Other tracks pad the usual range by 60 % each side and always contain today.
+- Goals nudge order: Sleep before Recovery when the user picked Sleep but not Recovery; Steps + VO₂ max before the heart vitals when they picked Activity but not Heart; "All of it" keeps brief order.
+- VO₂ max and Weight are sparse, so their cards show the latest reading from the last 30 days rather than only the selected day.
+- Metrics with nothing to show go to the collapsed "Not available" group (Weight and Cycle day included, as mock-up 11): never-seen metrics get a device hint; metrics with a baseline but no reading that day say "No reading for this day yet. Your usual is …" (ties the hint to the user's own number).
+- Cycle day's slider shows a fixed 1–28 range (no personal cycle length is computed yet).
+- Units: weight kg/lb, wrist temperature °C/°F (deviation ×1.8), Settings → Units overrides the locale; steps carry the unit "steps" (no unit-less numbers).
+- Health Monitor: a separate amber-edged card with the doctor sentence appears above the rows when `showsDoctorNote`; the standing footnote stays at the bottom. Nothing available → "Connect a wearable for more vitals" card.
+- Metric detail opens on 30D with "About this metric" expanded (mock-up 16); the source line falls back to "Calculated by <brand> from your Apple Health data" for scores and "From Apple Health" when no source is known. Fewer than 2 points in a span → a sentence with the count instead of an empty chart.
+- Detail number uses `vVitalNumber` (48 pt light) instead of the mock-up's 62 pt — Typography has no larger light token and the user asked for everything smaller.
+- Trends 90D/1Y: TrendsEngine has no span input, so the pill moves the horizon bubbles — 90D = the 30-day values from `TrendsReport` (brief), 1Y = this year's average scores from `scoreHistory(365)`; story and areas stay on the engine's 30/60-day view.
+- Horizon bubbles use sleep30 / recovery30 / effort30 (Effort is now 0–100 so it maps directly), falling back to the area averages; bubbles closer than 38 pt are nudged apart along the arc.
+- Area status: "Looking good" when Thriving, or Steady and at/above its own baseline (thriving colour); otherwise "Needs care" (coral) — matches mock-up 13 and the horizon's two ends. Area numbers carry "%" like every other score.
+- Milestone shelf haptics/reveal are E's; Trends only presents `MilestoneRevealView` full screen for unlocked stones.
+- Used the design system's `.pressable()` on NavigationLinks/Buttons (plus `.contentShape`) rather than a local press style.

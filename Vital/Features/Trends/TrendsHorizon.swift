@@ -89,6 +89,7 @@ struct TrendsBubbleView: View {
     let bubble: TrendsBubble
 
     private var name: String { VitalsCatalog.name(bubble.kind) }
+    private var percent: String { "\(bubble.score)%" }
 
     var body: some View {
         Image(systemName: bubble.symbol)
@@ -99,7 +100,7 @@ struct TrendsBubbleView: View {
             .overlay(Circle().strokeBorder(bubble.colour, lineWidth: 1.5))
             .shadow(color: bubble.colour.opacity(0.3), radius: 8)
             .accessibilityElement()
-            .accessibilityLabel(Text("\(name), average \(bubble.score)%"))
+            .accessibilityLabel(Text("\(name), average \(percent)"))
     }
 }
 

@@ -35,7 +35,6 @@ struct MetricDetailView: View {
                     }
                     SegmentedPills(options: spanOptions, selection: $model.span)
                         .padding(.top, 28)
-                        .sensoryFeedback(.selection, trigger: model.span)
                     chartCard
                         .padding(.top, Theme.Space.l)
                     MetricAboutCard(kind: metric)
