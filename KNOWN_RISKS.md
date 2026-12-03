@@ -95,3 +95,14 @@ Anything not 100% certain to compile or behave, with file:line and the likely fi
 - `Vital/Data/HealthRepository.swift:80` — repository methods are MainActor; history/score computation hops off-main only through `ScoreEngine` (`@concurrent`). Fingerprinting (`ScoreEngine.inputHash`) runs on main: ~90 days × 30 summaries on Trends' first load — fine on device, watch if Trends stutters.
 - Demo data for today includes the generator's full-day totals (steps etc.) even before the day ends; samples after "now" are hidden but daily sums are not scaled.
 - Changing forced time of day / band in the Developer section only takes effect on the next refresh (pull to refresh or foreground).
+
+## A VitalCore
+- No Swift toolchain in the container: `swift build` / `swift test` were never run; every source and test file was compiled and "run" by reading. First real run may surface typos — fix in place, the logic is covered by `Tests/VitalCoreTests`.
+- `Sources/VitalCore/InsightLibrary.swift` (`templates` and the per-slot arrays): long array literals of struct inits — should type-check quickly thanks to the explicit `[InsightTemplate]` annotations; if the compiler reports "expression too complex", split the arrays further.
+- `Sources/VitalCore/DemoDataGenerator.swift` (`physiology`, `summary`, `heartSamples`): arithmetic was split into typed `let`s to avoid "too complex to type-check"; if one still trips, split it once more.
+- `Sources/VitalCore/Insights.swift` `InsightCondition.init` / `InsightContext.init`: defaulted arguments must be passed in declaration order; all library and engine call sites were checked by hand.
+- `Sources/VitalCore/SleepScorer.swift` `SleepNeed.minutes(override:…)`: `override` is used only as an argument label (internal name `manualOverride`) — valid Swift, but flagged in case a toolchain disagrees.
+- `Sources/VitalCore/Effort.swift` `HeartRateZones`: has a stored property named `max`, so every global min/max inside it is written `Swift.max` / `Swift.min`. Any later edit inside that struct must keep the prefix.
+- `Tests/VitalCoreTests/InsightTests.swift` `testSelectionIsDeterministicPerDate`: asserts that 30 consecutive days give more than one headline id for one context. The seed is deterministic, so this is a fixed outcome rather than flakiness, but it was not computed by hand. If it fails, the selector is still correct; drop that assertion.
+- `Tests/VitalCoreTests/DemoDataTests.swift` plausibility and story-beat bounds were derived analytically from the generator's distributions (e.g. sick-week HRV ≥ 8 ms below normal, ≈15 expected); the extreme tails were not simulated.
+- Blood oxygen in `DaySummary` is assumed to be a percent (97, not 0.97); the demo generator writes percent. D's HealthKit mapping must multiply HealthKit's fraction by 100.
