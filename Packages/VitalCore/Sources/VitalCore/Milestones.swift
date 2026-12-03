@@ -87,14 +87,14 @@ public enum MilestoneEvaluator {
         case .firstNight:
             return nights.filter { $0.asleepMinutes > 0 }.map { calendar.startOfDay(for: $0.wakeDay) }.min()
         case .sevenBedtimes:
-            return streaks(nights, calendar: calendar).first { $0.streak >= consistentNights }?.day
+            return streaks(nights, calendar: calendar).first(where: { $0.streak >= consistentNights })?.day
         case .thirtyDays:
             let sorted = dataDays(nights: nights, days: days, calendar: calendar)
             return sorted.count >= dataDaysTarget ? sorted[dataDaysTarget - 1] : nil
         case .thrivingWeek:
-            return weeklyRecoveryAverages(recoveryScores, calendar: calendar).first { $0.average >= thrivingAverage }?.end
+            return weeklyRecoveryAverages(recoveryScores, calendar: calendar).first(where: { $0.average >= thrivingAverage })?.end
         case .hundredKSteps:
-            return weeklyStepTotals(days, calendar: calendar).first { $0.total >= weeklyStepsTarget }?.end
+            return weeklyStepTotals(days, calendar: calendar).first(where: { $0.total >= weeklyStepsTarget })?.end
         case .hrvHigh:
             return hrvHighDate(days, calendar: calendar)
         }

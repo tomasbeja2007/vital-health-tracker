@@ -10,18 +10,21 @@ struct TintedMetricCard<Trailing: View>: View {
     let statusColor: Color
     let value: String
     let unit: String
+    /// Wash colour override (e.g. the Recovery card follows today's band); nil = `Theme.tint(metric)`.
+    let washTint: Color?
     private let trailing: Trailing
 
     @Environment(\.colorScheme) private var scheme
 
     init(metric: MetricKind, title: LocalizedStringKey, status: LocalizedStringKey, statusColor: Color,
-         value: String, unit: String, @ViewBuilder trailing: () -> Trailing) {
+         value: String, unit: String, tint: Color? = nil, @ViewBuilder trailing: () -> Trailing) {
         self.metric = metric
         self.title = title
         self.status = status
         self.statusColor = statusColor
         self.value = value
         self.unit = unit
+        self.washTint = tint
         self.trailing = trailing()
     }
 
@@ -35,7 +38,7 @@ struct TintedMetricCard<Trailing: View>: View {
     }
 
     var body: some View {
-        let tint = Theme.tint(metric)
+        let tint = washTint ?? Theme.tint(metric)
         let shape = RoundedRectangle(cornerRadius: Theme.Radius.vital, style: .continuous)
         VStack(alignment: .leading, spacing: 8) {
             header(tint: tint)

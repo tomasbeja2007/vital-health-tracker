@@ -61,7 +61,7 @@ struct DatePill: View {
 #Preview("Dark") {
     VStack(spacing: 16) {
         DatePill(date: .now, isToday: true, canGoBack: true, onPrevious: {}, onNext: {})
-        DatePill(date: .now.addingTimeInterval(-86_400 * 3), isToday: false, canGoBack: true, onPrevious: {}, onNext: {})
+        DatePill(date: Calendar.current.date(byAdding: .day, value: -3, to: .now) ?? .now, isToday: false, canGoBack: true, onPrevious: {}, onNext: {})
     }
     .designPreview(.dark)
 }

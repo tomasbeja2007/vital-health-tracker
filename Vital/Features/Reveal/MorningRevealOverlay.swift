@@ -56,11 +56,10 @@ struct MorningRevealOverlay: View {
 
     private var scene: some View {
         ZStack {
-            SceneHeader(timeOfDay: .night, band: band, enabled: services.settings.scenesEnabled)
-            SceneHeader(timeOfDay: morningScene, band: band, enabled: services.settings.scenesEnabled)
+            SceneHeader(timeOfDay: .night, band: band, enabled: services.settings.scenesEnabled, height: 440)
+            SceneHeader(timeOfDay: morningScene, band: band, enabled: services.settings.scenesEnabled, height: 440)
                 .opacity(dawn ? 1 : 0)
         }
-        .frame(height: 440)
         .frame(maxWidth: .infinity)
         .clipped()
         .ignoresSafeArea(edges: .top)

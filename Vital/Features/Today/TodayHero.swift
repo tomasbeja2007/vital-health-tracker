@@ -49,10 +49,7 @@ struct TodayHero: View {
         .frame(maxWidth: .infinity)
         .frame(minHeight: height)
         .background(alignment: .top) {
-            SceneHeader(timeOfDay: timeOfDay, band: band, enabled: services.settings.scenesEnabled)
-                .frame(height: height)
-                .frame(maxWidth: .infinity)
-                .clipped()
+            SceneHeader(timeOfDay: timeOfDay, band: band, enabled: services.settings.scenesEnabled, height: height)
                 .accessibilityHidden(true)
         }
     }

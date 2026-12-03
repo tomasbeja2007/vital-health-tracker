@@ -23,10 +23,10 @@ nonisolated enum HypnogramLayout {
         let total = end.timeIntervalSince(start)
         guard total > 0 else { return [] }
         return segments.sorted { $0.start < $1.start }.compactMap { segment in
-            guard let lane = lane(for: segment.stage) else { return nil }
+            guard let laneIndex = Self.lane(for: segment.stage) else { return nil }
             let from = min(1, max(0, segment.start.timeIntervalSince(start) / total))
             let to = min(1, max(0, segment.end.timeIntervalSince(start) / total))
-            return to > from ? Bar(lane: lane, from: from, to: to) : nil
+            return to > from ? Bar(lane: laneIndex, from: from, to: to) : nil
         }
     }
 
