@@ -56,3 +56,17 @@ One line each: decision — reason.
 - Effort is shown as a percentage 0–100% (user: "2.1/10 should mean 21%"); suggested ranges, workout contributions and charts follow (60–85%, +57%). The TRIMP maths is unchanged; the 0–10 value is ×10.
 - Everything ~14% smaller and denser (type ≥18 pt ×0.86, 16–17 pt −1; cards pad 16, sections 24, Vitals cards 116 pt); Today orb 60 pt, rings 92 pt; ring glow 22% opacity, orb halo 22% and tighter, specular softer — user found glows too strong and elements too big.
 - User asked to stop polishing mock-ups and start the app; final mock-up re-shoot skipped, `mockups/shots/` predates the size change.
+
+## H Widgets
+- Widgets show scores only when the snapshot's `date` is the entry's day. Otherwise they show the calm "Open Vital to see today's scores." message, so yesterday's Recovery never appears as today's. The timeline adds an extra entry at the next midnight so stale scores clear even if the hourly refresh runs late.
+- Refresh policy `.after(top of next hour)`, worked out with `Calendar.nextDate` (DST-safe).
+- The widget gallery preview (`context.isPreview`) shows `WidgetSnapshot.placeholder` when nothing current is stored, so people see what the widget looks like.
+- The app's Appearance setting applies only to Home Screen widgets. Lock Screen accessories follow the system (vibrant rendering) and use hierarchical styles and system text styles (headline/subheadline/title3 condensed).
+- The circular Lock Screen widget uses a custom open 270° ring (matching mock-up 15), not `Gauge`. Both `accessoryCircular` gauge styles differ from the mock-up: one draws a marker, the other a closed ring.
+- Both accessories sit on an `AccessoryWidgetBackground` plate, as in the mock-up.
+- Every widget shows Effort and scores with "%": medium rings "84%", rectangular "Effort 62%".
+- A missing single score shows a "–" ring centre (accessibility: "not available yet") or "Sleep pending" on the Lock Screen. If no score exists at all, the calm open-app message shows instead.
+- The Home Screen wash is the mock-up's top radial teal glow at 30%, not 35%, toned down to match the subtle-glow feedback. The ring glow is 22% and blurred. Both are dropped outside `.fullColor` rendering; rings and the band word are `.widgetAccentable()`.
+- Ring size: small 80 pt / 9 pt stroke, medium 56 pt / 6 pt. Both are slightly smaller than the mock-up (84/60) so they fit inside the system content margins.
+- Widget-only helpers (`WidgetRing`, `WidgetCopy.bandWord`, `vWidgetLabel`) live in `VitalWidgets/Views/`. The widget target can't see DesignSystem components, and these names avoid clashing with app code.
+- No `.privacySensitive()` on Lock Screen numbers. It could redact the scores whenever the phone is locked, which would leave the widget empty. The snapshot is readable after first unlock.
