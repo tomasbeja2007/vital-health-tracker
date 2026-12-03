@@ -21,8 +21,8 @@ final class PersistenceStore {
     }
 
     func store(_ scores: DailyScores, hash: String) {
-        var rows = rows()
-        if let row = rows[scores.day] {
+        var map = rows()
+        if let row = map[scores.day] {
             row.sleep = scores.sleep
             row.recovery = scores.recovery
             row.effort = scores.effort
@@ -32,8 +32,8 @@ final class PersistenceStore {
             let row = DailyScoreCache(day: scores.day, sleep: scores.sleep, recovery: scores.recovery,
                                       effort: scores.effort, inputHash: hash, computedAt: .now)
             context.insert(row)
-            rows[scores.day] = row
-            scoreRows = rows
+            map[scores.day] = row
+            scoreRows = map
         }
     }
 

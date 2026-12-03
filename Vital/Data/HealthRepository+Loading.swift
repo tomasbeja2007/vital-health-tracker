@@ -85,7 +85,6 @@ extension HealthRepository {
             // No data or no permission look the same; keep whatever is cached.
         }
         hasAnyData = history.hasAnyData
-        hasLoadedOnce = true
         reports = [:]
         trendsCache = [:]
         heartCache[today] = nil
@@ -97,6 +96,7 @@ extension HealthRepository {
             writeSnapshot(report)
             onRefresh?(report)
         }
+        hasLoadedOnce = true
         lastUpdated = Date.now
     }
 
