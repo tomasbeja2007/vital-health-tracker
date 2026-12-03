@@ -152,3 +152,20 @@ One line each: decision — reason.
 - GlowButton always renders with dark token values (it lives on always-dark onboarding/paywall and reads as the same object on in-app empty states).
 - Hypnogram axis shows start, end and up to three odd full hours (01:00/03:00/05:00 as in the mock-up) that keep 14 % clear of either end; times follow the locale.
 - `.pressable()` is a ButtonStyle (scale 0.97, `.vPress`); it only applies to Buttons/NavigationLinks and must not be combined with a `.buttonStyle(.plain)` closer to the button.
+
+## D Data/App
+- Repository keeps a 120-day in-memory `HealthHistory` (≥ 90 + 30 for baselines), extended backwards on demand; it is rebuilt from Health on every refresh and never persisted — only scores are cached.
+- Score cache validity = FNV-1a hash of the day's inputs (30 days of summaries + nights, the day's workouts, profile, engine version); `Hasher` is seeded per launch so it cannot key persisted rows. Today is always recomputed; past days only refetch heart samples when their hash changes.
+- History scores are computed oldest → newest so yesterday's Effort and recent Recovery feed each day, exactly as the live report does; heart samples for uncached days are fetched in 7-day runs.
+- Demo mode never writes SwiftData (scores or milestones) — demo and real numbers must never mix in the cache.
+- `-VitalRecoveryBand` / `AppServices.preview(band:)` pick the first demo seed (42…53) whose today really lands in that band, so screens, headline and scene stay consistent instead of faking a number.
+- Forced time of day (DEBUG) also moves the engine's "now" to a fixed time today (dawn 07:45, day 12:30, dusk 18:45, night 22:30) and hides demo samples after it; dawn is 07:45 so the demo night has ended.
+- HRV per day = mean of the single source with the most HRV samples overall when it has data that day, else that day's busiest source; series/baselines filter to the most recent source.
+- Cycle day derives from menstrual-flow samples: a flow day after a ≥ 10-day gap starts a cycle; days beyond 60 are left empty.
+- Lifetime totals: monthly cumulative step sums over 12 years (de-duplicated by HealthKit) and distinct wake days with any asleep sample.
+- `-VitalSkipPaywall` also marks onboarding complete (unless `-VitalResetOnboarding` is passed) so simulator runs with `-VitalSkipPaywall -VitalDemoData` land in the app.
+- The colour scheme is applied in `RootView` (not on the WindowGroup) so onboarding/paywall can be forced dark; appearance changes crossfade the key window with `UIView.transition(.transitionCrossDissolve, 0.35 s)`.
+- All three tab stacks stay alive (opacity + hit-testing) so each tab keeps its path and scroll position; re-selecting a tab pops to root.
+- Morning notification: real one at wake + 15 min (or 1 min from now) only when that night exists and before 11:00, once per day; otherwise a one-shot 09:30 fallback that never claims scores exist. Bedtime nudge repeats daily at suggested bedtime − 30 min; weekly recap Sunday 18:00. Notifications are rescheduled after each refresh.
+- Profile is persisted as JSON in UserDefaults (truth) and mirrored into the SwiftData `UserProfile`; profile changes clear memory caches and rescore (the hash invalidates disk rows).
+- Foreground notifications are shown as banner + list (AppDelegate is the UNUserNotificationCenter delegate).
