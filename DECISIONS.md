@@ -70,3 +70,16 @@ One line each: decision — reason.
 - Ring size: small 80 pt / 9 pt stroke, medium 56 pt / 6 pt. Both are slightly smaller than the mock-up (84/60) so they fit inside the system content margins.
 - Widget-only helpers (`WidgetRing`, `WidgetCopy.bandWord`, `vWidgetLabel`) live in `VitalWidgets/Views/`. The widget target can't see DesignSystem components, and these names avoid clashing with app code.
 - No `.privacySensitive()` on Lock Screen numbers. It could redact the scores whenever the phone is locked, which would leave the widget empty. The snapshot is readable after first unlock.
+
+## B Project
+- The App Group ID is defined once as `APP_GROUP_ID` in project-level `settings.base`. Both entitlements files use `$(APP_GROUP_ID)`, both Info.plists carry `AppGroupIdentifier = $(APP_GROUP_ID)`, and Swift reads it through `AppGroup.identifier`, so there's no second literal to drift.
+- The Swift 6 / MainActor / approachable-concurrency / strict-concurrency settings sit at project level, so app, widget and tests share them and VitalCore (SPM) keeps its own nonisolated defaults.
+- `Brand` and `AppGroup` are `nonisolated enum`s, so the widget, the background HealthKit callbacks and `Task.detached` can read them without hopping to the main actor.
+- The terms URL is Apple's standard EULA, a real and appropriate link for auto-renewing subscriptions. The privacy URL, support email and App Store ID are placeholders marked in `Brand.swift`.
+- The widget compiles only the two Instrument Serif TTFs as resources, not the whole Fonts folder, and has its own `UIAppFonts`. It gets `Localizable.xcstrings` so widget text is localizable too.
+- Colour values come from `mockups/shared.css` where it differs from DESIGN.md §2: `stageDeep` dark is #3A5BD0 (lifted in M1 for contrast), and `steadyFill` is #F5C94A in both themes. `stroke` is white/black at 8% alpha.
+- Tints are identical in both appearances (the wash colour); inks use the deeper Light values from DESIGN.md. `AccentColor` is calm teal (#23877B light / #5FD3C4 dark).
+- The tests use Swift Testing rather than XCTest. With MainActor default isolation it avoids subclassing a nonisolated `XCTestCase`.
+- `Vital.storekit` levels: annual 1, annual offer 2, monthly 3. The downsell offer is a separate product in the same group with no trial.
+- The scheme includes all DEBUG launch arguments from brief §4 (disabled), not just the two the contract listed, so the Developer flags are one checkbox away.
+- `check_consistency.sh` also checks banned words, "/10", hard-coded "Vital", system blue and white/black in widgets as well as Features. A deliberate exception can be silenced per line with a `// check:allow` comment.

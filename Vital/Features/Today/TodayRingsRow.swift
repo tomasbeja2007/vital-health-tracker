@@ -42,7 +42,6 @@ struct TodayRingButton: View {
         Group {
             if let route = item.route {
                 NavigationLink(value: route) { content }
-                    .buttonStyle(.plain)
                     .pressable()
             } else {
                 content
@@ -58,20 +57,14 @@ struct TodayRingButton: View {
             ring
             ScoreRingLabel(item.title)
         }
+        .foregroundStyle(Theme.textPrimary)
         .frame(minWidth: 92, minHeight: 44)
         .contentShape(Rectangle())
     }
 
-    @ViewBuilder private var ring: some View {
-        switch item.mode {
-        case .value:
-            ScoreRing(value: item.value, color: item.color, size: 92, range: item.range, state: .value, showsDisc: true) { centre }
-        case .dimmed:
-            ScoreRing(value: item.value, color: item.color, size: 92, range: item.range, state: .dimmed, showsDisc: true) { centre }
-        case .calibrating:
-            ScoreRing(value: item.value, color: item.color, size: 92, state: .calibrating, showsDisc: true) { centre }
-        case .ghost:
-            ScoreRing(value: 0, color: item.color, size: 92, state: .ghost, showsDisc: true) { centre }
+    private var ring: some View {
+        ScoreRing(value: item.value, color: item.color, size: 92, range: item.range, state: item.mode, showsDisc: true) {
+            centre
         }
     }
 

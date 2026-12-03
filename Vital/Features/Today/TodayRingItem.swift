@@ -3,7 +3,6 @@ import VitalCore
 
 /// Precomputed presentation for one Today ring, so the views stay free of branching.
 struct TodayRingItem: Identifiable {
-    enum Mode { case value, dimmed, calibrating, ghost }
     enum Centre { case score(Int), nights(done: Int, of: Int), dash }
 
     var id: String
@@ -11,7 +10,7 @@ struct TodayRingItem: Identifiable {
     var value: Double
     var color: Color
     var range: ClosedRange<Double>?
-    var mode: Mode
+    var mode: ScoreRingState
     var centre: Centre
     var route: Route?
     var accessibility: String
@@ -26,7 +25,7 @@ enum TodayRings {
             return calibrating(remaining: remaining)
         }
         guard model.phase == .ready, let report = model.ringReport else { return ghosts() }
-        let mode: TodayRingItem.Mode = model.showsYesterday ? .dimmed : .value
+        let mode: ScoreRingState = model.showsYesterday ? .dimmed : .value
         let day = report.day
         let sleep = report.sleep?.score
         let recovery = report.recovery
@@ -44,7 +43,7 @@ enum TodayRings {
     }
 
     private static func item(_ id: String, _ title: LocalizedStringKey, score: Int?, color: Color,
-                             range: ClosedRange<Double>? = nil, mode: TodayRingItem.Mode,
+                             range: ClosedRange<Double>? = nil, mode: ScoreRingState,
                              route: Route, label: String) -> TodayRingItem {
         guard let score else {
             return TodayRingItem(id: id, title: title, value: 0, color: color, range: nil, mode: .ghost,

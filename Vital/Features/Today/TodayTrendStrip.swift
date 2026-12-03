@@ -47,7 +47,6 @@ struct TodayTrendTile: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
-        .buttonStyle(.plain)
         .pressable()
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibility)

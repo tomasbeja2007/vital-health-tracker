@@ -14,7 +14,6 @@ struct TodayTiles: View {
             NavigationLink(value: Route.healthMonitor(report.day)) {
                 TodayMonitorTile(result: report.healthMonitor)
             }
-            .buttonStyle(.plain)
             .pressable()
             if let stress = report.stress {
                 TodayStressTile(stress: stress, isToday: Calendar.current.isDateInToday(report.day))
