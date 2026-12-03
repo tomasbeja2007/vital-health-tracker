@@ -149,3 +149,12 @@ Anything not 100% certain to compile or behave, with file:line and the likely fi
 - `Vital/Data/HealthRepository+Loading.swift:26` — `refresh()` joins an in-flight run, so a profile/clock change that lands mid-refresh is folded into that run instead of triggering a second one (the in-flight run may still use the old sleep-source preference until the next refresh).
 - `Vital/Resources/Vital.storekit` — version 3.0 file without the optional `appPolicies` block; if Xcode refuses to open it, re-save it once from Xcode's StoreKit editor.
 - `VitalTests` links `VitalCore` and is hosted by `Vital.app` (which also links it statically): duplicate-symbol warnings at test launch are expected and harmless for these value-type tests.
+
+## Coordinator resolutions (closed items from the sections above)
+- Recovery card wash always green — fixed: `TintedMetricCard(tint:)` + `VitalsCardLink.swift:18` passes `reading.tint`.
+- Metric detail legend "median ± 1 MAD" — now "Your usual band".
+- Swipe-back under hidden nav bars (F `DetailScreen.swift:31`, G screens) — fixed by `Vital/App/NavigationSwipeBack.swift` (see its own risk above).
+- Tab bar over the morning reveal (F) — `TodayView` sets `services.hidesTabBar` while the reveal shows; `MainTabView` fades the bar out.
+- `.buttonStyle(.plain).pressable()` (C note on TodayRingsRow) — no such chain exists in the code; nothing to fix.
+- `DetailModel.swift:52` `repository.history` — the member is internal; compiles as written.
+- AppSettings rescore guards (Onboarding review) — fixed: only birth year, sleep need and preferred sleep source rescore.

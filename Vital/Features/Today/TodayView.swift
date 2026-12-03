@@ -46,6 +46,8 @@ struct TodayView: View {
                     .transition(.opacity)
             }
         }
+        .onChange(of: revealing != nil) { _, showing in services.hidesTabBar = showing }
+        .onDisappear { services.hidesTabBar = false }
     }
 
     private func heroHeight(_ proxy: GeometryProxy) -> CGFloat {

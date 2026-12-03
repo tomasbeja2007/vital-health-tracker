@@ -12,6 +12,17 @@
         }
       }
     },
+    "%@ Pro" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Pro"
+          }
+        }
+      }
+    },
     "%@ a month, billed yearly. No trial." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -144,6 +155,28 @@
         }
       }
     },
+    "%@ is a wellness app, not a medical device. It doesn't diagnose, treat or prevent any condition. When a vital sits outside your usual range for three days or more, it says so. If this continues, consider checking in with a doctor." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is a wellness app, not a medical device. It doesn't diagnose, treat or prevent any condition. When a vital sits outside your usual range for three days or more, it says so. If this continues, consider checking in with a doctor."
+          }
+        }
+      }
+    },
+    "%@ is designed dark first" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is designed dark first"
+          }
+        }
+      }
+    },
     "%@ is learning your usual sleep and heart rhythm from %@ nights so far. Scores begin after 4 nights and settle in by night 14." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -184,6 +217,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ min · avg %@ bpm"
+          }
+        }
+      }
+    },
+    "%@ minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ minutes"
           }
         }
       }
@@ -243,6 +287,17 @@
         }
       }
     },
+    "%@ of %@ found" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ of %@ found"
+          }
+        }
+      }
+    },
     "%@ of %@ vitals sit outside your usual range. One night like this is common." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -261,6 +316,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ of 4 nights recorded"
+          }
+        }
+      }
+    },
+    "%@ of sleep need plus 15 minutes to fall asleep, counted back from your usual wake." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ of sleep need plus 15 minutes to fall asleep, counted back from your usual wake."
+          }
+        }
+      }
+    },
+    "%@ only reads from Apple Health. It never writes to it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ only reads from Apple Health. It never writes to it."
           }
         }
       }
@@ -331,6 +408,17 @@
         }
       }
     },
+    "%@ records time asleep and in bed only, so your Sleep score leaves out restorative sleep and weighs the rest a little more." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ records time asleep and in bed only, so your Sleep score leaves out restorative sleep and weighs the rest a little more."
+          }
+        }
+      }
+    },
     "%@ sits outside your usual range; everything else is where it usually is." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -386,6 +474,39 @@
         }
       }
     },
+    "%@ · %@ min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %@ min"
+          }
+        }
+      }
+    },
+    "%@ · %@ min · avg %@ bpm" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %@ min · avg %@ bpm"
+          }
+        }
+      }
+    },
+    "%@%% of sleep" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@%% of sleep"
+          }
+        }
+      }
+    },
     "%@, %@ %@, 30-day median %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -437,6 +558,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@, %@, %@. Your usual range %@."
+          }
+        }
+      }
+    },
+    "%@, %@. 30-day average %@, 60-day average %@, baseline %@. %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, %@. 30-day average %@, 60-day average %@, baseline %@. %@"
+          }
+        }
+      }
+    },
+    "%@, average %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, average %@"
           }
         }
       }
@@ -573,6 +716,17 @@
         }
       }
     },
+    "30 min before your suggested bedtime" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 min before your suggested bedtime"
+          }
+        }
+      }
+    },
     "30-day %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -580,6 +734,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "30-day %@"
+          }
+        }
+      }
+    },
+    "30-day average" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30-day average"
           }
         }
       }
@@ -595,6 +760,17 @@
         }
       }
     },
+    "30-day: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30-day: %@"
+          }
+        }
+      }
+    },
     "30-day: %@ %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -602,6 +778,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "30-day: %@ %@"
+          }
+        }
+      }
+    },
+    "30-day: %@ br/min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30-day: %@ br/min"
+          }
+        }
+      }
+    },
+    "30-day: %@ per night" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30-day: %@ per night"
+          }
+        }
+      }
+    },
+    "30-day: %@ · tonight %@%% of sleep" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30-day: %@ · tonight %@%% of sleep"
           }
         }
       }
@@ -624,6 +833,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "30D"
+          }
+        }
+      }
+    },
+    "60-day average" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "60-day average"
           }
         }
       }
@@ -657,6 +877,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "90D"
+          }
+        }
+      }
+    },
+    "99 min" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "99 min"
           }
         }
       }
@@ -749,6 +980,39 @@
         }
       }
     },
+    "About 15 min after you wake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About 15 min after you wake"
+          }
+        }
+      }
+    },
+    "About the numbers" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About the numbers"
+          }
+        }
+      }
+    },
+    "About this metric" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About this metric"
+          }
+        }
+      }
+    },
     "Above" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -767,6 +1031,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Above range"
+          }
+        }
+      }
+    },
+    "Active" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Active"
           }
         }
       }
@@ -804,6 +1079,17 @@
         }
       }
     },
+    "Activity" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activity"
+          }
+        }
+      }
+    },
     "Add to my shelf" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -811,6 +1097,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Add to my shelf"
+          }
+        }
+      }
+    },
+    "Adjusts after hard days and short nights" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjusts after hard days and short nights"
           }
         }
       }
@@ -848,6 +1145,17 @@
         }
       }
     },
+    "Animate ring" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Animate ring"
+          }
+        }
+      }
+    },
     "Annual" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -870,6 +1178,17 @@
         }
       }
     },
+    "App icon" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App icon"
+          }
+        }
+      }
+    },
     "Apple Watch" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -881,6 +1200,39 @@
         }
       }
     },
+    "Apple doesn't let apps see which types you allowed. Review them in Settings." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple doesn't let apps see which types you allowed. Review them in Settings."
+          }
+        }
+      }
+    },
+    "Apple keeps your choices private" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple keeps your choices private"
+          }
+        }
+      }
+    },
+    "Areas" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Areas"
+          }
+        }
+      }
+    },
     "Arrives once last night's sleep syncs from your watch or ring." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -888,6 +1240,149 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Arrives once last night's sleep syncs from your watch or ring."
+          }
+        }
+      }
+    },
+    "Ask again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask again"
+          }
+        }
+      }
+    },
+    "Asleep" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asleep"
+          }
+        }
+      }
+    },
+    "Asleep %@ · awake %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asleep %@ · awake %@"
+          }
+        }
+      }
+    },
+    "Auto" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto"
+          }
+        }
+      }
+    },
+    "Auto (imperial)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto (imperial)"
+          }
+        }
+      }
+    },
+    "Auto (metric)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto (metric)"
+          }
+        }
+      }
+    },
+    "Auto adjusts after hard days and short nights" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto adjusts after hard days and short nights"
+          }
+        }
+      }
+    },
+    "Automatic" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic"
+          }
+        }
+      }
+    },
+    "Average %@%%" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Average %@%%"
+          }
+        }
+      }
+    },
+    "Awake" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Awake"
+          }
+        }
+      }
+    },
+    "Awake spells over 5 minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Awake spells over 5 minutes"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
+          }
+        }
+      }
+    },
+    "Back to Today" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back to Today"
           }
         }
       }
@@ -925,6 +1420,39 @@
         }
       }
     },
+    "Baseline" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baseline"
+          }
+        }
+      }
+    },
+    "Bedtime and wake, last 7 days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bedtime and wake, last 7 days"
+          }
+        }
+      }
+    },
+    "Bedtime nudge" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bedtime nudge"
+          }
+        }
+      }
+    },
     "Below" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -943,6 +1471,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Billed monthly"
+          }
+        }
+      }
+    },
+    "Birth year" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Birth year"
           }
         }
       }
@@ -976,6 +1515,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Blood oxygen is the share of your red blood cells carrying oxygen, measured in the background, mostly at night. Most readings sit between 95 and 100%. Altitude, a loose band or movement can pull a single reading down."
+          }
+        }
+      }
+    },
+    "Building" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Building"
           }
         }
       }
@@ -1046,6 +1596,17 @@
         }
       }
     },
+    "Cardio fitness" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cardio fitness"
+          }
+        }
+      }
+    },
     "Change from your usual" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1053,6 +1614,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Change from your usual"
+          }
+        }
+      }
+    },
+    "Chart of the last %@ days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chart of the last %@ days"
+          }
+        }
+      }
+    },
+    "Check again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check again"
+          }
+        }
+      }
+    },
+    "Check it in Settings → Health → Data Access & Devices → %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check it in Settings → Health → Data Access & Devices → %@."
           }
         }
       }
@@ -1090,6 +1684,17 @@
         }
       }
     },
+    "Component gallery" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Component gallery"
+          }
+        }
+      }
+    },
     "Connect Apple Health" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1112,6 +1717,28 @@
         }
       }
     },
+    "Consistency" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consistency"
+          }
+        }
+      }
+    },
+    "Contact support" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contact support"
+          }
+        }
+      }
+    },
     "Continue" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1119,6 +1746,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continue"
+          }
+        }
+      }
+    },
+    "Core" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Core"
           }
         }
       }
@@ -1200,6 +1838,28 @@
         }
       }
     },
+    "Dark" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dark"
+          }
+        }
+      }
+    },
+    "Data sources" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data sources"
+          }
+        }
+      }
+    },
     "Day 4" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1229,6 +1889,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Day 7"
+          }
+        }
+      }
+    },
+    "Deep" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deep"
+          }
+        }
+      }
+    },
+    "Default" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Default"
+          }
+        }
+      }
+    },
+    "Demo data" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demo data"
           }
         }
       }
@@ -1288,6 +1981,17 @@
         }
       }
     },
+    "Each night" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each night"
+          }
+        }
+      }
+    },
     "Each vital is compared with your own 30-day range, not a population average." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1343,6 +2047,17 @@
         }
       }
     },
+    "Effort and recovery, last 14 days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effort and recovery, last 14 days"
+          }
+        }
+      }
+    },
     "Effort builds from heart rate or movement during the day." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1376,6 +2091,17 @@
         }
       }
     },
+    "Effort, %@ percent, %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effort, %@ percent, %@"
+          }
+        }
+      }
+    },
     "Elevated" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1387,6 +2113,28 @@
         }
       }
     },
+    "Ends %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ends %@"
+          }
+        }
+      }
+    },
+    "Estimated from movement" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimated from movement"
+          }
+        }
+      }
+    },
     "Every morning" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1394,6 +2142,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Every morning"
+          }
+        }
+      }
+    },
+    "Every score compares you with you." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every score compares you with you."
           }
         }
       }
@@ -1431,13 +2190,13 @@
         }
       }
     },
-    "Example check-in: Your Recovery is %@%%. Steady day ahead." : {
+    "Example check-in: Your Recovery is %@%%. Thriving day ahead." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Example check-in: Your Recovery is %@%%. Steady day ahead."
+            "value" : "Example check-in: Your Recovery is %@%%. Thriving day ahead."
           }
         }
       }
@@ -1706,6 +2465,17 @@
         }
       }
     },
+    "Health access" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Health access"
+          }
+        }
+      }
+    },
     "Health monitor" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1761,6 +2531,17 @@
         }
       }
     },
+    "Heart rate zones" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heart rate zones"
+          }
+        }
+      }
+    },
     "Here's a smaller first step, offered once. Everything in %@ Pro, for %@%% less." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1779,6 +2560,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Here's a smaller first step, offered once. Everything in %@ Pro."
+          }
+        }
+      }
+    },
+    "Hi. What should we call you?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi. What should we call you?"
           }
         }
       }
@@ -1816,6 +2608,39 @@
         }
       }
     },
+    "How each score works. Not a medical device." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How each score works. Not a medical device."
+          }
+        }
+      }
+    },
+    "If you wore your watch to bed, it can take a few minutes to sync." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you wore your watch to bed, it can take a few minutes to sync."
+          }
+        }
+      }
+    },
+    "Imperial" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imperial"
+          }
+        }
+      }
+    },
     "In range" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1823,6 +2648,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In range"
+          }
+        }
+      }
+    },
+    "Interruptions" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interruptions"
           }
         }
       }
@@ -1838,13 +2674,24 @@
         }
       }
     },
-    "Last" : {
+    "Kilometres, kilograms, °C" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Last"
+            "value" : "Kilometres, kilograms, °C"
+          }
+        }
+      }
+    },
+    "Landscapes on Today. Off shows a quiet gradient." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Landscapes on Today. Off shows a quiet gradient."
           }
         }
       }
@@ -1871,6 +2718,39 @@
         }
       }
     },
+    "Last night is in. Your Sleep score is %@%%." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last night is in. Your Sleep score is %@%%."
+          }
+        }
+      }
+    },
+    "Last night is in. Your sleep summary is ready." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last night is in. Your sleep summary is ready."
+          }
+        }
+      }
+    },
+    "Last reading" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last reading"
+          }
+        }
+      }
+    },
     "Last reading %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1878,6 +2758,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Last reading %@"
+          }
+        }
+      }
+    },
+    "Light" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Light"
+          }
+        }
+      }
+    },
+    "Light mode" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Light mode"
+          }
+        }
+      }
+    },
+    "Loading" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading"
           }
         }
       }
@@ -1900,6 +2813,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Loading your day"
+          }
+        }
+      }
+    },
+    "Loading your trends" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading your trends"
           }
         }
       }
@@ -1937,6 +2861,17 @@
         }
       }
     },
+    "Looking good" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looking good"
+          }
+        }
+      }
+    },
     "Low" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1944,6 +2879,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Low"
+          }
+        }
+      }
+    },
+    "Manage" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manage"
+          }
+        }
+      }
+    },
+    "Match system" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Match system"
+          }
+        }
+      }
+    },
+    "Metric" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metric"
+          }
+        }
+      }
+    },
+    "Miles, pounds, °F" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miles, pounds, °F"
           }
         }
       }
@@ -1959,6 +2938,50 @@
         }
       }
     },
+    "Milestone stone, locked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Milestone stone, locked"
+          }
+        }
+      }
+    },
+    "Milestone stone, unlocked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Milestone stone, unlocked"
+          }
+        }
+      }
+    },
+    "Milestones" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Milestones"
+          }
+        }
+      }
+    },
+    "Mono" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mono"
+          }
+        }
+      }
+    },
     "Monthly" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1966,6 +2989,83 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Monthly"
+          }
+        }
+      }
+    },
+    "Morning ready" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Morning ready"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        }
+      }
+    },
+    "Need %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Need %@"
+          }
+        }
+      }
+    },
+    "Needs care" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Needs care"
+          }
+        }
+      }
+    },
+    "Next day" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next day"
+          }
+        }
+      }
+    },
+    "Next line" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next line"
+          }
+        }
+      }
+    },
+    "Night" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Night"
           }
         }
       }
@@ -1988,6 +3088,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No data found yet. If you wear an Apple Watch or another wearable, check that Health access is on in Settings."
+          }
+        }
+      }
+    },
+    "No data yet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No data yet"
           }
         }
       }
@@ -2036,6 +3147,17 @@
         }
       }
     },
+    "No sleep found for last night." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No sleep found for last night."
+          }
+        }
+      }
+    },
     "Not available · %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2054,6 +3176,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not available, %@ metrics"
+          }
+        }
+      }
+    },
+    "Not enough readings in this period yet. %@ so far; try a longer range." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not enough readings in this period yet. %@ so far; try a longer range."
           }
         }
       }
@@ -2091,6 +3224,17 @@
         }
       }
     },
+    "Not set" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not set"
+          }
+        }
+      }
+    },
     "Not synced yet" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2102,6 +3246,28 @@
         }
       }
     },
+    "Nothing here yet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing here yet."
+          }
+        }
+      }
+    },
+    "Nothing recorded for this day yet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing recorded for this day yet"
+          }
+        }
+      }
+    },
     "Nothing yet" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2109,6 +3275,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nothing yet"
+          }
+        }
+      }
+    },
+    "Notifications are off for %@ in iOS Settings. Turn them on there to get check-ins." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications are off for %@ in iOS Settings. Turn them on there to get check-ins."
           }
         }
       }
@@ -2201,6 +3378,17 @@
         }
       }
     },
+    "Other" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other"
+          }
+        }
+      }
+    },
     "Oura" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2278,6 +3466,39 @@
         }
       }
     },
+    "Previous day" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous day"
+          }
+        }
+      }
+    },
+    "Privacy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy"
+          }
+        }
+      }
+    },
+    "Privacy policy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy policy"
+          }
+        }
+      }
+    },
     "Profile and settings" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2285,6 +3506,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Profile and settings"
+          }
+        }
+      }
+    },
+    "REM" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REM"
           }
         }
       }
@@ -2333,6 +3565,28 @@
         }
       }
     },
+    "Rate %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rate %@"
+          }
+        }
+      }
+    },
+    "Recommended time in bed from %@ to %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recommended time in bed from %@ to %@"
+          }
+        }
+      }
+    },
     "Recovery" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2377,6 +3631,17 @@
         }
       }
     },
+    "Recovery band" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recovery band"
+          }
+        }
+      }
+    },
     "Recovery blends last night's HRV, resting heart rate, respiratory rate and sleep into one number from 0 to 100. Each part is compared with your own 30-day range, so a 70 means a good morning for you, not for an average person. Thriving is 67 and up, Steady 34 to 66, Low 33 and below." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2384,6 +3649,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recovery blends last night's HRV, resting heart rate, respiratory rate and sleep into one number from 0 to 100. Each part is compared with your own 30-day range, so a 70 means a good morning for you, not for an average person. Thriving is 67 and up, Steady 34 to 66, Low 33 and below."
+          }
+        }
+      }
+    },
+    "Recovery by band" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recovery by band"
           }
         }
       }
@@ -2439,6 +3715,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recovery, Sleep and Effort on the Lock Screen."
+          }
+        }
+      }
+    },
+    "Recovery, last 30 days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recovery, last 30 days"
+          }
+        }
+      }
+    },
+    "Renews %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renews %@"
           }
         }
       }
@@ -2531,6 +3829,28 @@
         }
       }
     },
+    "Restorative" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restorative"
+          }
+        }
+      }
+    },
+    "Restore" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore"
+          }
+        }
+      }
+    },
     "Restore purchases" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2575,6 +3895,39 @@
         }
       }
     },
+    "Scale from needs care on the left to thriving on the right" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scale from needs care on the left to thriving on the right"
+          }
+        }
+      }
+    },
+    "Scenes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scenes"
+          }
+        }
+      }
+    },
+    "See all" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See all"
+          }
+        }
+      }
+    },
     "See your first true baselines." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2597,6 +3950,17 @@
         }
       }
     },
+    "Seven days of sleep, recovery and effort, gathered in one calm view." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seven days of sleep, recovery and effort, gathered in one calm view."
+          }
+        }
+      }
+    },
     "Seven days with Recovery in the Thriving band. That rhythm is working." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2615,6 +3979,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seven steady bedtimes!"
+          }
+        }
+      }
+    },
+    "Sharpens your heart-rate zones" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sharpens your heart-rate zones"
           }
         }
       }
@@ -2663,6 +4038,50 @@
         }
       }
     },
+    "Sleep debt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep debt"
+          }
+        }
+      }
+    },
+    "Sleep from %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep from %@"
+          }
+        }
+      }
+    },
+    "Sleep health" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep health"
+          }
+        }
+      }
+    },
+    "Sleep need" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep need"
+          }
+        }
+      }
+    },
     "Sleep pending" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2670,6 +4089,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sleep pending"
+          }
+        }
+      }
+    },
+    "Sleep stages" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep stages"
           }
         }
       }
@@ -2714,6 +4144,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "SpO₂"
+          }
+        }
+      }
+    },
+    "Stages unavailable from this source" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stages unavailable from this source"
           }
         }
       }
@@ -2828,13 +4269,57 @@
         }
       }
     },
-    "Suggested %@%%" : {
+    "Suggested %@" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suggested %@%%"
+            "value" : "Suggested %@"
+          }
+        }
+      }
+    },
+    "Suggested %@–%@%% today, because Recovery is Low" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggested %@–%@%% today, because Recovery is Low"
+          }
+        }
+      }
+    },
+    "Suggested %@–%@%% today, because Recovery is Steady" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggested %@–%@%% today, because Recovery is Steady"
+          }
+        }
+      }
+    },
+    "Suggested %@–%@%% today, because Recovery is Thriving" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggested %@–%@%% today, because Recovery is Thriving"
+          }
+        }
+      }
+    },
+    "Sundays at %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sundays at %@"
           }
         }
       }
@@ -2894,6 +4379,39 @@
         }
       }
     },
+    "Terms of use" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terms of use"
+          }
+        }
+      }
+    },
+    "The icon couldn't be changed right now. Try again in a moment." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The icon couldn't be changed right now. Try again in a moment."
+          }
+        }
+      }
+    },
+    "The most complete source each night" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The most complete source each night"
+          }
+        }
+      }
+    },
     "Thirty days of you!" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2938,6 +4456,50 @@
         }
       }
     },
+    "Time asleep, last 14 nights" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time asleep, last 14 nights"
+          }
+        }
+      }
+    },
+    "Time of day" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time of day"
+          }
+        }
+      }
+    },
+    "Time to wind down" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time to wind down"
+          }
+        }
+      }
+    },
+    "To protect your privacy, iOS never tells apps which Health types you allowed. %@ only sees the data it can read, so if a score or vital stays empty, the switch for it may be off." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To protect your privacy, iOS never tells apps which Health types you allowed. %@ only sees the data it can read, so if a score or vital stays empty, the switch for it may be off."
+          }
+        }
+      }
+    },
     "Today" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2971,6 +4533,28 @@
         }
       }
     },
+    "Tracking since %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tracking since %@"
+          }
+        }
+      }
+    },
+    "Trends" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trends"
+          }
+        }
+      }
+    },
     "Try again" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2982,6 +4566,17 @@
         }
       }
     },
+    "Tue, Mar 10" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tue, Mar 10"
+          }
+        }
+      }
+    },
     "Turn on check-ins" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2989,6 +4584,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Turn on check-ins"
+          }
+        }
+      }
+    },
+    "Unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unavailable"
+          }
+        }
+      }
+    },
+    "Units" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Units"
           }
         }
       }
@@ -3103,6 +4720,17 @@
         }
       }
     },
+    "Vitality" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vitality"
+          }
+        }
+      }
+    },
     "Vitality %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3114,6 +4742,28 @@
         }
       }
     },
+    "Vitality %@ out of 100" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vitality %@ out of 100"
+          }
+        }
+      }
+    },
+    "Vitality is still building" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vitality is still building"
+          }
+        }
+      }
+    },
     "Vitality, still calibrating" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3121,6 +4771,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vitality, still calibrating"
+          }
+        }
+      }
+    },
+    "Vitals" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vitals"
           }
         }
       }
@@ -3158,6 +4819,17 @@
         }
       }
     },
+    "Weekly recap" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weekly recap"
+          }
+        }
+      }
+    },
     "Weight" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3187,6 +4859,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Weight comes from your scale or the app where you log it. Day-to-day changes are mostly water, so the 30-day picture says more than any single morning."
+          }
+        }
+      }
+    },
+    "What shaped it" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What shaped it"
+          }
+        }
+      }
+    },
+    "What should we call you?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What should we call you?"
+          }
+        }
+      }
+    },
+    "What would you like to understand better?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What would you like to understand better?"
+          }
+        }
+      }
+    },
+    "Which devices feed each metric" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which devices feed each metric"
           }
         }
       }
@@ -3367,6 +5083,28 @@
         }
       }
     },
+    "Your 30-day average is %@%%" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your 30-day average is %@%%"
+          }
+        }
+      }
+    },
+    "Your HRV is 8 ms above your 30-day median and your resting heart rate is 3 bpm lower." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your HRV is 8 ms above your 30-day median and your resting heart rate is 3 bpm lower."
+          }
+        }
+      }
+    },
     "Your HRV is 8 ms above your 30-day median." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3378,6 +5116,17 @@
         }
       }
     },
+    "Your Recovery is %@%%. A gentler day ahead." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Recovery is %@%%. A gentler day ahead."
+          }
+        }
+      }
+    },
     "Your Recovery is %@%%. Steady day ahead." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3385,6 +5134,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your Recovery is %@%%. Steady day ahead."
+          }
+        }
+      }
+    },
+    "Your Recovery is %@%%. Thriving day ahead." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Recovery is %@%%. Thriving day ahead."
           }
         }
       }
@@ -3444,6 +5204,39 @@
         }
       }
     },
+    "Your first week of trends appears after seven days." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your first week of trends appears after seven days."
+          }
+        }
+      }
+    },
+    "Your health data never leaves this iPhone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your health data never leaves this iPhone"
+          }
+        }
+      }
+    },
+    "Your health data never leaves this iPhone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your health data never leaves this iPhone."
+          }
+        }
+      }
+    },
     "Your health,\nfinally in focus." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3466,6 +5259,17 @@
         }
       }
     },
+    "Your morning summary" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your morning summary"
+          }
+        }
+      }
+    },
     "Your name" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3484,6 +5288,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your night is still being written. Rings show yesterday until it is."
+          }
+        }
+      }
+    },
+    "Your profile" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your profile"
           }
         }
       }
@@ -3521,6 +5336,28 @@
         }
       }
     },
+    "Your scores for today are waiting in %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your scores for today are waiting in %@."
+          }
+        }
+      }
+    },
+    "Your suggested bedtime is %@. Easing off now makes room for the %@ of sleep you need." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your suggested bedtime is %@. Easing off now makes room for the %@ of sleep you need."
+          }
+        }
+      }
+    },
     "Your trial converts to the annual plan." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3528,6 +5365,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your trial converts to the annual plan."
+          }
+        }
+      }
+    },
+    "Your usual band" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your usual band"
           }
         }
       }
@@ -3550,6 +5398,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your wearable's data appears here if its Apple Health sync is on."
+          }
+        }
+      }
+    },
+    "Your week in %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your week in %@"
+          }
+        }
+      }
+    },
+    "Zone %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zone %@"
+          }
+        }
+      }
+    },
+    "Zones use your heart-rate reserve: resting %@, max %@ bpm." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zones use your heart-rate reserve: resting %@, max %@ bpm."
           }
         }
       }
@@ -3598,6 +5479,17 @@
         }
       }
     },
+    "calendar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "calendar"
+          }
+        }
+      }
+    },
     "checkmark" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3609,6 +5501,17 @@
         }
       }
     },
+    "consistency" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "consistency"
+          }
+        }
+      }
+    },
     "day" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3616,6 +5519,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "day"
+          }
+        }
+      }
+    },
+    "debt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "debt"
           }
         }
       }
@@ -3774,6 +5688,17 @@
         }
       }
     },
+    "outside range" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "outside range"
+          }
+        }
+      }
+    },
     "recovery" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3840,6 +5765,28 @@
         }
       }
     },
+    "vs your 30 days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vs your 30 days"
+          }
+        }
+      }
+    },
+    "wakes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "wakes"
+          }
+        }
+      }
+    },
     "whoop" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3858,6 +5805,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "with your iPhone nearby."
+          }
+        }
+      }
+    },
+    "within range" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "within range"
           }
         }
       }

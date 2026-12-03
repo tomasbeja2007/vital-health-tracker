@@ -8,7 +8,7 @@ Resume rule: find the first unticked item and continue from there.
 - [x] Look for reference screenshots (not provided — see DECISIONS.md)
 - [x] Visual tooling: Playwright (Python) + bundled Chromium, cairosvg, ffmpeg
 - [x] Fonts: Instrument Serif (OFL) bundled; condensed-digit stand-in for mock-ups
-- [ ] SwiftUI / HealthKit agent skills (deferred to M2, see DECISIONS.md)
+- [x] SwiftUI / HealthKit agent skills (none available; APIs checked by compile reviewers instead)
 
 ## M1. Visual target (Phase 1)
 - [x] DESIGN.md (direction, tokens, components)
@@ -42,29 +42,37 @@ Resume rule: find the first unticked item and continue from there.
 Built by 8 parallel agents against `CONTRACT.md` (A core, B project/resources, C design system, D data/app/background/notifications, E onboarding/store/settings, F today/details, G vitals/trends, H widgets), then integration + compile review.
 
 ## M2. VitalCore
-- [ ] Models, baseline maths, scorers, sleep assignment, source selection, zones, bedtime, milestones, insights (60+), formatting, DemoDataGenerator
-- [ ] Tests (§7.2), `swift test` passes
+- [x] Models, baseline maths, scorers, sleep assignment, source selection, zones, bedtime, milestones, insights (70), formatting, DemoDataGenerator
+- [x] Tests (§7.2): 78 XCTest cases written. NOT executed (no Swift toolchain; download.swift.org blocked). "Run" by reading; see KNOWN_RISKS.
 
 ## M3. Design system
-- [ ] Theme, Typography, Motion, Haptics, every component, Component Gallery, previews
+- [x] Theme, Typography, Motion, Haptics, every component, Component Gallery, previews
 
 ## M4. Data layer
-- [ ] HealthDataSource, HealthKitDataSource, DemoHealthDataSource, HealthRepository, ScoreEngine, SwiftData models, WidgetSnapshotStore
+- [x] HealthDataSource, HealthKitDataSource, DemoHealthDataSource, HealthRepository, ScoreEngine, SwiftData models, WidgetSnapshotStore
 
 ## M5. Screens
-- [ ] 1 Root / entitlement gate
-- [ ] 2 Onboarding
-- [ ] 3 Paywall + downsell
-- [ ] 4 Today
-- [ ] 5 Recovery / Sleep / Effort detail
-- [ ] 6 Metric detail
-- [ ] 7 Vitals + Health Monitor
-- [ ] 8 Trends + Milestones
-- [ ] 9 Profile & Settings
-- [ ] 10 Morning reveal
+- [x] 1 Root / entitlement gate
+- [x] 2 Onboarding
+- [x] 3 Paywall + downsell
+- [x] 4 Today
+- [x] 5 Recovery / Sleep / Effort detail
+- [x] 6 Metric detail
+- [x] 7 Vitals + Health Monitor
+- [x] 8 Trends + Milestones
+- [x] 9 Profile & Settings
+- [x] 10 Morning reveal
 
 ## M6. Background delivery + widget snapshot
+- [x] HKObserverQuery + hourly background delivery (completion on every path), snapshot written to the App Group
 ## M7. Widgets
+- [x] Small, medium, Lock Screen circular + rectangular; read WidgetSnapshot only
 ## M8. Notifications
+- [x] Local only: morning fallback, bedtime nudge (30 min before the suggestion), Sunday weekly recap
 ## M9. Polish (states, Light pass, a11y, Reduce Motion/Transparency, AX sizes, copy pass)
+- [x] Skeleton / empty / calibrating / error states, Light tokens, Reduce Motion + Transparency, AX layouts, copy rules. Not visually verified on device (no Simulator).
 ## M10. Blind-build verification + FIRST_BUILD.md + final report
+- [x] Six fresh compile reviews (core, design+widgets, app/data/store, onboarding/paywall/settings, today/details, vitals/trends) and fixes
+- [x] `scripts/check_consistency.sh` clean; `Localizable.xcstrings` regenerated
+- [x] FIRST_BUILD.md
+- [ ] First real Xcode build: paste errors back and fix (next session)
