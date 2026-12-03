@@ -83,6 +83,10 @@ struct TodayStressTile: View {
         return colors + Array(repeating: nil, count: max(0, 12 - colors.count))
     }
 
+    private var firstReadingTime: String {
+        TodayFormat.time(stress.readings.suffix(12).first?.hourStart ?? stress.lastReading)
+    }
+
     var body: some View {
         GlassCard(radius: Theme.Radius.tile) {
             VStack(alignment: .leading, spacing: 0) {
@@ -105,7 +109,7 @@ struct TodayStressTile: View {
                 }
                 .padding(.top, 10)
                 HStack {
-                    Text(verbatim: TodayFormat.time(DayMath.startOfDay(stress.lastReading, calendar: .current)))
+                    Text(verbatim: firstReadingTime)
                     Spacer()
                     if isToday { Text("Now") } else { Text("Last reading") }
                 }

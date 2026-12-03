@@ -5,7 +5,7 @@ import VitalCore
 struct TrendsView: View {
     @Environment(AppServices.self) private var services
     @State private var model = TrendsModel()
-    @State private var reveal: TrendsRevealItem?
+    @State private var reveal: TrendsRevealItem? = nil
 
     private var loadKey: TrendsLoadKey {
         TrendsLoadKey(span: model.span, updated: services.repository.lastUpdated)

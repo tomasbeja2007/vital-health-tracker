@@ -4,7 +4,7 @@ import VitalCore
 
 /// 30 Recovery bars coloured by band, dashed average line, scrubbable tooltip pill.
 struct RecoveryHistoryChart: View {
-    struct Bar: Identifiable {
+    nonisolated struct Bar: Identifiable, Sendable {
         var day: Date
         var score: Int
         var band: Band
@@ -46,26 +46,29 @@ struct RecoveryHistoryChart: View {
     }
 
     private var chart: some View {
-        Chart {
+        let focusID = focus?.id
+        return Chart {
             ForEach(bars) { bar in
-                BarMark(x: .value("Day", bar.day, unit: .day), y: .value("Recovery", bar.score))
-                    .foregroundStyle(Theme.fill(for: bar.band))
-                    .opacity(0.45)
-                    .cornerRadius(3)
+                if bar.id == focusID {
+                    // One mark per day: a second BarMark at the same x would stack on top of the first.
+                    BarMark(x: .value("Day", bar.day, unit: .day), y: .value("Recovery", bar.score))
+                        .foregroundStyle(Theme.fill(for: bar.band))
+                        .cornerRadius(3)
+                        .annotation(position: .top, spacing: 6,
+                                    overflowResolution: .init(x: .fit(to: .chart), y: .disabled)) {
+                            ChartTooltipPill(tooltip(bar))
+                        }
+                } else {
+                    BarMark(x: .value("Day", bar.day, unit: .day), y: .value("Recovery", bar.score))
+                        .foregroundStyle(Theme.fill(for: bar.band))
+                        .opacity(0.45)
+                        .cornerRadius(3)
+                }
             }
             if let average {
                 RuleMark(y: .value("Average", average))
                     .foregroundStyle(Theme.textSecondary)
                     .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
-            }
-            if let focus {
-                BarMark(x: .value("Day", focus.day, unit: .day), y: .value("Recovery", focus.score))
-                    .foregroundStyle(Theme.fill(for: focus.band))
-                    .cornerRadius(3)
-                    .annotation(position: .top, spacing: 6,
-                                overflowResolution: .init(x: .fit(to: .chart), y: .disabled)) {
-                        ChartTooltipPill(tooltip(focus))
-                    }
             }
         }
         .chartYScale(domain: 0...100)

@@ -48,10 +48,11 @@ struct EffortDetailView: View {
         Int(report.effort.zoneMinutes.values.reduce(0, +).rounded())
     }
 
-    /// Heart-rate reserve zones from today's resting HR (or its baseline) and the estimated max.
+    /// Heart-rate reserve zones, built the way `DailyEngine` builds them: today's resting HR (or its baseline)
+    /// and the max estimated from the previous 90 days' daily maxima plus today's.
     private func zones(for report: DailyReport) -> HeartRateZones {
         let resting = report.summary?.restingHeartRate ?? model.baselines[.restingHeartRate]?.median ?? 60
-        let maxima = [report.summary?.maxHeartRate].compactMap { $0 }
+        let maxima = model.dailyMaxima + [report.summary?.maxHeartRate].compactMap { $0 }
         let age = services.settings.profile.age(on: day, calendar: .current)
         return HeartRateZones(resting: resting, max: MaxHeartRate.estimate(observedDailyMaxima: maxima, age: age))
     }

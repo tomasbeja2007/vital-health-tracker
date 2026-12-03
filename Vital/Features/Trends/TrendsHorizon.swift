@@ -50,8 +50,10 @@ struct TrendsHorizon: View {
         SceneView(timeOfDay: .dawn, band: band, colorScheme: colorScheme)
             .frame(width: geometry.width, height: 180 * geometry.scale)
             .clipped()
-            .mask(LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: Theme.night, location: 0.4),
-                                         .init(color: .clear, location: 1)], startPoint: .top, endPoint: .bottom))
+            .mask {
+                LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: Theme.night, location: 0.4),
+                                       .init(color: .clear, location: 1)], startPoint: .top, endPoint: .bottom)
+            }
             .opacity(0.22)
             .offset(y: 170 * geometry.scale)
             .allowsHitTesting(false)

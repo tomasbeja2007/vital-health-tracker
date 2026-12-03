@@ -52,9 +52,10 @@ struct SleepWindowBar: View {
     private static let axisStart = 21 * 60
     private static let span = 12.0 * 60
 
-    /// Fraction along the 21:00 → 09:00 axis, clamped to the track.
+    /// Fraction along the 21:00 → 09:00 axis, clamped to the track (times before 21:00 pin to the start).
     private func fraction(_ minutes: Int) -> CGFloat {
         let shifted = ((minutes - Self.axisStart) % 1440 + 1440) % 1440
+        if Double(shifted) > Self.span + (1440 - Self.span) / 2 { return 0 }
         return CGFloat(min(Double(shifted), Self.span) / Self.span)
     }
 

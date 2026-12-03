@@ -40,12 +40,12 @@ final class VitalsModel {
         let day = services.selectedDay
         let units = VitalsUnits(mode: services.settings.units)
         let report = await repository.report(for: day)
-        let scoreBaselines = await scoreBaselines(repository: repository, day: day)
+        let scoreBaselineMap = await scoreBaselines(repository: repository, day: day)
         var built: [VitalsCardItem] = []
         var absent: [VitalsMissingItem] = []
 
         for kind in VitalsCatalog.vitalsOrder(goals: services.settings.goals) {
-            let rawBaseline = await baseline(kind, report: report, scores: scoreBaselines, repository: repository, day: day)
+            let rawBaseline = await baseline(kind, report: report, scores: scoreBaselineMap, repository: repository, day: day)
             let raw = await value(kind, report: report, repository: repository, day: day)
             let item = report.healthMonitor.items.first { $0.metric == kind }
             if let reading = VitalsReading(kind: kind, raw: raw, rawBaseline: rawBaseline, units: units,

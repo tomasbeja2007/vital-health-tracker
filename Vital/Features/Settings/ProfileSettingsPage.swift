@@ -2,8 +2,12 @@ import SwiftUI
 import VitalCore
 
 /// Name, birth year (optional, sharpens max heart rate) and sleep need (Auto or 7h–10h).
+/// Name and sleep need are edited as drafts and committed once (submit / end of drag / leaving the page),
+/// because every profile change rescores history.
 struct ProfileSettingsPage: View {
     @Environment(AppServices.self) private var services
+    @State private var draftName = ""
+    @State private var draftNeed: Double = 480
 
     private var years: [Int] {
         let current = Calendar.current.component(.year, from: .now)
@@ -14,11 +18,14 @@ struct ProfileSettingsPage: View {
         @Bindable var settings = services.settings
         SettingsSubpage("Profile") {
             SettingsGroup("Name") {
-                TextField("Your name", text: $settings.profile.name)
+                TextField("Your name", text: $draftName)
                     .font(.vBody)
                     .foregroundStyle(Theme.textPrimary)
                     .tint(Theme.calm)
                     .textContentType(.givenName)
+                    .textInputAutocapitalization(.words)
+                    .submitLabel(.done)
+                    .onSubmit(commit)
                     .frame(minHeight: 52)
             }
             SettingsGroup("Birth year") {
@@ -41,20 +48,37 @@ struct ProfileSettingsPage: View {
                     HStack {
                         Text("Each night").font(.vBody.weight(.medium)).foregroundStyle(Theme.textPrimary)
                         Spacer()
-                        Text(VitalFormat.duration(minutes: settings.settingsSleepNeed))
+                        Text(VitalFormat.duration(minutes: draftNeed))
                             .font(.vMetric(19))
                             .foregroundStyle(Theme.sleep)
                             .contentTransition(.numericText())
                     }
                     .padding(.top, 12)
-                    Slider(value: $settings.settingsSleepNeed, in: 420...600, step: 15)
-                        .tint(Theme.sleep)
-                        .padding(.bottom, 12)
-                        .accessibilityValue(Text(VitalFormat.duration(minutes: settings.settingsSleepNeed)))
+                    Slider(value: $draftNeed, in: 420...600, step: 15, onEditingChanged: { editing in
+                        if !editing { commit() }
+                    })
+                    .tint(Theme.sleep)
+                    .padding(.bottom, 12)
+                    .accessibilityValue(Text(VitalFormat.duration(minutes: draftNeed)))
                 }
             }
         }
-        .onDisappear { Task { await services.repository.refresh() } }
+        .onAppear {
+            draftName = settings.profile.name
+            draftNeed = settings.settingsSleepNeed
+        }
+        .onChange(of: settings.profile.sleepNeedOverride) { _, value in draftNeed = value ?? 480 }
+        .onDisappear(perform: commit)
+    }
+
+    /// Writes changed drafts back to settings (each write triggers one rescore).
+    private func commit() {
+        let settings = services.settings
+        let name = draftName.trimmingCharacters(in: .whitespacesAndNewlines)
+        if name != settings.profile.name { settings.profile.name = name }
+        if settings.profile.sleepNeedOverride != nil, draftNeed != settings.settingsSleepNeed {
+            settings.settingsSleepNeed = draftNeed
+        }
     }
 
     private func caption(_ text: LocalizedStringKey) -> some View {

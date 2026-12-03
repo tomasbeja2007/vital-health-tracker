@@ -58,7 +58,7 @@ struct OnboardingFlow: View {
         settings.profile.name = model.trimmedName
         settings.goals = model.orderedGoals
         settings.wearable = model.wearable
-        if settings.trackingSince == nil { settings.trackingSince = .now }
+        if settings.trackingSince == nil { settings.trackingSince = Calendar.current.startOfDay(for: .now) }
         settings.hasCompletedOnboarding = true
         onFinish()
     }

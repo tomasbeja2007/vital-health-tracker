@@ -73,6 +73,7 @@ struct MorningRevealOverlay: View {
             drawn = [true, true, true]
             recoveryLanded = true
             try? await Task.sleep(for: .seconds(2.2))
+            guard !Task.isCancelled else { return }
             onDone()
             return
         }

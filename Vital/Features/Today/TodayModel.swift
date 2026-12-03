@@ -18,7 +18,7 @@ final class TodayModel {
     private(set) var rhrBaseline: Baseline?
 
     /// What every load depends on; used as the `.task(id:)` key.
-    struct LoadKey: Hashable {
+    nonisolated struct LoadKey: Hashable, Sendable {
         var day: Date
         var updated: Date?
         var demo: Bool

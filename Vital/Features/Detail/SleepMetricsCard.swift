@@ -26,7 +26,7 @@ struct SleepMetricsCard: View {
             let consistency = result.consistencyPercent.map { "\($0)" } ?? "–"
             rows.append(Row(id: "consistency", icon: "calendar", tint: Theme.sleep, label: "Consistency",
                             baselineText: String(localized: "Bedtime and wake, last 7 days"),
-                            value: consistency, unit: "%", delta: nil))
+                            value: consistency, unit: result.consistencyPercent == nil ? "" : "%", delta: nil))
             rows.append(Row(id: "debt", icon: "bed.double", tint: Theme.sleep, label: "Sleep debt",
                             baselineText: String(localized: "Need \(TodayFormat.duration(result.needMinutes))"),
                             value: VitalFormat.number(result.debtMinutes), unit: String(localized: "min"), delta: nil))

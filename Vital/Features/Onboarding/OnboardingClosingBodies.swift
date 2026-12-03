@@ -36,7 +36,7 @@ struct NotificationsPreviewBody: View {
                     Text(Brand.name)
                         .vLabelStyle()
                         .foregroundStyle(Theme.textSecondary)
-                    Text("Your Recovery is \(72)%. Steady day ahead.")
+                    Text("Your Recovery is \(72)%. Thriving day ahead.")
                         .font(.vBody)
                         .foregroundStyle(Theme.textPrimary)
                 }
@@ -45,7 +45,7 @@ struct NotificationsPreviewBody: View {
             .padding(16)
             .glassCard(radius: Theme.Radius.card)
             .accessibilityElement(children: .combine)
-            .accessibilityLabel(Text("Example check-in: Your Recovery is \(72)%. Steady day ahead."))
+            .accessibilityLabel(Text("Example check-in: Your Recovery is \(72)%. Thriving day ahead."))
         }
     }
 }

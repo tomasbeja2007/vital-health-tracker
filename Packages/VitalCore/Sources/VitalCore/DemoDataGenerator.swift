@@ -38,7 +38,7 @@ public struct DemoDataGenerator: Sendable {
     // MARK: - Public data
 
     public func summary(for day: Date) -> DaySummary? {
-        guard let index = index(of: day) else { return nil }
+        guard let index = self.index(of: day) else { return nil }
         let date = dayDate(index)
         let body = physiology(index)
         let workout = workoutPlan(index)
@@ -85,7 +85,7 @@ public struct DemoDataGenerator: Sendable {
     }
 
     public func sleepSamples(forWakeDay day: Date) -> [SleepSample] {
-        guard let index = index(of: day) else { return [] }
+        guard let index = self.index(of: day) else { return [] }
         let wakeDay = dayDate(index)
         let sick = sickness(index)
         let t = progress(index)
@@ -147,7 +147,7 @@ public struct DemoDataGenerator: Sendable {
     }
 
     public func heartSamples(for day: Date) -> [HeartSample] {
-        guard let index = index(of: day) else { return [] }
+        guard let index = self.index(of: day) else { return [] }
         let date = dayDate(index)
         let body = physiology(index)
         let sick = sickness(index)
@@ -190,7 +190,7 @@ public struct DemoDataGenerator: Sendable {
     }
 
     public func workouts(for day: Date) -> [WorkoutSummary] {
-        guard let index = index(of: day), let plan = workoutPlan(index) else { return [] }
+        guard let index = self.index(of: day), let plan = workoutPlan(index) else { return [] }
         let interval = workoutInterval(plan, on: dayDate(index))
         let bpm = heartSamples(for: day).filter { interval.contains($0.date) }.map { $0.bpm }
         let distance = plan.metersPerMinute.map { ($0 * Double(plan.minutes)).rounded() }

@@ -83,15 +83,15 @@ public enum TrendsEngine {
         let stepsAverage = Stats.mean(steps30)
 
         var areas: [AreaScore] = []
-        let sleepText = asleepAverage.map { "Average sleep \(VitalFormat.duration(minutes: $0))" } ?? sleep30.map { "Sleep score average \($0)" } ?? ""
+        let sleepText: String = asleepAverage.map { "Average sleep \(VitalFormat.duration(minutes: $0))" } ?? sleep30.map { "Sleep score average \($0)" } ?? ""
         if let area = makeArea(.sleepHealth, series: sleepSeries, last30: last30, last60: last60, last90: last90, text: sleepText) {
             areas.append(area)
         }
-        let heartText = rhrAverage.map { "Resting heart rate averages \(VitalFormat.number($0)) bpm" } ?? recovery30.map { "Recovery average \($0)%" } ?? ""
+        let heartText: String = rhrAverage.map { "Resting heart rate averages \(VitalFormat.number($0)) bpm" } ?? recovery30.map { "Recovery average \($0)%" } ?? ""
         if let area = makeArea(.heartHealth, series: recoverySeries, last30: last30, last60: last60, last90: last90, text: heartText) {
             areas.append(area)
         }
-        let activityText = stepsAverage.map { "Step average \(VitalFormat.number($0))/day" } ?? effort30.map { "Effort average \($0)%" } ?? ""
+        let activityText: String = stepsAverage.map { "Step average \(VitalFormat.number($0))/day" } ?? effort30.map { "Effort average \($0)%" } ?? ""
         if let area = makeArea(.activity, series: activitySeries, last30: last30, last60: last60, last90: last90, text: activityText) {
             areas.append(area)
         }

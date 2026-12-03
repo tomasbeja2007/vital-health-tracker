@@ -40,7 +40,10 @@ struct DeveloperSection: View {
             SettingsDivider()
             action("sunrise", "Trigger morning reveal") {
                 UserDefaults.standard.removeObject(forKey: "lastRevealDay")
+                let appServices = services
                 onDismiss()
+                // A refresh bumps `lastUpdated`, which re-runs Today's load and its reveal check.
+                Task { await appServices.refreshAll() }
             }
             SettingsDivider()
             action("diamond", "Unlock all milestones") { Task { await unlockMilestones() } }
@@ -66,13 +69,11 @@ struct DeveloperSection: View {
         }
     }
 
-    /// Shows every stone unlocked today (preview only: unlocks are owned by the repository).
+    /// Unlocks every stone today through the repository (DEBUG helper), then shows the shelf.
     private func unlockMilestones() async {
-        var states = await services.repository.milestones()
-        for index in states.indices where states[index].unlockedOn == nil {
-            states[index].unlockedOn = .now
-        }
-        milestoneStates = states
+        let repository = services.repository
+        repository.unlockAllMilestones()
+        milestoneStates = await repository.milestones()
         showsMilestones = true
     }
 }
@@ -101,7 +102,7 @@ extension AppServices {
     var settingsDemoMode: Bool {
         get { isDemoMode }
         set {
-            let repository = repository
+            let repository = self.repository
             Task { await repository.enableDemoMode(newValue) }
         }
     }

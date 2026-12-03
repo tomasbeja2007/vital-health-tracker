@@ -18,6 +18,7 @@ struct MilestoneShelf: View {
                     MilestoneShelfItem(state: state) { onSelect(state) }
                 }
             }
+            .fixedSize(horizontal: false, vertical: true) // equal-height tiles, shelf never grows to fill
             .padding(.horizontal, Theme.margin)
             .padding(.vertical, 4)
         }

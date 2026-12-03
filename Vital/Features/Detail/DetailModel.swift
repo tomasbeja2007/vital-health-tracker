@@ -13,6 +13,8 @@ final class DetailModel {
     /// Oldest first, up to 30 nights ending on the day (Sleep only).
     private(set) var nights: [NightSleep] = []
     private(set) var baselines: [MetricKind: Baseline] = [:]
+    /// Observed daily maximum heart rates for the 90 days before the day (Effort only), as the engine uses.
+    private(set) var dailyMaxima: [Double] = []
     private(set) var insight: Insight?
     private(set) var isLoaded = false
 
@@ -27,6 +29,7 @@ final class DetailModel {
         var scores: [DailyScores] = []
         var recentNights: [NightSleep] = []
         var bases: [MetricKind: Baseline] = [:]
+        var maxima: [Double] = []
         let slot: InsightSlot
 
         switch kind {
@@ -43,6 +46,10 @@ final class DetailModel {
             for metric in [MetricKind.steps, .activeEnergy, .exerciseMinutes, .restingHeartRate] {
                 bases[metric] = await repo.baseline(metric, on: day)
             }
+            let calendar = Calendar.current
+            let first = DayMath.adding(days: -90, to: day, calendar: calendar)
+            let last = DayMath.adding(days: -1, to: day, calendar: calendar)
+            maxima = repo.history.days(from: first, through: last).compactMap(\.maxHeartRate)
             slot = .effortDetail
         }
         guard !Task.isCancelled else { return }
@@ -50,6 +57,7 @@ final class DetailModel {
         history = scores
         nights = recentNights
         baselines = bases
+        dailyMaxima = maxima
         insight = DetailInsights.pick(slot, report: current, name: services.settings.profile.name,
                                       recoveryAverage: recoveryAverage)
         isLoaded = true

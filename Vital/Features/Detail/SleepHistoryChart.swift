@@ -4,7 +4,7 @@ import VitalCore
 
 /// Asleep duration for the last 14 nights, lavender bars, dashed line at sleep need.
 struct SleepHistoryChart: View {
-    struct Bar: Identifiable {
+    nonisolated struct Bar: Identifiable, Sendable {
         var day: Date
         var hours: Double
         var minutes: Double
@@ -52,26 +52,29 @@ struct SleepHistoryChart: View {
     }
 
     private var chart: some View {
-        Chart {
+        let focusID = focus?.id
+        return Chart {
             ForEach(bars) { bar in
-                BarMark(x: .value("Night", bar.day, unit: .day), y: .value("Hours asleep", bar.hours))
-                    .foregroundStyle(Theme.sleep)
-                    .opacity(0.45)
-                    .cornerRadius(3)
+                if bar.id == focusID {
+                    // One mark per night: a second BarMark at the same x would stack on top of the first.
+                    BarMark(x: .value("Night", bar.day, unit: .day), y: .value("Hours asleep", bar.hours))
+                        .foregroundStyle(Theme.sleep)
+                        .cornerRadius(3)
+                        .annotation(position: .top, spacing: 6,
+                                    overflowResolution: .init(x: .fit(to: .chart), y: .disabled)) {
+                            ChartTooltipPill(tooltip(bar))
+                        }
+                } else {
+                    BarMark(x: .value("Night", bar.day, unit: .day), y: .value("Hours asleep", bar.hours))
+                        .foregroundStyle(Theme.sleep)
+                        .opacity(0.45)
+                        .cornerRadius(3)
+                }
             }
             if let needHours {
                 RuleMark(y: .value("Need", needHours))
                     .foregroundStyle(Theme.textSecondary)
                     .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
-            }
-            if let focus {
-                BarMark(x: .value("Night", focus.day, unit: .day), y: .value("Hours asleep", focus.hours))
-                    .foregroundStyle(Theme.sleep)
-                    .cornerRadius(3)
-                    .annotation(position: .top, spacing: 6,
-                                overflowResolution: .init(x: .fit(to: .chart), y: .disabled)) {
-                        ChartTooltipPill(tooltip(focus))
-                    }
             }
         }
         .chartYScale(domain: 0...maxHours)

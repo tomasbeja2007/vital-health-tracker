@@ -10,7 +10,7 @@ struct MetricDetailChart: View {
     let span: MetricDetailSpan
     let format: (Double) -> String
 
-    @State private var rawSelection: Date?
+    @State private var rawSelection: Date? = nil
 
     private var firstDay: Date { points.first?.day ?? .now }
     private var lastDay: Date { points.last?.day ?? .now }
@@ -35,7 +35,8 @@ struct MetricDetailChart: View {
     }
 
     private var axisFormat: Date.FormatStyle {
-        span == .year ? .dateTime.month(.abbreviated) : .dateTime.month(.abbreviated).day()
+        if span == .year { return Date.FormatStyle.dateTime.month(.abbreviated) }
+        return Date.FormatStyle.dateTime.month(.abbreviated).day()
     }
 
     private var focus: MetricDetailPoint? { selected ?? points.last }

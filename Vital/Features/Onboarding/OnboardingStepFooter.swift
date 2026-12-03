@@ -6,13 +6,11 @@ struct OnboardingStepFooter: View {
     let onFinish: () -> Void
     @Environment(AppServices.self) private var services
     @State private var isBusy = false
-    @State private var finished = false
 
     var body: some View {
         VStack(spacing: 12) {
             content
         }
-        .sensoryFeedback(.success, trigger: finished)
     }
 
     @ViewBuilder
@@ -50,10 +48,8 @@ struct OnboardingStepFooter: View {
             }
             .buttonStyle(.plain)
         case .begin:
-            HoldToConfirmButton("Hold to begin") {
-                finished = true
-                onFinish()
-            }
+            // HoldToConfirmButton plays the success haptic itself.
+            HoldToConfirmButton("Hold to begin", onComplete: onFinish)
         }
     }
 
@@ -66,8 +62,9 @@ struct OnboardingStepFooter: View {
     private func connectHealth() {
         guard !isBusy else { return }
         isBusy = true
+        let repository = services.repository
         Task {
-            await services.repository.requestAuthorization()
+            await repository.requestAuthorization()
             isBusy = false
             model.go(.reading)
         }
@@ -76,14 +73,18 @@ struct OnboardingStepFooter: View {
     private func enableCheckIns() {
         guard !isBusy else { return }
         isBusy = true
+        // Captured up front: this footer is replaced (new identity) as soon as the step advances.
+        let settings = services.settings
+        let repository = services.repository
         Task {
             let granted = await NotificationScheduler.shared.requestPermission()
-            if granted {
-                services.settings.morningNotification = true
-                services.settings.bedtimeNotification = true
-            }
             isBusy = false
             model.go(.begin)
+            guard granted else { return }
+            settings.morningNotification = true
+            settings.bedtimeNotification = true
+            let report = await repository.report(for: .now)
+            await NotificationScheduler.shared.reschedule(settings: settings, report: report)
         }
     }
 }

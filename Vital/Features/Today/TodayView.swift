@@ -19,7 +19,7 @@ struct TodayView: View {
                         .padding(.horizontal, Theme.margin)
                         .padding(.top, Theme.Space.s)
                 }
-                .padding(.bottom, 120)
+                .padding(.bottom, Theme.Space.xl)
             }
             .scrollIndicators(.hidden)
             .ignoresSafeArea(edges: .top)
@@ -56,7 +56,8 @@ struct TodayView: View {
     private func presentRevealIfNeeded() {
         let calendar = Calendar.current
         guard let report = model.report, model.hasRevealableScores,
-              calendar.isDateInToday(services.selectedDay) else { return }
+              calendar.isDateInToday(services.selectedDay),
+              calendar.isDate(report.day, inSameDayAs: services.selectedDay) else { return }
         let key = TodayFormat.dayKey(report.day, calendar: calendar)
         guard lastRevealDay != key else { return }
         lastRevealDay = key

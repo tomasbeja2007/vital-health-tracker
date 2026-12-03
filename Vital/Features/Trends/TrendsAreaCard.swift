@@ -39,7 +39,9 @@ struct TrendsAreaCard: View {
     private var statusColour: Color { looksGood ? Theme.thriving : Theme.low }
 
     private var bars: [(label: LocalizedStringKey, value: Int, fill: Color)] {
-        [("30-day average", area.avg30, tint), ("60-day average", area.avg60, tint.opacity(0.6)), ("Baseline", area.baseline, Theme.textTertiary)]
+        [(label: "30-day average", value: area.avg30, fill: tint),
+         (label: "60-day average", value: area.avg60, fill: tint.opacity(0.6)),
+         (label: "Baseline", value: area.baseline, fill: Theme.textTertiary)]
     }
 
     var body: some View {

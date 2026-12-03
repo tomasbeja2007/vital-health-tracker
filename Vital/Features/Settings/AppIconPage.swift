@@ -65,8 +65,11 @@ struct AppIconPage: View {
     }
 
     private func select(_ option: AppIconOption) {
-        guard UIApplication.shared.supportsAlternateIcons,
-              UIApplication.shared.alternateIconName != option.iconName else { return }
+        guard UIApplication.shared.supportsAlternateIcons else { return }
+        guard UIApplication.shared.alternateIconName != option.iconName else {
+            services.settings.appIcon = option.iconName
+            return
+        }
         Task {
             do {
                 try await UIApplication.shared.setAlternateIconName(option.iconName)

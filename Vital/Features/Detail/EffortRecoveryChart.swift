@@ -5,7 +5,7 @@ import VitalCore
 /// 14 days: Effort as a blue line with dots, Recovery as band-coloured dots, one 0–100 % axis,
 /// labels on the last point only.
 struct EffortRecoveryChart: View {
-    struct Point: Identifiable {
+    nonisolated struct Point: Identifiable, Sendable {
         var day: Date
         var value: Int
         var id: Date { day }
