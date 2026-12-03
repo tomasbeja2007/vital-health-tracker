@@ -195,3 +195,7 @@ One line each: decision — reason.
 - `TintedMetricCard(… tint: Color? = nil, trailing:)`: optional wash override so the Recovery card can follow today's band; default keeps `Theme.tint(metric)`, so existing call sites are unaffected.
 - Typography tokens are `nonisolated` (immutable `Font` values) to keep them usable from any isolation.
 - VitalsCardLink passes the band tint so the Recovery card wash follows today's band; detail legend reads "Your usual band" (plain words over statistics jargon).
+- Commit the generated `Vital.xcodeproj` (+ generated Info.plists): the user opened the repo in Xcode and it "didn't work" because only `project.yml` existed and `.gitignore` excluded `*.xcodeproj/`. Double-click-to-open beats requiring XcodeGen.
+- Vital scheme Run defaults to `-VitalDemoData` + `-VitalSkipPaywall` ticked (DEBUG only): the Simulator has no Health data, so a plain ⌘R should show a populated app. Untick both for a real device.
+- `options.xcodeVersion: 26.0` in project.yml so Xcode 26 doesn't prompt "Update to recommended settings" on first open.
+- Fixed two VitalCore test fixtures (not product code): the 23-hour DST day in New York 2026 is Mar 8→9, not Mar 7→8; and a "7 h" test night that spans the DST jump is really 6 h.

@@ -75,4 +75,6 @@ Built by 8 parallel agents against `CONTRACT.md` (A core, B project/resources, C
 - [x] Six fresh compile reviews (core, design+widgets, app/data/store, onboarding/paywall/settings, today/details, vitals/trends) and fixes
 - [x] `scripts/check_consistency.sh` clean; `Localizable.xcstrings` regenerated
 - [x] FIRST_BUILD.md
-- [ ] First real Xcode build: paste errors back and fix (next session)
+- [x] Xcode-ready: `Vital.xcodeproj` generated with XcodeGen 2.44.1 (built from source on Linux) and committed; Info.plists committed; scheme defaults to demo data + skip paywall
+- [x] VitalCore compiled with Swift 6.2.4 and `swift test` run: 78/78 pass (2 fixture bugs fixed, both DST date mistakes in the tests)
+- [ ] First real Xcode build of the app + widgets on a Mac: paste errors back and fix

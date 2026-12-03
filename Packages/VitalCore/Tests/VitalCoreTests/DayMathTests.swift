@@ -29,9 +29,10 @@ final class DayMathTests: XCTestCase {
             XCTAssertEqual(calendar.component(.day, from: day), 6 + offset)
         }
         XCTAssertTrue(DayMath.days(from: makeDate(2026, 3, 10), to: makeDate(2026, 3, 9), calendar: calendar).isEmpty)
-        let next = DayMath.adding(days: 1, to: makeDate(2026, 3, 7), calendar: calendar)
-        XCTAssertEqual(next, makeDate(2026, 3, 8))
-        XCTAssertEqual(next.timeIntervalSince(makeDate(2026, 3, 7)), 23 * 3600, "a 23-hour calendar day")
+        // Clocks go forward at 02:00 on Sun Mar 8 2026, so Mar 8 → Mar 9 is the 23-hour day.
+        let next = DayMath.adding(days: 1, to: makeDate(2026, 3, 8), calendar: calendar)
+        XCTAssertEqual(next, makeDate(2026, 3, 9))
+        XCTAssertEqual(next.timeIntervalSince(makeDate(2026, 3, 8)), 23 * 3600, "a 23-hour calendar day")
         XCTAssertEqual(DayMath.dayCount(from: makeDate(2026, 3, 7), to: makeDate(2026, 3, 9, 23), calendar: calendar), 2)
     }
 

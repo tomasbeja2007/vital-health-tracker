@@ -1,10 +1,12 @@
 # Vital — XcodeGen project spec.
-# 1. Set DEVELOPMENT_TEAM and BUNDLE_PREFIX below.  2. `xcodegen generate`.  3. Open Vital.xcodeproj.
+# Vital.xcodeproj is generated from this file AND committed, so you can open it directly in Xcode.
+# Only if you edit this file: `xcodegen generate` (or `bash scripts/generate_project.sh`) and commit the result.
 # The App Group ID is defined ONCE here (APP_GROUP_ID). Entitlements and Info.plists read it as $(APP_GROUP_ID);
 # Swift code reads it from Info.plist "AppGroupIdentifier" (Vital/App/AppGroup.swift).
 name: Vital
 
 options:
+  xcodeVersion: "26.0"
   deploymentTarget:
     iOS: "26.0"
   createIntermediateGroups: true
@@ -186,8 +188,8 @@ schemes:
       config: Debug
       storeKitConfiguration: Vital/Resources/Vital.storekit
       commandLineArguments:
-        "-VitalSkipPaywall": false
-        "-VitalDemoData": false
+        "-VitalSkipPaywall": true
+        "-VitalDemoData": true
         "-VitalResetOnboarding": false
         "-VitalTimeOfDay dawn": false
         "-VitalRecoveryBand thriving": false

@@ -63,7 +63,7 @@ final class SleepScorerTests: XCTestCase {
         XCTAssertEqual(SleepNeed.minutes(override: nil, previousDayEffort: 69, recentNights: []), 480)
         XCTAssertEqual(SleepNeed.minutes(override: nil, previousDayEffort: 70, recentNights: []), 510)
         XCTAssertEqual(SleepNeed.minutes(override: nil, previousDayEffort: nil, recentNights: nights), 540)   // 180 min short → +60 (cap)
-        XCTAssertEqual(SleepNeed.minutes(override: nil, previousDayEffort: nil, recentNights: [nights[0]]), 500) // 60 short → +20
+        XCTAssertEqual(SleepNeed.minutes(override: nil, previousDayEffort: nil, recentNights: [nights[2]]), 500) // 60 short → +20 (nights[0] spans the DST jump, so it is 6 h)
         XCTAssertEqual(SleepNeed.minutes(override: 540, previousDayEffort: nil, recentNights: []), 540)
         XCTAssertEqual(SleepNeed.minutes(override: 540, previousDayEffort: 80, recentNights: nights), 540 + 30 + 60)
     }

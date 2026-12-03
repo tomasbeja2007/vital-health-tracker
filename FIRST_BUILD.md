@@ -1,30 +1,28 @@
 # First build
 
-This code was written without Xcode or a Swift compiler, so it has never been built. Six separate reviews read every file against the real type definitions, and `scripts/check_consistency.sh` passes. Even so, expect a few compile errors the first time. Paste them back and each one should be a quick fix. The most likely ones are listed at the end of this file.
+The core logic (`Packages/VitalCore`) has now been compiled with Swift 6.2, and all 78 of its tests pass. The iOS app and widget code can only be compiled on a Mac, so it has never been built. Expect a few compile errors the first time. Paste them back and each one should be a quick fix. The most likely ones are listed at the end of this file.
 
-## 1. Tools
-1. Install Xcode 26 or later from the Mac App Store and open it once so it can install its components.
-2. Install XcodeGen:
-   ```bash
-   brew install xcodegen
-   ```
+## 1. Open and run (Simulator, about 2 minutes)
+1. Install **Xcode 26 or later** from the Mac App Store and open it once so it can install its components. The app targets iOS 26, so older Xcode versions won't build it.
+2. Get the code: clone this repository, or download the ZIP **of this branch** from GitHub and unzip it.
+3. Double-click **`Vital.xcodeproj`** at the top level of the folder. Don't open `Package.swift` or the folder itself.
+4. Wait for "Resolving package graph" to finish. It only resolves the local `VitalCore` package, so no internet is needed.
+5. In the toolbar, check the scheme says **Vital** and pick any **iPhone 17** (or other iOS 26) Simulator.
+6. Press **⌘R**.
 
-## 2. Generate the project
-1. Open `project.yml` and fill in the two values at the top:
-   - `DEVELOPMENT_TEAM`: your 10-character Team ID, from developer.apple.com → Membership.
-   - `BUNDLE_PREFIX`: your reverse domain, for example `com.yourname`.
+The scheme already has `-VitalDemoData` and `-VitalSkipPaywall` ticked, so the first run opens straight into the app with a generated 400-day history. See section 4 to turn those off.
 
-   The App Group (`group.<prefix>.vital`) and every bundle ID are built from these two values automatically.
-2. From the repository root, run:
-   ```bash
-   xcodegen generate
-   ```
-3. Open the generated project:
-   ```bash
-   open Vital.xcodeproj
-   ```
+If Xcode says *"Signing for 'Vital' requires a development team"*, click the **Vital** project in the left sidebar. Then, for both the **Vital** and **VitalWidgets** targets, open **Signing & Capabilities** and choose your Apple ID under **Team**. A free Apple ID works for the Simulator. To add an Apple ID, go to Xcode → Settings → Accounts → +.
 
-If you change `project.yml` again later, run `xcodegen generate` again. Never edit the `.xcodeproj` by hand, because the next generate overwrites it.
+## 2. Change bundle IDs or regenerate the project (optional)
+`Vital.xcodeproj` is generated from `project.yml` with XcodeGen and committed, so you don't need XcodeGen to build.
+
+To set your own bundle prefix and team permanently, which you need before running on a real iPhone:
+1. Install XcodeGen with `brew install xcodegen`.
+2. In `project.yml`, set `DEVELOPMENT_TEAM` (your 10-character Team ID) and `BUNDLE_PREFIX` (for example `com.yourname`). The App Group (`group.<prefix>.vital`) and every bundle ID are built from these two values.
+3. Run `bash scripts/generate_project.sh`, then reopen `Vital.xcodeproj`.
+
+Don't hand-edit the `.xcodeproj` for lasting changes, because the next generate overwrites it.
 
 ## 3. StoreKit
 The `Vital` scheme already has **Run → Options → StoreKit Configuration = Vital.storekit** set. If it shows "None", choose `Vital/Resources/Vital.storekit`.
@@ -36,8 +34,8 @@ It defines three products in the "Vital Pro" group:
 
 To test a purchase, renewal or refund, use **Debug → StoreKit → Manage Transactions**.
 
-## 4. Run in the Simulator (demo data)
-The Simulator has no Health data. Edit the scheme (**Product → Scheme → Edit Scheme → Run → Arguments**) and tick:
+## 4. Simulator switches (demo data)
+The Simulator has no Health data, so these two are **ticked by default** (**Product → Scheme → Edit Scheme → Run → Arguments**):
 - `-VitalSkipPaywall`: skips onboarding and the paywall (DEBUG builds only).
 - `-VitalDemoData`: shows a generated 400-day history for one consistent person ("Jordan", Apple Watch). It has a slowly improving trend, a sick week about six weeks back and a late-night holiday about four months back.
 
@@ -57,7 +55,7 @@ To run onboarding and the paywall for real, untick `-VitalSkipPaywall`. Purchase
    - **App Groups**, with the group `group.<prefix>.vital`.
 2. Open the widget App ID `<prefix>.vital.widgets` and enable the same App Group.
 3. With automatic signing, Xcode usually does all of this when you press Run. If it fails, enable these by hand.
-4. Untick `-VitalDemoData` and run the app. Grant Health access on the permission screen. If you skipped that screen, go to Settings → Health → Data Access & Devices → Vital.
+4. Untick `-VitalDemoData` and `-VitalSkipPaywall` in the scheme, then run the app. Grant Health access on the permission screen. If you skipped that screen, go to Settings → Health → Data Access & Devices → Vital.
 
 The app only reads Health data and never writes to it. HealthKit never tells an app whether read access was refused, so the app shows "no data yet" states rather than errors when it was.
 
@@ -75,7 +73,7 @@ The widgets read a small JSON snapshot that the app writes to the App Group. The
   ```
   You can also run them from Xcode (**⌘U**).
 - **App:** the `VitalTests` target uses Swift Testing and runs with **⌘U** on the `Vital` scheme.
-- None of these tests has been run yet, because there was no toolchain.
+- The 78 `VitalCore` tests have been run on Swift 6.2.4 (Linux), and all pass. The app tests need a Mac and have not been run yet.
 
 ## 8. Likely first-build errors and their one-line fixes
 These come from `KNOWN_RISKS.md`, which has the full list with file:line.
