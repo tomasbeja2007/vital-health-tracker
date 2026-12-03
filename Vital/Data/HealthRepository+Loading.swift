@@ -38,7 +38,7 @@ extension HealthRepository {
         guard on != isDemoMode else { return }
         isDemoMode = on
         UserDefaults.standard.set(on, forKey: AppSettings.Keys.demoMode)
-        source = on ? DemoHealthDataSource(endDay: today, calendar: calendar) : HealthKitDataSource()
+        source = on ? DemoHealthDataSource(endDay: today, calendar: calendar) as any HealthDataSource : HealthKitDataSource()
         demoKey = nil
         history = .empty(at: today)
         hasAnyData = false

@@ -17,7 +17,7 @@ nonisolated enum HealthKitTypes {
             .respiratoryRate, .oxygenSaturation, .appleSleepingWristTemperature,
             .vo2Max, .bodyMass,
         ]
-        var set = Set<HKObjectType>(quantities.map { HKQuantityType($0) })
+        var set = Set<HKObjectType>(quantities.map { HKQuantityType($0) as HKObjectType })
         set.insert(HKCategoryType(.sleepAnalysis))
         set.insert(HKCategoryType(.menstrualFlow))
         set.insert(HKObjectType.workoutType())
@@ -37,19 +37,19 @@ nonisolated enum HealthKitTypes {
     /// The sample type that feeds a metric (used for source lookup).
     static func sampleType(for metric: MetricKind) -> HKSampleType {
         switch metric {
-        case .hrv, .recovery: HKQuantityType(.heartRateVariabilitySDNN)
-        case .restingHeartRate: HKQuantityType(.restingHeartRate)
-        case .respiratoryRate: HKQuantityType(.respiratoryRate)
-        case .bloodOxygen: HKQuantityType(.oxygenSaturation)
-        case .wristTemperature: HKQuantityType(.appleSleepingWristTemperature)
-        case .steps: HKQuantityType(.stepCount)
-        case .activeEnergy: HKQuantityType(.activeEnergyBurned)
-        case .exerciseMinutes: HKQuantityType(.appleExerciseTime)
-        case .vo2Max: HKQuantityType(.vo2Max)
-        case .weight: HKQuantityType(.bodyMass)
-        case .effort: HKQuantityType(.heartRate)
-        case .sleep: HKCategoryType(.sleepAnalysis)
-        case .cycleDay: HKCategoryType(.menstrualFlow)
+        case .hrv, .recovery: return HKQuantityType(.heartRateVariabilitySDNN)
+        case .restingHeartRate: return HKQuantityType(.restingHeartRate)
+        case .respiratoryRate: return HKQuantityType(.respiratoryRate)
+        case .bloodOxygen: return HKQuantityType(.oxygenSaturation)
+        case .wristTemperature: return HKQuantityType(.appleSleepingWristTemperature)
+        case .steps: return HKQuantityType(.stepCount)
+        case .activeEnergy: return HKQuantityType(.activeEnergyBurned)
+        case .exerciseMinutes: return HKQuantityType(.appleExerciseTime)
+        case .vo2Max: return HKQuantityType(.vo2Max)
+        case .weight: return HKQuantityType(.bodyMass)
+        case .effort: return HKQuantityType(.heartRate)
+        case .sleep: return HKCategoryType(.sleepAnalysis)
+        case .cycleDay: return HKCategoryType(.menstrualFlow)
         }
     }
 

@@ -69,3 +69,13 @@ Anything not 100% certain to compile or behave, with file:line and the likely fi
 - `Vitals/Shared/VitalsUnits.swift:25` — Units "Auto" maps only `Locale.MeasurementSystem.us` to imperial (UK stays metric: kg, °C).
 - Tab bar fade: G does not apply `.tabBarFade()` (assumed MainTabView owns it with the bar); scroll content ends with 120 pt of clear space.
 - Wrist temperature is shown as a deviation from the day's 30-day median (`VitalsScale.offset`); the Metric detail history uses today's median for every point, so older points are relative to today's baseline, not their own.
+
+## C Design
+- `Vital/DesignSystem/Theme.swift:8` / `Vital/Art/*.swift`: `nonisolated enum` / `nonisolated struct` type declarations (SE-0449, Swift 6.1+). If rejected, drop `nonisolated` (Theme's members are Sendable `let`s, still usable from MainActor code).
+- `Vital/DesignSystem/Motion.swift:29`: power-state notification spelled `Notification.Name.NSProcessInfoPowerStateDidChange`; if the SDK only exposes `ProcessInfo.powerStateDidChangeNotification`, use that.
+- `Vital/DesignSystem/Components/ScoreValueText.swift:43`: unit size is picked by comparing `Font` values (`case .vMetricL:`); if separately built `Font`s are not equal, the unit falls back to 60 % of 38 pt — use `ScoreValueText(value:unit:size:)` for exact control.
+- `ScoreRing.State` (typealias on a generic type): writing `ScoreRing.State` as a standalone type annotation may fail with "generic parameter could not be inferred"; use `ScoreRingState` there (argument position `state: .ghost` is fine).
+- `Vital/Features/Today/TodayRingsRow.swift` (Agent F) applies `.buttonStyle(.plain).pressable()` — the inner `.plain` wins, so the ring loses its press scale. Fix: drop `.buttonStyle(.plain)` (PressableStyle already has no chrome).
+- Canvas renderers (`SceneRenderer`, `HypnogramLayout`, `SparkLineRenderer`) are `nonisolated` and take only Sendable inputs; if `GraphicsContext` methods turn out MainActor-isolated, remove `nonisolated` from those enums.
+- `Vital/DesignSystem/Components/HoldToConfirmButton.swift:28`: relies on `onLongPressGesture(minimumDuration:maximumDistance:perform:onPressingChanged:)` with multiple trailing closures; if ambiguous, pass `perform:` explicitly.
+- `GlassTabBar` / `AvatarButton` cap Dynamic Type (`.xxLarge` / `.xLarge`) like the system tab bar; labels never truncate at those caps but very long localisations would scale down (minimumScaleFactor 0.8).

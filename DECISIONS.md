@@ -138,3 +138,17 @@ One line each: decision — reason.
 - Area status: "Looking good" when Thriving, or Steady and at/above its own baseline (thriving colour); otherwise "Needs care" (coral) — matches mock-up 13 and the horizon's two ends. Area numbers carry "%" like every other score.
 - Milestone shelf haptics/reveal are E's; Trends only presents `MilestoneRevealView` full screen for unlocked stones.
 - Used the design system's `.pressable()` on NavigationLinks/Buttons (plus `.contentShape`) rather than a local press style.
+
+## C Design (M3 design system)
+- Glass is a custom `GlassBackground` (ultraThin material + 4.5–7.5 % fill + 1 px top rim; Light = frosted white 72–80 % + 6 % ink edge + y6/blur20 shadow), not `.glassEffect()` — one controllable look that matches the approved mock-ups and has no SDK-signature risk; Reduce Transparency → solid `surfaceRaised`.
+- Glass/knob "white" comes from tokens (`textPrimary` in Dark, `surface` in Light) via `GlassPalette(scheme:)` — the only place the design system branches on colour scheme; views elsewhere never do.
+- Art palettes (scenes, orb, stones) live as literal RGB data in `Vital/Art/ArtPalette.swift`, ported 1:1 from `scripts/gen_art.py` (verified by script) — illustration data, not UI colours; UI uses Theme tokens only.
+- Scene = one static Canvas (sky, stars, moon, glow, ridges, valley mist band) + a small drifting mist-blob Canvas (sine over 80 s = 40 s each way, ±6 % width) so only the mist redraws; all continuous motion runs through `AmbientClock` (TimelineView paused under Reduce Motion / Low Power Mode).
+- `ScoreRing.State` is a typealias of top-level `ScoreRingState` — a nested type of a generic view cannot be named without its generic argument; `@SwiftUI.State` is used inside the ring.
+- Calibrating ring keeps the approved slow sweeping 2 pt arc (2.6 s), gated like the orb/mist; it is the one "progress" motion and is not a spinner (no indeterminate loading anywhere else; skeletons shimmer, also gated).
+- UI fonts map to Dynamic Type styles at the mock-up sizes (title=.headline 17, body=.subheadline 15, caption=.footnote 13, label=.caption semibold 12); serif tokens use `relativeTo:`; metric fonts are fixed (rings cap, labels wrap).
+- Orb hue: Vitality ≥70 full teal palette, 45–70 blends mid→high, <45 blends low→mid (peach/rose) — continuous version of the mock-up's `.orb.mid` / `.lowv`.
+- Locked milestone stones use each stone's own rough grey asset (`stone-<slug>-locked`, present in the catalog) dimmed to 60 %, rather than the single generic `stone-locked` — matches gen_art's per-stone uncut versions.
+- GlowButton always renders with dark token values (it lives on always-dark onboarding/paywall and reads as the same object on in-app empty states).
+- Hypnogram axis shows start, end and up to three odd full hours (01:00/03:00/05:00 as in the mock-up) that keep 14 % clear of either end; times follow the locale.
+- `.pressable()` is a ButtonStyle (scale 0.97, `.vPress`); it only applies to Buttons/NavigationLinks and must not be combined with a `.buttonStyle(.plain)` closer to the button.

@@ -23,8 +23,8 @@ struct SceneView: View {
     }
 
     var body: some View {
-        let palette = palette
-        let geometry = geometry
+        let palette = self.palette
+        let geometry = self.geometry
         ZStack {
             Canvas { context, size in
                 SceneRenderer.draw(&context, size: size, palette: palette, geometry: geometry)
@@ -47,7 +47,7 @@ private struct MistDrift: View {
     let color: ArtRGB
 
     var body: some View {
-        let color = color
+        let color = self.color
         AmbientClock { seconds in
             let drift = sin(seconds * 2 * .pi / 80) * 0.06 * SceneGeometry.width
             Canvas { context, size in

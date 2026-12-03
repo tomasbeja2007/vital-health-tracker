@@ -13,16 +13,16 @@ final class HealthRepository {
     var lastUpdated: Date? = nil
     var authorizationRequested: Bool
     var hasAnyData = false
-    private(set) var isDemoMode: Bool
+    var isDemoMode: Bool
     /// True while Health is locked (device locked); cached values stay on screen.
-    private(set) var isHealthLocked = false
+    var isHealthLocked = false
     /// Milestones unlocked by the latest evaluation that have not been revealed yet (E consumes + clears).
     var newlyUnlocked: [MilestoneKind] = []
     /// Preview/DEBUG: prefer demo data whose today lands in this Recovery band.
     var demoBand: Band? = nil
 
-    @ObservationIgnored let settings: AppSettings
-    @ObservationIgnored let persistence: PersistenceStore
+    let settings: AppSettings
+    let persistence: PersistenceStore
     @ObservationIgnored var source: any HealthDataSource
     @ObservationIgnored var demoKey: String? = nil
     @ObservationIgnored var history: HealthHistory
@@ -53,7 +53,7 @@ final class HealthRepository {
         self.authorizationRequested = demoMode || defaults.bool(forKey: AppSettings.Keys.healthRequested)
         self.currentDay = today
         self.history = .empty(at: today)
-        self.source = demoMode ? DemoHealthDataSource(endDay: today, calendar: calendar) : HealthKitDataSource()
+        self.source = demoMode ? DemoHealthDataSource(endDay: today, calendar: calendar) as any HealthDataSource : HealthKitDataSource()
         startObservingClock()
     }
 

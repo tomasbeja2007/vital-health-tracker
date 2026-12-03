@@ -11,7 +11,7 @@ final class AppServices {
     let settings: AppSettings
     let entitlements: EntitlementManager
     let modelContainer: ModelContainer
-    @ObservationIgnored let persistence: PersistenceStore
+    let persistence: PersistenceStore
 
     /// Start of the day shown by Today / Vitals (date pill).
     var selectedDay: Date
@@ -78,7 +78,7 @@ final class AppServices {
 
     /// Preview / test services: demo data, entitled, in-memory store, no real defaults touched.
     static func preview(band: Band = .thriving, timeOfDay: TimeOfDay = .dawn) -> AppServices {
-        let defaults = UserDefaults(suiteName: "vital.preview") ?? .standard
+        let defaults = UserDefaults(suiteName: "vital.preview") ?? .standard  // check:allow preview-only sandbox, not the App Group
         let settings = AppSettings(defaults: defaults, mirrorsToAppGroup: false)
         settings.hasCompletedOnboarding = true
         settings.profile = ProfileInputs(name: "Jordan", birthYear: 1991)

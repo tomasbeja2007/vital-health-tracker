@@ -5,7 +5,7 @@ import VitalCore
 /// Wraps VitalCore's seeded `DemoDataGenerator` (400 believable days ending today).
 nonisolated struct DemoHealthDataSource: HealthDataSource {
     static let dayCount = 400
-    static let demoSource = HealthSource(id: "com.example.vital.demo-watch", name: "Apple Watch")
+    static let demoSource = HealthSource(id: DemoDataGenerator.sourceID, name: DemoDataGenerator.sourceName)
 
     let seed: UInt64
     let endDay: Date
@@ -30,7 +30,7 @@ nonisolated struct DemoHealthDataSource: HealthDataSource {
 
     func requestAuthorization() async throws {}
     func shouldRequestAuthorization() async -> Bool { false }
-    func birthYear() -> Int? { 1991 }
+    func birthYear() -> Int? { DemoDataGenerator.birthYear }
 
     func daySummaries(from start: Date, to end: Date) async throws -> [DaySummary] {
         days(from: start, to: end).compactMap { generator.summary(for: $0) }
