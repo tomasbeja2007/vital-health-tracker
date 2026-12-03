@@ -6,7 +6,7 @@ import HealthKit
 /// closure must not inherit main-actor isolation. The completion handler is ALWAYS called.
 nonisolated enum BackgroundDelivery {
     /// Wraps HealthKit's completion block so it can cross into the main-actor refresh task.
-    private struct Completion: @unchecked Sendable {
+    private nonisolated struct Completion: @unchecked Sendable {
         let call: () -> Void
     }
 

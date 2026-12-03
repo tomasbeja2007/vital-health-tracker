@@ -17,6 +17,8 @@ final class EntitlementManager {
     var productsState: ProductsState = .idle
     var isEligibleForIntroOffer = true
     var lastPurchaseWasPending = false
+    /// False until the first `currentEntitlements` pass finishes (RootView holds the paywall until then).
+    var hasResolvedEntitlements = false
 
     @ObservationIgnored private var updatesTask: Task<Void, Never>?
     @ObservationIgnored private var debugEntitled = false
@@ -96,6 +98,7 @@ final class EntitlementManager {
     func grantDebugEntitlement() {
         debugEntitled = true
         isEntitled = true
+        hasResolvedEntitlements = true
         activePlanName = String(localized: "Developer")
         renewalDate = nil
     }
@@ -120,6 +123,7 @@ final class EntitlementManager {
                   !transaction.isUpgraded else { continue }
             active = transaction
         }
+        hasResolvedEntitlements = true
         if debugEntitled { return }
         isEntitled = active != nil
         activePlanName = active.map { Self.planName(for: $0.productID) }

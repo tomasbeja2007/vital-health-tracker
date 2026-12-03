@@ -83,7 +83,7 @@ struct MetricDetailView: View {
                 .fill(tint.opacity(0.25))
                 .frame(width: 14, height: 10)
                 .accessibilityHidden(true)
-            Text("Your usual band (median ± 1 MAD)")
+            Text("Your usual band")
                 .font(.vCaption)
                 .foregroundStyle(Theme.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)

@@ -12,8 +12,9 @@ enum UnitsMode: String, CaseIterable, Codable { case auto, metric, imperial }
 final class AppSettings {
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let mirrorsToAppGroup: Bool
-    /// Called after `profile`, `goals` or `wearable` change (AppServices syncs SwiftData + rescoring).
-    @ObservationIgnored var onProfileChange: (() -> Void)? = nil
+    /// Called after `profile`, `goals` or `wearable` actually change (AppServices mirrors them into SwiftData).
+    /// `rescore` is true only when an input of the scoring maths changed (birth year, sleep need, sleep source).
+    @ObservationIgnored var onProfileChange: ((_ rescore: Bool) -> Void)? = nil
     /// Called after `appearance` changes (AppServices refreshes the widget snapshot).
     @ObservationIgnored var onAppearanceChange: (() -> Void)? = nil
 
@@ -41,19 +42,21 @@ final class AppSettings {
         didSet {
             guard profile != oldValue else { return }
             defaults.set(try? JSONEncoder().encode(profile), forKey: Keys.profile)
-            onProfileChange?()
+            onProfileChange?(Self.affectsScores(profile, oldValue))
         }
     }
     var goals: [String] {
         didSet {
+            guard goals != oldValue else { return }
             defaults.set(goals, forKey: Keys.goals)
-            onProfileChange?()
+            onProfileChange?(false)
         }
     }
     var wearable: String? {
         didSet {
+            guard wearable != oldValue else { return }
             defaults.set(wearable, forKey: Keys.wearable)
-            onProfileChange?()
+            onProfileChange?(false)
         }
     }
     var trackingSince: Date? { didSet { defaults.set(trackingSince, forKey: Keys.trackingSince) } }
@@ -88,6 +91,12 @@ final class AppSettings {
         wearable = defaults.string(forKey: Keys.wearable)
         trackingSince = defaults.object(forKey: Keys.trackingSince) as? Date
         if mirrorsToAppGroup { AppGroup.defaults.set(appearance.rawValue, forKey: Keys.appearance) }
+    }
+
+    /// Name-only edits never rescore; these three fields feed the engine.
+    private static func affectsScores(_ new: ProfileInputs, _ old: ProfileInputs) -> Bool {
+        new.birthYear != old.birthYear || new.sleepNeedOverride != old.sleepNeedOverride
+            || new.preferredSleepSourceID != old.preferredSleepSourceID
     }
 
     private func applyAppIcon() {

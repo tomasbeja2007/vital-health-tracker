@@ -14,7 +14,8 @@ struct VitalsCardLink: View {
                              status: reading.status.key,
                              statusColor: reading.ink,
                              value: reading.valueText,
-                             unit: reading.unitText) {
+                             unit: reading.unitText,
+                             tint: reading.tint) {
                 MetricRangeSlider(range: reading.domain,
                                   usual: reading.sliderUsual,
                                   value: reading.value,

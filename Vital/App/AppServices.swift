@@ -17,6 +17,8 @@ final class AppServices {
     var selectedDay: Date
     /// Tab roots set this to present Settings as a sheet (MainTabView).
     var showSettings = false
+    /// Full-screen in-place overlays (e.g. Today's morning reveal) set this to hide the floating tab bar.
+    var hidesTabBar = false
 
     var isDemoMode: Bool { repository.isDemoMode }
 
@@ -52,10 +54,10 @@ final class AppServices {
             guard let self else { return }
             Task { await NotificationScheduler.shared.reschedule(settings: self.settings, report: report) }
         }
-        settings.onProfileChange = { [weak self] in
+        settings.onProfileChange = { [weak self] rescore in
             guard let self else { return }
             self.persistence.syncProfile(self.settings.profile, goals: self.settings.goals, wearable: self.settings.wearable)
-            self.repository.profileDidChange()
+            if rescore { self.repository.profileDidChange() }
         }
         settings.onAppearanceChange = { [weak self] in
             self?.repository.updateSnapshotAppearance()

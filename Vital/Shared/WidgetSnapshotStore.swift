@@ -5,7 +5,7 @@ import Foundation
 nonisolated enum WidgetSnapshotStore {
     static let fileName = "widget-snapshot.json"
 
-    enum StoreError: Error { case noContainer }
+    nonisolated enum StoreError: Error { case noContainer }
 
     static var fileURL: URL? {
         AppGroup.containerURL?.appendingPathComponent(fileName, isDirectory: false)

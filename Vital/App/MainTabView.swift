@@ -23,10 +23,14 @@ struct MainTabView: View {
             }
             .tabBarFade()
             .overlay(alignment: .bottom) {
-                GlassTabBar(selection: tabSelection)
-                    .padding(.bottom, Theme.Space.xl)
-                    .ignoresSafeArea(.container, edges: .bottom)
+                if !services.hidesTabBar {
+                    GlassTabBar(selection: tabSelection)
+                        .padding(.bottom, Theme.Space.xl)
+                        .ignoresSafeArea(.container, edges: .bottom)
+                        .transition(.opacity)
+                }
             }
+            .animation(.smooth, value: services.hidesTabBar)
         }
         .ignoresSafeArea(.keyboard)
         .sheet(isPresented: $services.showSettings) {

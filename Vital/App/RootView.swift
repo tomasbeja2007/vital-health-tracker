@@ -9,12 +9,13 @@ struct RootView: View {
     @State private var appliedScheme: ColorScheme? = .dark
     @State private var didStart = false
 
-    private enum Phase: Hashable { case onboarding, paywall, app }
+    private enum Phase: Hashable { case onboarding, checking, paywall, app }
 
     private var phase: Phase {
         if !services.settings.hasCompletedOnboarding { return .onboarding }
-        if !services.entitlements.isEntitled { return .paywall }
-        return .app
+        if services.entitlements.isEntitled { return .app }
+        // Subscribers must not see the paywall flash while StoreKit reads current entitlements.
+        return services.entitlements.hasResolvedEntitlements ? .paywall : .checking
     }
 
     private var scheme: ColorScheme? { phase == .app ? appliedScheme : .dark }
@@ -44,6 +45,10 @@ struct RootView: View {
         case .onboarding:
             OnboardingFlow(onFinish: { services.settings.hasCompletedOnboarding = true })
                 .transition(.opacity)
+        case .checking:
+            Theme.deepNight
+                .ignoresSafeArea()
+                .transition(.opacity)
         case .paywall:
             PaywallView()
                 .transition(.opacity)
@@ -56,7 +61,7 @@ struct RootView: View {
 
 /// Crossfades every window for 0.35 s while the colour scheme flips (no flash, no relaunch).
 enum AppearanceCrossfade {
-    static func perform(_ change: @escaping () -> Void) {
+    static func perform(_ change: @escaping @MainActor @Sendable () -> Void) {
         let windows = UIApplication.shared.connectedScenes
             .compactMap { $0 as? UIWindowScene }
             .flatMap(\.windows)
@@ -65,7 +70,7 @@ enum AppearanceCrossfade {
             return
         }
         UIView.transition(with: window, duration: 0.35, options: [.transitionCrossDissolve, .allowAnimatedContent],
-                          animations: change, completion: nil)
+                          animations: { change() }, completion: nil)
     }
 }
 

@@ -190,3 +190,8 @@ One line each: decision — reason.
 - Insight copy lives in VitalCore as plain English strings (VitalCore is Foundation-only). It is not in `Localizable.xcstrings`; the app is English-only, so this is acceptable for v1.
 - Selection: among matching templates whose placeholders fill, the highest priority wins: out-of-range vitals are 2, vitals outside 3+ days are 3. Within that priority, the pick is weighted by specificity (1 + 2 × conditions) and seeded with SplitMix64 from the calendar date and slot (never `hashValue`).
 - Demo story for Jordan: runs on Monday and Friday evenings, strength on Wednesday, HIIT on some Thursday mornings, rides on Saturday, yoga on some Sundays (about 3.8 a week). There is a sick week about 6 weeks before the end and a 10-day holiday about 4 months before it. Bedtime spread and weekend drift narrow over the year. Evening runs were chosen so the demo's usual wake stays 07:00; DESIGN.md's 06:05 run overlapped its own 07:26 wake.
+
+## Review Design/Art/Gallery/Widgets
+- `TintedMetricCard(… tint: Color? = nil, trailing:)`: optional wash override so the Recovery card can follow today's band; default keeps `Theme.tint(metric)`, so existing call sites are unaffected.
+- Typography tokens are `nonisolated` (immutable `Font` values) to keep them usable from any isolation.
+- VitalsCardLink passes the band tint so the Recovery card wash follows today's band; detail legend reads "Your usual band" (plain words over statistics jargon).

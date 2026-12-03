@@ -2,7 +2,7 @@ import Foundation
 import StoreKit
 
 /// The three products in the "Vital Pro" subscription group (see `Vital.storekit`).
-enum ProductID {
+nonisolated enum ProductID {
     static let annual = "vital.pro.annual"
     static let monthly = "vital.pro.monthly"
     static let annualOffer = "vital.pro.annual.offer"

@@ -36,12 +36,12 @@ nonisolated struct SceneGeometry: Sendable {
             let index = Double(i)
             let baseY = h * (0.54 + 0.075 * index)
             let amp = h * (0.16 + 0.03 * index)
-            let octaves: [([Double], Double)] = [
-                (Self.valueNoise(&rng, 2 + i), amp),
-                (Self.valueNoise(&rng, 7 + 2 * i), amp * 0.38),
-                (Self.valueNoise(&rng, 22 + 3 * i), amp * 0.10),
-                (Self.valueNoise(&rng, 60), amp * 0.03)
-            ]
+            // Same PRNG order as the generator: coarse → fine.
+            let n1 = Self.valueNoise(&rng, 2 + i)
+            let n2 = Self.valueNoise(&rng, 7 + 2 * i)
+            let n3 = Self.valueNoise(&rng, 22 + 3 * i)
+            let n4 = Self.valueNoise(&rng, 60)
+            let octaves: [([Double], Double)] = [(n1, amp), (n2, amp * 0.38), (n3, amp * 0.10), (n4, amp * 0.03)]
             var points: [CGPoint] = []
             let steps = 96
             for k in 0...steps {

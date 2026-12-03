@@ -5,7 +5,7 @@ import VitalCore
 /// Daily summaries: sums via statistics collections (.cumulativeSum, anchored at local midnight, so
 /// HealthKit de-duplicates iPhone + Watch), discrete averages for vitals, HRV per source.
 nonisolated extension HealthKitDataSource {
-    enum Statistic: Sendable { case sum, average, maximum }
+    nonisolated enum Statistic: Sendable { case sum, average, maximum }
 
     func daySummaries(from start: Date, to end: Date) async throws -> [DaySummary] {
         do {
