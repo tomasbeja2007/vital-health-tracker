@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+<defs>
+<radialGradient id="hrvhighg"><stop offset="0" stop-color="#E25A7F" stop-opacity="0.45"/><stop offset="1" stop-color="#E25A7F" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="120.0" cy="120.0" rx="110.4" ry="110.4" fill="url(#hrvhighg)"/>
+<defs><linearGradient id="hrvhighir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EF3D6"/><stop offset=".5" stop-color="#B9BAE9"/><stop offset="1" stop-color="#FFC7A8"/></linearGradient></defs>
+<linearGradient id="hrvhighf1" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#D696B3"/><stop offset="1" stop-color="#A83B9A"/></linearGradient>
+<path d="M119.6 45.6 L177.1 94.9 L185.2 116.1 L119.6 59.7 Z" fill="url(#hrvhighf1)" stroke="url(#hrvhighir)" stroke-opacity="0.54" stroke-width="1.1" stroke-linejoin="round"/>
+<linearGradient id="hrvhighf2" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#B78648"/><stop offset="1" stop-color="#622C22"/></linearGradient>
+<path d="M62.9 95.1 L119.6 45.6 L119.6 59.7 L54.8 116.4 Z" fill="url(#hrvhighf2)" stroke="url(#hrvhighir)" stroke-opacity="0.35" stroke-width="1.1" stroke-linejoin="round"/>
+<linearGradient id="hrvhighf3" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#F0D9E8"/><stop offset="1" stop-color="#C46ACB"/></linearGradient>
+<path d="M119.6 59.7 L185.2 116.1 L119.9 194.4 Z" fill="url(#hrvhighf3)" stroke="url(#hrvhighir)" stroke-opacity="0.70" stroke-width="1.1" stroke-linejoin="round"/>
+<linearGradient id="hrvhighf4" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#C38567"/><stop offset="1" stop-color="#7E2C34"/></linearGradient>
+<path d="M54.8 116.4 L119.6 59.7 L119.9 194.4 Z" fill="url(#hrvhighf4)" stroke="url(#hrvhighir)" stroke-opacity="0.42" stroke-width="1.1" stroke-linejoin="round"/>
+<linearGradient id="hrvhighf5" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#B74A48"/><stop offset="1" stop-color="#62223C"/></linearGradient>
+<path d="M119.8 56.9 L129.7 65.4 L177.1 94.9 L119.6 45.6 Z" fill="url(#hrvhighf5)" stroke="url(#hrvhighir)" stroke-opacity="0.35" stroke-width="1.1" stroke-linejoin="round"/>
+<linearGradient id="hrvhighf6" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#B78448"/><stop offset="1" stop-color="#622A22"/></linearGradient>
+<path d="M110.1 65.4 L119.8 56.9 L119.6 45.6 L62.9 95.1 Z" fill="url(#hrvhighf6)" stroke="url(#hrvhighir)" stroke-opacity="0.35" stroke-width="1.1" stroke-linejoin="round"/>
+<linearGradient id="hrvhighf7" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#B76748"/><stop offset="1" stop-color="#62222B"/></linearGradient>
+<path d="M129.7 65.4 L110.1 65.4 L62.9 95.1 L177.1 94.9 Z" fill="url(#hrvhighf7)" stroke="url(#hrvhighir)" stroke-opacity="0.35" stroke-width="1.1" stroke-linejoin="round"/>
+<linearGradient id="hrvhighf8" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#B7485A"/><stop offset="1" stop-color="#622248"/></linearGradient>
+<path d="M185.2 116.1 L54.8 116.4 L119.9 194.4 Z" fill="url(#hrvhighf8)" stroke="url(#hrvhighir)" stroke-opacity="0.35" stroke-width="1.1" stroke-linejoin="round"/>
+<linearGradient id="hrvhighf9" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#B74F48"/><stop offset="1" stop-color="#62223A"/></linearGradient>
+<path d="M177.1 94.9 L62.9 95.1 L54.8 116.4 L185.2 116.1 Z" fill="url(#hrvhighf9)" stroke="url(#hrvhighir)" stroke-opacity="0.35" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M141.56842795235613 115.01396805303308 L143.48842795235612 121.49396805303309 L149.96842795235614 123.41396805303309 L143.48842795235612 125.33396805303309 L141.56842795235613 131.81396805303308 L139.64842795235614 125.33396805303309 L133.16842795235613 123.41396805303309 L139.64842795235614 121.49396805303309 Z" fill="#FFFFFF" opacity="0.85"/>
+<path d="M150.38567670101338 70.6954906216439 L152.30567670101337 77.1754906216439 L158.7856767010134 79.0954906216439 L152.30567670101337 81.0154906216439 L150.38567670101338 87.49549062164391 L148.4656767010134 81.0154906216439 L141.98567670101338 79.0954906216439 L148.4656767010134 77.1754906216439 Z" fill="#FFFFFF" opacity="0.85"/>
+</svg>
