@@ -42,11 +42,6 @@ nonisolated enum Theme {
     static let elevated = Color("elevated")
     static let high = Color("high")
 
-    // MARK: Orb
-    static let orbTeal = Color("orbTeal")
-    static let orbLavender = Color("orbLavender")
-    static let orbPeach = Color("orbPeach")
-
     // MARK: Metric tints (washes) and inks (text / icons on washes)
     static func tint(_ metric: MetricKind) -> Color {
         switch metric {

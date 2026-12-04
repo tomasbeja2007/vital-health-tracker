@@ -146,9 +146,10 @@ def scene_svg(name, theme, seed=7, fade=True):
     return "\n".join(o)
 
 # ---------------------------------------------------------------- orb
-ORB_TEAL, ORB_LAV, ORB_PEACH = "#6EF3D6", "#B9BAE9", "#FFC7A8"
+# Shades of grey only (matches OrbPalette.high in Vital/Art/ArtPalette.swift): highlight, base, sheen.
+ORB_TEAL, ORB_LAV, ORB_PEACH = "#F1F2F3", "#B6BABE", "#D9DBDD"
 
-def orb_svg(size=512, glow="#22E3A0", state="alive", bg=None, uid="o"):
+def orb_svg(size=512, glow="#C9CED3", state="alive", bg=None, uid="o"):
     c, r = size / 2, size * 0.30
     t = {"alive": 1.0, "dim": 0.0}[state]
     teal, lav, peach = (ORB_TEAL, ORB_LAV, ORB_PEACH) if t else ("#9AA0A3", "#8B9094", "#A7A6A2")
@@ -314,7 +315,7 @@ def icon_svg(variant="default", size=1024):
             x, y = rng.next() * size, rng.next() * size * 0.55
             o.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{1.5 + rng.next()**3*4:.1f}" fill="#fff" opacity="{0.2+rng.next()*0.6:.2f}"/>')
     # orb (embedded group)
-    glow = {"mono": "#C9CED3", "tinted": "#FFFFFF"}.get(variant, "#3FE0B0")
+    glow = {"tinted": "#FFFFFF"}.get(variant, "#C9CED3")
     orb = orb_svg(size=size, glow=glow, uid="ic")
     orb_inner = orb.split(">", 1)[1].rsplit("</svg>", 1)[0]
     if variant in ("mono", "tinted"):

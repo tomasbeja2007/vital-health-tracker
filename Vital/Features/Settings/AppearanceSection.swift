@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Light mode (with "Match system" beneath it), scenes, app icon and units.
+/// Light mode (with "Match system" beneath it), app icon and units.
 struct AppearanceSection: View {
     @Environment(AppServices.self) private var services
 
@@ -13,10 +13,6 @@ struct AppearanceSection: View {
                               isOn: $settings.settingsLightMode.animation(crossfade),
                               isDisabled: settings.appearance == .system)
             SettingsToggleRow(icon: nil, title: "Match system", isOn: $settings.settingsMatchesSystem.animation(crossfade))
-            SettingsDivider()
-            SettingsToggleRow(icon: "mountain.2", title: "Scenes",
-                              subtitle: Text("Landscapes on Today. Off shows a quiet gradient."),
-                              isOn: $settings.scenesEnabled)
             SettingsDivider()
             NavigationLink(value: SettingsPage.appIcon) {
                 SettingsRow(icon: "paintbrush", title: "App icon") {

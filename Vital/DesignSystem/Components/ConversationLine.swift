@@ -27,7 +27,7 @@ struct ConversationLine: View {
     }
 }
 
-/// Large figure that rolls digit by digit (numeric content transition), optionally in the orb gradient.
+/// Large figure that rolls digit by digit (numeric content transition), optionally in a soft top-to-bottom fade.
 struct RollingNumber: View {
     let value: Int
     let font: Font
@@ -54,8 +54,8 @@ struct RollingNumber: View {
 
     private var style: AnyShapeStyle {
         if gradient {
-            return AnyShapeStyle(LinearGradient(colors: [Theme.orbTeal, Theme.orbLavender, Theme.orbPeach],
-                                                startPoint: .leading, endPoint: .trailing))
+            return AnyShapeStyle(LinearGradient(colors: [Theme.textPrimary, Theme.textSecondary],
+                                                startPoint: .top, endPoint: .bottom))
         }
         return AnyShapeStyle(Theme.textPrimary)
     }

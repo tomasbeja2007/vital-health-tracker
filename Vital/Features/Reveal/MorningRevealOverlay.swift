@@ -1,26 +1,23 @@
 import SwiftUI
 import VitalCore
 
-/// Once-a-day morning reveal: night → dawn, the orb breathes, rings draw Sleep → Recovery → Effort
-/// 120 ms apart, digits count up, one light haptic when Recovery lands. Reduce Motion: a plain crossfade.
+/// Once-a-day morning reveal on the plain page background: the orb breathes, rings draw Sleep → Recovery →
+/// Effort 120 ms apart, digits count up, one light haptic when Recovery lands. Reduce Motion: no motion.
 struct MorningRevealOverlay: View {
     let report: DailyReport
     let onDone: () -> Void
 
     @Environment(AppServices.self) private var services
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var dawn = false
     @State private var breathe = false
     @State private var drawn = [false, false, false]
     @State private var recoveryLanded = false
 
     private var band: Band? { report.recovery?.band }
-    private var morningScene: TimeOfDay { report.timeOfDay == .night ? .dawn : report.timeOfDay }
 
     var body: some View {
         ZStack(alignment: .top) {
             Theme.night.ignoresSafeArea()
-            scene
             VStack(spacing: Theme.Space.xl) {
                 Spacer(minLength: Theme.Space.xxl)
                 VitalityOrb(value: nil, band: band, state: .alive, size: 96)
@@ -54,21 +51,8 @@ struct MorningRevealOverlay: View {
         .task { await run() }
     }
 
-    private var scene: some View {
-        ZStack {
-            SceneHeader(timeOfDay: .night, band: band, enabled: services.settings.scenesEnabled, height: 440)
-            SceneHeader(timeOfDay: morningScene, band: band, enabled: services.settings.scenesEnabled, height: 440)
-                .opacity(dawn ? 1 : 0)
-        }
-        .frame(maxWidth: .infinity)
-        .clipped()
-        .ignoresSafeArea(edges: .top)
-        .accessibilityHidden(true)
-    }
-
     private func run() async {
         if reduceMotion {
-            dawn = true
             drawn = [true, true, true]
             recoveryLanded = true
             try? await Task.sleep(for: .seconds(2.2))
@@ -76,7 +60,6 @@ struct MorningRevealOverlay: View {
             onDone()
             return
         }
-        withAnimation(.easeInOut(duration: 1.2)) { dawn = true }
         withAnimation(.easeInOut(duration: 1.4).repeatCount(3, autoreverses: true)) { breathe = true }
         try? await Task.sleep(for: .milliseconds(350))
         for index in drawn.indices {

@@ -12,7 +12,7 @@ extension Animation {
     static var vLine: Animation { .easeOut(duration: 0.45) }
 }
 
-/// Supplies whether continuous ambient motion (orb swirl, scene mist, calibrating sweep, shimmer)
+/// Supplies whether continuous ambient motion (orb swirl, calibrating sweep, shimmer)
 /// may run: off under Reduce Motion and Low Power Mode.
 struct AmbientMotion<Content: View>: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion

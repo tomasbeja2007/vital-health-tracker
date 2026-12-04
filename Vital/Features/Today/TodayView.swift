@@ -1,7 +1,7 @@
 import SwiftUI
 import VitalCore
 
-/// Today tab root: scene, rings, headline, tiles, timeline and the 7-day strip.
+/// Today tab root: rings, headline, tiles, timeline and the 7-day strip on the plain page background.
 struct TodayView: View {
     @Environment(AppServices.self) private var services
     @State private var model = TodayModel()
@@ -71,7 +71,7 @@ struct TodayView: View {
     }
 }
 
-/// Everything below the scene, switched on the model's state.
+/// Everything below the hero, switched on the model's state.
 struct TodayBody: View {
     let model: TodayModel
     let onWhy: () -> Void

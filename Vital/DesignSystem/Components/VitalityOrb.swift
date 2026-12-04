@@ -1,8 +1,8 @@
 import SwiftUI
 import VitalCore
 
-/// The Vitality orb. `.alive`: iridescent swirl (teal when high, toward peach when low), halo in the band
-/// colour. `.calibrating`: a slow breath. `.dim`: desaturated stone grey (no data).
+/// The Vitality orb, in shades of grey. `.alive`: a slow swirl of greys (bright silver when high, deeper
+/// graphite when low) with a soft neutral halo. `.calibrating`: a slow breath. `.dim`: flat stone grey (no data).
 struct VitalityOrb: View {
     enum State: Sendable, Hashable { case alive, dim, calibrating }
 
@@ -19,8 +19,7 @@ struct VitalityOrb: View {
     }
 
     private var glow: Color {
-        if state == .dim { return Theme.textTertiary }
-        return band.map { Theme.color(for: $0) } ?? Theme.thriving
+        state == .dim ? Theme.textTertiary : Theme.textSecondary
     }
 
     private var mode: VitalityOrbArt.Mode {

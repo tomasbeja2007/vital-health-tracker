@@ -1,25 +1,16 @@
 import SwiftUI
 import VitalCore
 
-/// Full-bleed scene with the top bar, greeting, Vitality orb and the three rings.
+/// Top of Today on the plain page background: the top bar, greeting, Vitality orb and the three rings.
 struct TodayHero: View {
     let model: TodayModel
     let topInset: CGFloat
     let height: CGFloat
     @Environment(AppServices.self) private var services
     @Environment(\.dynamicTypeSize) private var typeSize
-    @Environment(\.colorScheme) private var scheme
 
     private var calendar: Calendar { .current }
     private var band: Band? { model.ringReport?.recovery?.band }
-    private var timeOfDay: TimeOfDay {
-        services.settings.forcedTimeOfDay ?? model.report?.timeOfDay ?? TimeOfDay(date: .now, calendar: calendar)
-    }
-    /// Text over a dusk/night sky stays light even in Light mode (tokens resolved in their Dark variant).
-    private var overSceneScheme: ColorScheme {
-        let darkSky = timeOfDay == .night || timeOfDay == .dusk
-        return services.settings.scenesEnabled && darkSky ? .dark : scheme
-    }
     private var orbState: VitalityOrb.State {
         if model.phase != .ready { return .dim }
         return model.calibratingRemaining == nil ? .alive : .calibrating
@@ -34,24 +25,18 @@ struct TodayHero: View {
         VStack(spacing: 0) {
             TodayTopBar()
                 .padding(.top, topInset + Theme.Space.xs)
-                .environment(\.colorScheme, overSceneScheme)
             if services.isDemoMode {
                 StatusChip("Sample data", color: Theme.calm)
                     .padding(.top, Theme.Space.s)
             }
             greetingRow
                 .padding(.top, Theme.Space.l)
-                .environment(\.colorScheme, overSceneScheme)
             Spacer(minLength: Theme.Space.xl)
             TodayRingsRow(items: TodayRings.items(for: model), caption: ringCaption)
                 .padding(.bottom, Theme.Space.l)
         }
         .frame(maxWidth: .infinity)
         .frame(minHeight: height)
-        .background(alignment: .top) {
-            SceneHeader(timeOfDay: timeOfDay, band: band, enabled: services.settings.scenesEnabled, height: height)
-                .accessibilityHidden(true)
-        }
     }
 
     private var greetingRow: some View {

@@ -195,3 +195,10 @@ One line each: decision — reason.
 - `TintedMetricCard(… tint: Color? = nil, trailing:)`: optional wash override so the Recovery card can follow today's band; default keeps `Theme.tint(metric)`, so existing call sites are unaffected.
 - Typography tokens are `nonisolated` (immutable `Font` values) to keep them usable from any isolation.
 - VitalsCardLink passes the band tint so the Recovery card wash follows today's band; detail legend reads "Your usual band" (plain words over statistics jargon).
+
+## User feedback: plain background, grey orb
+- Mountain scenes removed everywhere (Today hero, morning reveal, Trends horizon echo, gallery); Today sits on plain `Theme.night`, no teal bloom. Scene code (`SceneView/Renderer/Geometry`, `SceneHeader`, `ScenePalette`, `Mulberry32`) deleted rather than left dead; the Settings "Scenes" toggle went with it.
+- Over-scene text rule retired: Today's top bar and greeting now follow the real colour scheme (no forced Dark over dusk/night skies), because there is no sky behind them any more.
+- Orb = shades of grey only. Three tones per palette (highlight/base/sheen), bright pearl silver at Vitality ≥70, deeper graphite toward 20; dim stays a flatter, darker stone grey so "no data" still reads differently. Halo is neutral (`textSecondary`, 22 %) instead of the band colour — the band is always shown in words and on the Recovery ring.
+- Old orb colours (teal/lavender/peach) retired: `orbTeal/orbLavender/orbPeach` tokens and colour sets deleted. Avatar = `surfaceRaised` circle with a hairline stroke and `textPrimary` initials; onboarding `RollingNumber` gradient = `textPrimary → textSecondary` top-to-bottom fade (no hue, so nothing echoes the old orb and nothing competes with score colours).
+- App icon (default, Dark, Night) re-rendered with the grey orb and a neutral halo/ridge rim (`scripts/gen_art.py`); Mono/Tinted were already grey. Horizon glow and ridge kept: it is the brand mark, not the in-app background. Frozen mock-ups are not re-shot; `mockups/assets` orb/icon SVGs regenerate with the new greys.

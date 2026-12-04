@@ -25,7 +25,6 @@ final class AppSettings {
             onAppearanceChange?()
         }
     }
-    var scenesEnabled: Bool { didSet { defaults.set(scenesEnabled, forKey: Keys.scenes) } }
     var units: UnitsMode { didSet { defaults.set(units.rawValue, forKey: Keys.units) } }
     var appIcon: String? {
         didSet {
@@ -78,7 +77,6 @@ final class AppSettings {
         self.defaults = defaults
         self.mirrorsToAppGroup = mirrorsToAppGroup
         appearance = defaults.string(forKey: Keys.appearance).flatMap(AppearanceMode.init(rawValue:)) ?? .dark
-        scenesEnabled = defaults.object(forKey: Keys.scenes) as? Bool ?? true
         units = defaults.string(forKey: Keys.units).flatMap(UnitsMode.init(rawValue:)) ?? .auto
         appIcon = defaults.string(forKey: Keys.appIcon)
         morningNotification = defaults.bool(forKey: Keys.morning)
@@ -108,7 +106,6 @@ final class AppSettings {
 
     enum Keys {
         static let appearance = "appearance"
-        static let scenes = "scenesEnabled"
         static let units = "units"
         static let appIcon = "appIcon"
         static let morning = "notifications.morning"

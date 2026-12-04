@@ -1,7 +1,7 @@
 import SwiftUI
 import VitalCore
 
-/// Avatar · date pill · sync dot, over the scene.
+/// Avatar · date pill · sync dot.
 struct TodayTopBar: View {
     @Environment(AppServices.self) private var services
 

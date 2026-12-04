@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// The iridescent sphere: layered gradients, an 8 s angular swirl masked to the sphere, a Fresnel rim,
-/// a soft specular and a small halo in `glow` (22 %). Only the orb is iridescent in the app.
+/// The pearl-grey sphere: layered gradients, an 8 s angular swirl of greys masked to the sphere, a Fresnel
+/// rim, a soft specular and a small halo in `glow` (22 %). Brighter silver when Vitality is high, deeper
+/// graphite when it is low.
 struct VitalityOrbArt: View {
     enum Mode: Sendable, Hashable { case alive, dim, calibrating }
 
@@ -54,7 +55,7 @@ struct VitalityOrbArt: View {
     private func core(palette: OrbPalette, rotation: Double) -> some View {
         let dim = mode == .dim
         return ZStack {
-            Circle().fill(palette.lavender.color)
+            Circle().fill(palette.base.color)
             swirl(palette: palette)
                 .frame(width: size * 1.24, height: size * 1.24)
                 .blur(radius: size * (dim ? 0.09 : 0.045))
@@ -71,9 +72,9 @@ struct VitalityOrbArt: View {
     }
 
     private func swirl(palette: OrbPalette) -> some View {
-        let o1 = palette.teal.color
-        let o2 = palette.lavender.color
-        let o3 = palette.peach.color
+        let o1 = palette.highlight.color
+        let o2 = palette.base.color
+        let o3 = palette.sheen.color
         return AngularGradient(stops: [.init(color: o1, location: 0), .init(color: o1, location: 40.0 / 360),
                                        .init(color: o2, location: 120.0 / 360), .init(color: o3, location: 190.0 / 360),
                                        .init(color: o3, location: 220.0 / 360), .init(color: o2, location: 290.0 / 360),
@@ -112,8 +113,8 @@ struct VitalityOrbArt: View {
 
 #Preview("Dark") {
     HStack(spacing: 24) {
-        VitalityOrbArt(size: 96, vitality: 81, glow: Theme.thriving, mode: .alive)
-        VitalityOrbArt(size: 96, vitality: 40, glow: Theme.low, mode: .alive)
+        VitalityOrbArt(size: 96, vitality: 81, glow: Theme.textSecondary, mode: .alive)
+        VitalityOrbArt(size: 96, vitality: 40, glow: Theme.textSecondary, mode: .alive)
         VitalityOrbArt(size: 96, vitality: nil, glow: Theme.textTertiary, mode: .dim)
     }
     .designPreview(.dark)
@@ -121,8 +122,8 @@ struct VitalityOrbArt: View {
 
 #Preview("Light") {
     HStack(spacing: 24) {
-        VitalityOrbArt(size: 96, vitality: 62, glow: Theme.steady, mode: .alive)
-        VitalityOrbArt(size: 96, vitality: nil, glow: Theme.thriving, mode: .calibrating)
+        VitalityOrbArt(size: 96, vitality: 62, glow: Theme.textSecondary, mode: .alive)
+        VitalityOrbArt(size: 96, vitality: nil, glow: Theme.textSecondary, mode: .calibrating)
     }
     .designPreview(.light)
 }

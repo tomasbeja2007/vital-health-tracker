@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// 36 pt orb-gradient circle with initials (44 pt hit target). Opens profile & settings.
+/// 36 pt raised-surface circle with initials (44 pt hit target). Opens profile & settings.
 struct AvatarButton: View {
     let initials: String
     let action: () -> Void
@@ -15,16 +15,14 @@ struct AvatarButton: View {
     var body: some View {
         Button(action: action) {
             Circle()
-                .fill(LinearGradient(stops: [.init(color: Theme.orbTeal, location: 0),
-                                             .init(color: Theme.orbLavender, location: 0.55),
-                                             .init(color: Theme.orbPeach, location: 1)],
-                                     startPoint: .topLeading, endPoint: .bottomTrailing))
+                .fill(Theme.surfaceRaised)
                 .overlay(Circle().strokeBorder(GlassPalette(scheme: scheme).paper.opacity(0.35), lineWidth: 1.5))
+                .overlay(Circle().strokeBorder(Theme.stroke, lineWidth: 1))
                 .overlay {
                     Text(verbatim: initials)
                         .font(.footnote.weight(.semibold))
                         .tracking(0.3)
-                        .foregroundStyle(Theme.onAccent)
+                        .foregroundStyle(Theme.textPrimary)
                         .dynamicTypeSize(...DynamicTypeSize.xLarge)
                 }
                 .frame(width: 36, height: 36)

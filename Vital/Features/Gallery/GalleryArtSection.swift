@@ -7,13 +7,6 @@ struct GalleryArtSection: View {
 
     var body: some View {
         GallerySection("Art and onboarding") {
-            ForEach(TimeOfDay.allCases, id: \.self) { time in
-                SceneHeader(timeOfDay: time, band: .thriving, height: 220)
-                    .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
-            }
-            SceneHeader(timeOfDay: .dawn, band: nil, enabled: false, height: 120)
-                .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
-            GalleryCaption("Scenes: dawn, day, dusk, night; then scenes switched off.")
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 88), spacing: 12)], spacing: 12) {
                 ForEach(MilestoneKind.allCases) { kind in
                     MilestoneStone(kind: kind, unlocked: true, size: 88)

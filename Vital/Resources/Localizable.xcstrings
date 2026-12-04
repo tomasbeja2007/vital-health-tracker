@@ -2685,17 +2685,6 @@
         }
       }
     },
-    "Landscapes on Today. Off shows a quiet gradient." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Landscapes on Today. Off shows a quiet gradient."
-          }
-        }
-      }
-    },
     "Last 7 days" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3902,17 +3891,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scale from needs care on the left to thriving on the right"
-          }
-        }
-      }
-    },
-    "Scenes" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scenes"
           }
         }
       }

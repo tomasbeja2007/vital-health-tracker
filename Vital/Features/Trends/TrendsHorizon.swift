@@ -7,8 +7,6 @@ struct TrendsHorizon: View {
     let band: Band?
     let bubbles: [TrendsBubble]
 
-    @Environment(\.colorScheme) private var colorScheme
-
     private var arcGradient: LinearGradient {
         LinearGradient(colors: [Theme.low, Theme.steady, Theme.thriving], startPoint: .leading, endPoint: .trailing)
     }
@@ -18,7 +16,6 @@ struct TrendsHorizon: View {
             let geometry = TrendsHorizonGeometry(width: proxy.size.width)
             let positions = geometry.positions(for: bubbles)
             ZStack(alignment: .topLeading) {
-                echo(geometry)
                 geometry.arc()
                     .stroke(arcGradient, style: StrokeStyle(lineWidth: 8, lineCap: .round))
                     .blur(radius: 6)
@@ -44,20 +41,6 @@ struct TrendsHorizon: View {
         .aspectRatio(TrendsHorizonGeometry.designWidth / TrendsHorizonGeometry.designHeight, contentMode: .fit)
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .contain)
-    }
-
-    private func echo(_ geometry: TrendsHorizonGeometry) -> some View {
-        SceneView(timeOfDay: .dawn, band: band, colorScheme: colorScheme)
-            .frame(width: geometry.width, height: 180 * geometry.scale)
-            .clipped()
-            .mask {
-                LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: Theme.night, location: 0.4),
-                                       .init(color: .clear, location: 1)], startPoint: .top, endPoint: .bottom)
-            }
-            .opacity(0.22)
-            .offset(y: 170 * geometry.scale)
-            .allowsHitTesting(false)
-            .accessibilityHidden(true)
     }
 
     private var orb: some View {
